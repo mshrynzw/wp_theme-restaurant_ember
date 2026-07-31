@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>検索結果 | EMBER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Shippori+Mincho:wght@500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{
+    --bg-void:      #120e0c;
+    --bg-panel:     #1c1512;
+    --bg-panel-2:   #241a15;
+    --ember:        #e2571f;
+    --ember-deep:   #a63a15;
+    --gold:         #c79a3f;
+    --paper:        #f2e7d8;
+    --paper-dim:    #a9998a;
+    --line:         rgba(242,231,216,0.10);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{ background:var(--bg-void); color:var(--paper); font-family:'Noto Sans JP', sans-serif; overflow-x:hidden; }
+  .f-display{ font-family:'Shippori Mincho', serif; }
+  .f-logo{ font-family:'Cinzel', serif; }
+
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:2; opacity:.5;
+    background-image:radial-gradient(circle at 50% 0%, rgba(226,87,31,0.06), transparent 55%),
+      radial-gradient(circle at 85% 90%, rgba(199,154,63,0.05), transparent 45%);
+  }
+  #embers{ position:fixed; inset:0; pointer-events:none; z-index:3; }
+
+  .site-header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    background-color:rgba(18,14,12,0.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+  }
+  .nav-link{ position:relative; color:var(--paper-dim); font-size:.92rem; letter-spacing:.04em; transition:color .3s ease; }
+  .nav-link::after{ content:""; position:absolute; left:0; bottom:-6px; height:1px; width:0; background:var(--ember); transition:width .35s ease; }
+  .nav-link:hover{ color:var(--paper); }
+  .nav-link:hover::after{ width:100%; }
+
+  .btn-ember{
+    display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+    background:linear-gradient(135deg, var(--ember), var(--ember-deep));
+    color:#fff6ec; font-size:.9rem; letter-spacing:.06em; padding:.85rem 1.9rem; border-radius:999px;
+    box-shadow:0 8px 24px -6px rgba(226,87,31,0.55), 0 0 0 1px rgba(255,180,120,0.15) inset;
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .btn-ember:hover{ transform:translateY(-2px); box-shadow:0 12px 32px -6px rgba(226,87,31,0.75), 0 0 0 1px rgba(255,180,120,0.25) inset; }
+  .btn-outline{
+    display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+    border:1px solid rgba(242,231,216,0.28); color:var(--paper); font-size:.85rem; letter-spacing:.05em;
+    padding:.7rem 1.5rem; border-radius:999px; transition:border-color .3s ease, background-color .3s ease;
+  }
+  .btn-outline:hover{ border-color:var(--gold); background-color:rgba(199,154,63,0.08); }
+
+  .eyebrow{ letter-spacing:.32em; font-size:.72rem; color:var(--gold); font-family:'Cinzel',serif; }
+  .eyebrow::before{ content:"— "; color:var(--ember); }
+
+  .breadcrumb{ padding-top:110px; }
+  .breadcrumb a{ color:var(--paper-dim); transition:color .3s ease; }
+  .breadcrumb a:hover{ color:var(--gold); }
+  .breadcrumb .sep{ color:rgba(242,231,216,0.25); margin:0 .55rem; }
+  .breadcrumb .current{ color:var(--gold); }
+
+  /* filter panel */
+  .filter-panel{ background:var(--bg-panel); border:1px solid var(--line); border-radius:1.25rem; }
+  .filter-chip{
+    font-size:.78rem; padding:.4rem 1rem; border-radius:999px; border:1px solid var(--line);
+    color:var(--paper-dim); transition:all .25s ease; cursor:pointer; background:transparent;
+  }
+  .filter-chip:hover{ border-color:rgba(199,154,63,0.4); color:var(--paper); }
+  .filter-chip.selected{ border-color:var(--gold); color:var(--gold); background:rgba(199,154,63,0.1); }
+
+  .type-toggle{
+    display:inline-flex; align-items:center; gap:.5rem; font-size:.85rem; color:var(--paper-dim);
+    border:1px solid var(--line); border-radius:999px; padding:.45rem 1.1rem .45rem .7rem;
+    cursor:pointer; transition:all .25s ease;
+  }
+  .type-toggle:hover{ border-color:rgba(199,154,63,0.4); }
+  .type-toggle .dot{
+    width:16px; height:16px; border-radius:50%; border:1.5px solid rgba(242,231,216,0.35);
+    display:flex; align-items:center; justify-content:center; transition:border-color .25s ease;
+  }
+  .type-toggle .dot::after{
+    content:""; width:8px; height:8px; border-radius:50%; background:var(--ember);
+    transform:scale(0); transition:transform .2s ease;
+  }
+  .type-toggle.selected{ color:var(--paper); border-color:rgba(226,87,31,0.4); background:rgba(226,87,31,0.06); }
+  .type-toggle.selected .dot{ border-color:var(--ember); }
+  .type-toggle.selected .dot::after{ transform:scale(1); }
+
+  .filter-toggle-btn{
+    width:32px; height:32px; border-radius:50%; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; color:var(--paper-dim);
+    transition:transform .35s ease, color .3s ease;
+  }
+  .filter-body{ overflow:hidden; transition:max-height .5s ease, opacity .4s ease, margin-top .4s ease; }
+  .keyword-input{
+    background:rgba(242,231,216,0.03); border:1px solid var(--line); border-radius:999px;
+    padding:.65rem 1.2rem; color:var(--paper); font-size:.85rem; width:100%;
+  }
+  .keyword-input::placeholder{ color:var(--paper-dim); }
+  .keyword-input:focus{ outline:none; border-color:var(--gold); }
+
+  /* result card - horizontal layout */
+  .result-card{
+    background:var(--bg-panel); border:1px solid var(--line); border-radius:1.25rem; overflow:hidden;
+    display:flex; flex-direction:column; cursor:pointer;
+    transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+  }
+  @media (min-width:768px){ .result-card{ flex-direction:row; } }
+  .result-card:hover{ transform:translateY(-4px); border-color:rgba(226,87,31,0.45); box-shadow:0 20px 40px -20px rgba(226,87,31,0.4); }
+  .result-thumb{
+    background:
+      radial-gradient(circle at 35% 25%, rgba(226,87,31,0.26), transparent 55%),
+      linear-gradient(160deg, #241a15, #150f0d);
+    width:100%; height:180px; flex-shrink:0;
+  }
+  @media (min-width:768px){ .result-thumb{ width:220px; height:auto; } }
+  .result-title{ font-family:'Shippori Mincho', serif; font-size:1.3rem; color:var(--paper); }
+  .result-price{ font-size:1.05rem; color:var(--gold); }
+  .result-desc{
+    color:var(--paper-dim); font-size:.85rem; line-height:1.7;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  }
+
+  .type-pill{
+    display:inline-block; font-size:.66rem; letter-spacing:.04em; border-radius:.35rem; padding:.2rem .6rem;
+    border:1px solid;
+  }
+  .type-pill.tp-menu{ color:var(--gold); border-color:rgba(199,154,63,0.5); background:rgba(199,154,63,0.08); }
+  .type-pill.tp-news{ color:var(--ember); border-color:rgba(226,87,31,0.5); background:rgba(226,87,31,0.08); }
+
+  .hash-pill{ font-size:.64rem; color:var(--paper-dim); border:1px solid var(--line); border-radius:999px; padding:.15rem .55rem; }
+
+  /* pagination */
+  .page-btn{
+    min-width:38px; height:38px; padding:0 .6rem; border-radius:.6rem; border:1px solid var(--line);
+    color:var(--paper-dim); font-size:.85rem; display:flex; align-items:center; justify-content:center;
+    transition:all .25s ease;
+  }
+  .page-btn:hover{ border-color:var(--gold); color:var(--paper); }
+  .page-btn.active{ background:linear-gradient(135deg, var(--ember), var(--ember-deep)); border-color:transparent; color:#fff6ec; }
+  .page-btn:disabled{ opacity:.35; cursor:default; }
+
+  .map-tile{
+    background:
+      repeating-linear-gradient(0deg, rgba(242,231,216,0.05) 0 1px, transparent 1px 34px),
+      repeating-linear-gradient(90deg, rgba(242,231,216,0.05) 0 1px, transparent 1px 34px),
+      linear-gradient(160deg, #241a15, #150f0d);
+    border:1px solid var(--line);
+  }
+  .social-ico{
+    width:32px; height:32px; border-radius:50%; border:1px solid rgba(242,231,216,0.2);
+    display:flex; align-items:center; justify-content:center; color:var(--paper-dim); transition:all .3s ease;
+  }
+  .social-ico:hover{ border-color:var(--ember); color:var(--ember); transform:translateY(-2px); }
+
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* modal */
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(9,7,6,0.78); backdrop-filter:blur(4px);
+    z-index:100; display:flex; align-items:center; justify-content:center; padding:1.25rem;
+    opacity:0; pointer-events:none; transition:opacity .35s ease;
+  }
+  .modal-backdrop.open{ opacity:1; pointer-events:auto; }
+  .modal-box{
+    background:linear-gradient(160deg, #221813, #150f0d); border:1px solid rgba(199,154,63,0.25);
+    box-shadow:0 40px 90px -20px rgba(0,0,0,0.7), 0 0 60px -20px rgba(226,87,31,0.3);
+    max-width:640px; width:100%; max-height:90vh; overflow-y:auto;
+    transform:translateY(18px) scale(.98); transition:transform .35s ease; position:relative;
+  }
+  .modal-backdrop.open .modal-box{ transform:translateY(0) scale(1); }
+  .modal-close-abs{
+    position:absolute; top:1.5rem; right:1.5rem; width:36px; height:36px; border-radius:50%;
+    border:1px solid var(--line); display:flex; align-items:center; justify-content:center;
+    color:var(--paper-dim); transition:color .3s ease, border-color .3s ease; flex-shrink:0;
+  }
+  .modal-close-abs:hover{ color:var(--ember); border-color:var(--ember); }
+  .reserve-btn{
+    display:flex; align-items:center; gap:.85rem; border:1px solid var(--line); background:rgba(242,231,216,0.03);
+    border-radius:.9rem; padding:.9rem 1.1rem; transition:border-color .3s ease, background-color .3s ease, transform .3s ease;
+  }
+  .reserve-btn:hover{ border-color:var(--gold); background-color:rgba(199,154,63,0.08); transform:translateY(-2px); }
+  .reserve-ico{
+    width:38px; height:38px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+    background:rgba(226,87,31,0.15); color:var(--ember);
+  }
+  .item-modal-box{ max-width:760px; }
+  .item-thumb{
+    background:
+      radial-gradient(circle at 35% 25%, rgba(226,87,31,0.3), transparent 55%),
+      linear-gradient(160deg, #2b2019, #17110e);
+    border:1px solid var(--line);
+  }
+  .cat-pill{ display:inline-block; font-size:.72rem; letter-spacing:.05em; color:var(--gold); background:rgba(199,154,63,0.12); border:1px solid rgba(199,154,63,0.35); border-radius:999px; padding:.28rem .9rem; }
+  .cat-pill.cat-news { color:var(--ember); border-color:rgba(226,87,31,0.5); background:rgba(226,87,31,0.08); }
+  .cat-pill.cat-menu { color:var(--gold);  border-color:rgba(199,154,63,0.5); background:rgba(199,154,63,0.08); }
+  .cat-pill.cat-blog { color:var(--paper-dim); border-color:rgba(242,231,216,0.28); background:rgba(242,231,216,0.04); }
+  .cat-pill.cat-event{ color:#f2e7d8; border-color:rgba(226,87,31,0.6); background:linear-gradient(135deg, rgba(226,87,31,0.35), rgba(166,58,21,0.35)); }
+  .hash-pill-lg{ font-size:.72rem; color:var(--paper-dim); border:1px solid var(--line); border-radius:999px; padding:.28rem .8rem; }
+
+  ::-webkit-scrollbar{ width:8px; }
+  ::-webkit-scrollbar-track{ background:transparent; }
+  ::-webkit-scrollbar-thumb{ background:rgba(199,154,63,0.35); border-radius:99px; }
+
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body class="antialiased">
+
+<div class="grain"></div>
+<canvas id="embers"></canvas>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between h-[76px]">
+    <a href="index.html" class="f-logo text-2xl tracking-[0.18em] text-[var(--paper)]">EMBER</a>
+    <nav class="hidden lg:flex items-center gap-10">
+      <a href="index.html" class="nav-link">はじめに</a>
+      <a href="about.html" class="nav-link">お店について</a>
+      <a href="menu.html" class="nav-link">お品書き</a>
+      <a href="news.html" class="nav-link">お知らせ</a>
+    </nav>
+    <div class="flex items-center gap-4">
+      <a href="search.html" aria-label="検索" class="hidden md:flex w-9 h-9 rounded-full border border-[var(--gold)] items-center justify-center text-[var(--gold)]">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </a>
+      <button class="btn-ember" onclick="openReserveModal()">ご予約</button>
+      <button id="menuToggle" class="lg:hidden w-9 h-9 flex flex-col items-center justify-center gap-[5px]" aria-label="メニュー">
+        <span class="block w-5 h-px bg-[var(--paper)]"></span>
+        <span class="block w-5 h-px bg-[var(--paper)]"></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobileNav" class="lg:hidden max-h-0 overflow-hidden transition-[max-height] duration-500 ease-out bg-[rgba(18,14,12,0.97)] border-t border-[var(--line)]">
+    <nav class="flex flex-col px-6 py-5 gap-4">
+      <a href="index.html" class="nav-link">はじめに</a>
+      <a href="about.html" class="nav-link">お店について</a>
+      <a href="menu.html" class="nav-link">お品書き</a>
+      <a href="news.html" class="nav-link">お知らせ</a>
+      <a href="search.html" class="nav-link">検索</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ BREADCRUMB ============ -->
+<div class="breadcrumb px-5 md:px-8">
+  <div class="max-w-7xl mx-auto text-xs md:text-sm flex items-center">
+    <a href="index.html">はじめに</a>
+    <span class="sep">／</span>
+    <span class="current">検索結果</span>
+  </div>
+</div>
+
+<!-- ============ HEADING ============ -->
+<section class="px-5 md:px-8 pt-8 pb-8">
+  <div class="max-w-7xl mx-auto">
+    <p class="eyebrow mb-3 reveal">SEARCH</p>
+    <h1 class="f-display text-3xl md:text-4xl text-[var(--paper)] reveal">検索結果</h1>
+  </div>
+</section>
+
+<!-- ============ FILTER PANEL ============ -->
+<section class="px-5 md:px-8 pb-10">
+  <div class="max-w-7xl mx-auto">
+    <div class="filter-panel p-6 md:p-7 reveal">
+      <button id="filterToggle" class="w-full flex items-center justify-between gap-4">
+        <span class="f-display text-lg text-[var(--paper)] flex items-center gap-3">
+          <span class="filter-toggle-btn" id="filterToggleIcon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 12h12"/></svg>
+          </span>
+          検索フィルター
+        </span>
+      </button>
+
+      <div class="filter-body mt-6" id="filterBody">
+        <div class="grid md:grid-cols-[100px_1fr] gap-x-6 gap-y-3 items-start mb-5">
+          <p class="text-sm text-[var(--paper-dim)] pt-1.5">該当</p>
+          <div class="flex flex-wrap gap-2" id="typeChips"></div>
+        </div>
+        <div class="grid md:grid-cols-[100px_1fr] gap-x-6 gap-y-3 items-start mb-5">
+          <p class="text-sm text-[var(--paper-dim)] pt-1.5">カテゴリー</p>
+          <div class="flex flex-wrap gap-2" id="catChips"></div>
+        </div>
+        <div class="grid md:grid-cols-[100px_1fr] gap-x-6 gap-y-3 items-start mb-6">
+          <p class="text-sm text-[var(--paper-dim)] pt-1.5">タグ</p>
+          <div class="flex flex-wrap gap-2" id="tagChips"></div>
+        </div>
+        <div class="grid md:grid-cols-[100px_1fr_auto] gap-4 items-center">
+          <p class="text-sm text-[var(--paper-dim)]">キーワード</p>
+          <input type="text" id="keywordInput" class="keyword-input" placeholder="Search for...">
+          <button id="resetBtn" class="btn-outline whitespace-nowrap">リセット</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section class="px-5 md:px-8 pb-10">
+  <div class="max-w-7xl mx-auto">
+    <p id="resultCount" class="text-xs text-[var(--paper-dim)] mb-4 reveal"></p>
+    <div id="resultList" class="flex flex-col gap-5"></div>
+    <p id="emptyState" class="hidden text-center text-sm text-[var(--paper-dim)] py-16">該当する結果が見つかりませんでした。</p>
+  </div>
+</section>
+
+<!-- ============ PAGINATION ============ -->
+<section class="px-5 md:px-8 pb-20 md:pb-28">
+  <div class="max-w-7xl mx-auto flex justify-center">
+    <div id="pagination" class="flex flex-wrap items-center justify-center gap-2"></div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="px-5 md:px-8 pt-16 pb-8 border-t border-[var(--line)]">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-[1.3fr_0.8fr_0.9fr_1fr] gap-12 md:gap-8">
+    <div>
+      <p class="f-logo text-2xl tracking-[0.18em] text-[var(--paper)] mb-4">EMBER</p>
+      <p class="text-sm text-[var(--paper-dim)] leading-relaxed mb-6">灯りひとつ、酒肴ひとつ。<br>今夜のひとときを、EMBERで。</p>
+      <div class="flex items-center gap-3">
+        <a href="#" class="social-ico" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z"/></svg></a>
+        <a href="#" class="social-ico" aria-label="X"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2H21l-6.6 7.5L22.2 22h-6.6l-5.2-6.8L4.4 22H1.6l7.1-8.1L1 2h6.8l4.7 6.2L18.2 2z"/></svg></a>
+        <a href="#" class="social-ico" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.4" cy="6.6" r="1"/></svg></a>
+        <a href="#" class="social-ico" aria-label="YouTube"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12s0-3.2-.4-4.7a2.6 2.6 0 00-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.5a2.6 2.6 0 00-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.7a2.6 2.6 0 001.8 1.8C5.7 19 12 19 12 19s6.3 0 7.8-.5a2.6 2.6 0 001.8-1.8c.4-1.5.4-4.7.4-4.7zM10 15.3V8.7L15.8 12 10 15.3z"/></svg></a>
+        <a href="#" class="social-ico" aria-label="TikTok"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.2v13.9a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .9.1V9.9a6 6 0 105 6V8.6a7.2 7.2 0 004.2 1.3V6.7a4 4 0 01-4-4.7z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <p class="f-display text-[var(--gold)] mb-4">サイトマップ</p>
+      <ul class="space-y-2.5 text-sm text-[var(--paper-dim)]">
+        <li><a href="index.html" class="hover:text-[var(--paper)] transition-colors">はじめに</a></li>
+        <li><a href="about.html" class="hover:text-[var(--paper)] transition-colors">お店について</a></li>
+        <li><a href="menu.html" class="hover:text-[var(--paper)] transition-colors">お品書き</a></li>
+        <li><a href="news.html" class="hover:text-[var(--paper)] transition-colors">お知らせ</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-display text-[var(--gold)] mb-4">オーナー</p>
+      <p class="text-sm text-[var(--paper-dim)] mb-6">店主　鈴木一郎</p>
+      <p class="f-display text-[var(--gold)] mb-4">お問い合わせ</p>
+      <p class="text-sm text-[var(--paper-dim)]">ember@sample.com</p>
+      <p class="text-sm text-[var(--paper-dim)]">03-XXXX-XXXX</p>
+    </div>
+    <div>
+      <p class="f-display text-[var(--gold)] mb-4">ご住所</p>
+      <p class="text-sm text-[var(--paper-dim)] mb-5 leading-relaxed">東京都新宿区◯◯町<br>3丁目8-1</p>
+      <div class="map-tile rounded-xl h-32 relative overflow-hidden">
+        <div class="absolute inset-0 flex items-center justify-center">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="var(--ember)"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto border-t border-[var(--line)] mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--paper-dim)]">
+    <p>Copyright © 2026 EMBER | All Rights Reserved</p>
+    <div class="flex items-center gap-5">
+      <a href="#" class="hover:text-[var(--paper)] transition-colors">Terms and Conditions</a>
+      <a href="#" class="hover:text-[var(--paper)] transition-colors">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MENU ITEM MODAL ============ -->
+<div class="modal-backdrop" id="menuModalBackdrop" onclick="closeOnBackdrop(event,'menuModalBackdrop')">
+  <div class="modal-box item-modal-box rounded-2xl p-6 md:p-9">
+    <button onclick="closeModal('menuModalBackdrop')" aria-label="閉じる" class="modal-close-abs">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="flex items-start justify-between gap-4 mb-6 pr-10">
+      <h3 id="menuItemName" class="f-display text-2xl md:text-3xl text-[var(--paper)]">ビール</h3>
+    </div>
+    <p id="menuItemPrice" class="text-xl text-[var(--gold)] mb-6">700円（税込み）</p>
+    <div class="grid sm:grid-cols-[200px_1fr] gap-6">
+      <div class="item-thumb rounded-2xl h-48 sm:h-full w-full"></div>
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span id="menuItemCat" class="cat-pill cat-menu">お飲み物</span>
+        </div>
+        <div id="menuItemTags" class="flex flex-wrap gap-2 mb-5"></div>
+        <p id="menuItemDesc" class="text-sm text-[var(--paper-dim)] leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NEWS ITEM MODAL ============ -->
+<div class="modal-backdrop" id="newsModalBackdrop" onclick="closeOnBackdrop(event,'newsModalBackdrop')">
+  <div class="modal-box item-modal-box rounded-2xl p-6 md:p-9">
+    <button onclick="closeModal('newsModalBackdrop')" aria-label="閉じる" class="modal-close-abs">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-6 pr-10">
+      <h3 id="newsItemTitle" class="f-display text-2xl md:text-3xl text-[var(--paper)]">7月の休業日</h3>
+      <div class="text-xs text-[var(--paper-dim)] leading-relaxed sm:text-right flex-shrink-0">
+        <p>作成日時：<span id="newsItemCreated"></span></p>
+        <p>更新日時：<span id="newsItemUpdated"></span></p>
+        <p>店員：<span id="newsItemAuthor"></span></p>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 mb-5">
+      <span id="newsItemCat" class="cat-pill cat-news">お知らせ</span>
+      <span id="newsItemTags" class="flex flex-wrap gap-2"></span>
+    </div>
+    <div class="grid sm:grid-cols-[220px_1fr] gap-6">
+      <div class="item-thumb rounded-2xl h-52 sm:h-full w-full"></div>
+      <p id="newsItemDesc" class="text-sm text-[var(--paper-dim)] leading-relaxed"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ RESERVATION MODAL ============ -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeOnBackdrop(event,'modalBackdrop')">
+  <div class="modal-box rounded-2xl p-6 md:p-9">
+    <div class="flex items-center justify-between mb-8">
+      <h3 class="f-display text-2xl text-[var(--paper)]">ご予約</h3>
+      <button onclick="closeModal('modalBackdrop')" aria-label="閉じる" class="w-9 h-9 rounded-full border border-[var(--line)] flex items-center justify-center text-[var(--paper-dim)] hover:text-[var(--ember)] hover:border-[var(--ember)] transition-colors">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-3.5">
+      <a href="#" class="reserve-btn">
+        <span class="reserve-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span>
+        <span class="text-sm text-[var(--paper)]">Rakuten ぐるなび</span>
+      </a>
+      <a href="#" class="reserve-btn">
+        <span class="reserve-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l16 16M9 4h11v11"/></svg></span>
+        <span class="text-sm text-[var(--paper)]">食べログ</span>
+      </a>
+      <a href="#" class="reserve-btn">
+        <span class="reserve-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M6 8c0 3 2.7 4 6 4s6 1 6 4"/></svg></span>
+        <span class="text-sm text-[var(--paper)]">HOT PEPPER グルメ</span>
+      </a>
+      <a href="#" class="reserve-btn">
+        <span class="reserve-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span>
+        <span class="text-sm text-[var(--paper)]">一休.com</span>
+      </a>
+      <a href="#" class="reserve-btn sm:col-span-2">
+        <span class="reserve-ico" style="background:rgba(6,199,85,0.15); color:#06c755;"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 5.8 2 10.4c0 3.7 2.9 6.9 6.9 8-.3.9-1.1 3.1-1.2 3.5-.2.5.2.5.4.4.2-.1 2.8-1.9 4-2.7.6.1 1.3.1 1.9.1 5.5 0 10-3.8 10-8.3S17.5 2 12 2z"/></svg></span>
+        <span class="text-sm text-[var(--paper)]">LINEで予約する</span>
+      </a>
+    </div>
+    <div class="flex items-center gap-4 my-8">
+      <span class="flex-1 h-px bg-[var(--line)]"></span>
+      <span class="text-xs tracking-[0.2em] text-[var(--paper-dim)]">OR</span>
+      <span class="flex-1 h-px bg-[var(--line)]"></span>
+    </div>
+    <div class="text-center">
+      <p class="f-display text-lg text-[var(--gold)] mb-3">お問い合わせ</p>
+      <p class="text-sm text-[var(--paper-dim)]">ember@sample.com</p>
+      <p class="text-sm text-[var(--paper-dim)]">03-XXXX-XXXX</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ---------- taxonomies ---------- */
+  const MENU_CAT_META = {
+    drink:   { label:'お飲み物', cls:'cat-menu' },
+    staple:  { label:'主食',     cls:'cat-menu' },
+    starter: { label:'前菜',     cls:'cat-menu' },
+    otsumami:{ label:'おつまみ', cls:'cat-menu' },
+  };
+  const NEWS_CAT_META = {
+    news:  { label:'お知らせ', cls:'cat-news' },
+    menu:  { label:'お品書き', cls:'cat-menu' },
+    blog:  { label:'ブログ',   cls:'cat-blog' },
+    event: { label:'イベント', cls:'cat-event' },
+  };
+
+  /* ---------- data ---------- */
+  const MENU_RAW = [
+    ['drink','ビール','700円（税込み）',['ビール','定番'],'キリッと冷やした生ビール。一杯目にふさわしい、飲みごたえのある王道の一杯。'],
+    ['drink','チューハイ','700円（税込み）',['チューハイ','低アルコール'],'季節のフルーツを使ったチューハイ。すっきりとした後味で食事にもよく合う。'],
+    ['drink','日本酒','700円（税込み）',['日本酒','季節限定'],'蔵元から直送される、その季節ならではの一本。冷や・熱燗どちらでも。'],
+    ['drink','ウイスキー','1,000円（税込み）',['ウイスキー','ハイボール'],'ロック・水割り・ハイボールなど、飲み方はお好みで承ります。'],
+    ['staple','石焼きビビンバ','980円（税込み）',['ご飯もの','人気'],'熱々の石鍋でおこげを作りながら仕上げる、しめに人気の一皿。'],
+    ['staple','焼きおにぎり茶漬け','680円（税込み）',['しめ','出汁'],'香ばしく炙ったおにぎりに、香り高い出汁をかけていただくしめの定番。'],
+    ['starter','自家製冷奴','480円（税込み）',['豆腐','定番'],'毎朝仕込む自家製豆腐。薬味とともに、まずは一品目にどうぞ。'],
+    ['starter','出汁巻き玉子','580円（税込み）',['卵','人気'],'ふわふわに巻き上げた出汁巻き玉子。大根おろしを添えて。'],
+    ['otsumami','炭火焼き鳥盛り合わせ','980円（税込み）',['焼き鳥','人気'],'もも・つくね・皮など、部位ごとに焼き加減を変えた盛り合わせ。'],
+    ['otsumami','揚げ出し豆腐','580円（税込み）',['豆腐','定番'],'外はカリッと、中はとろり。出汁の効いたつゆでどうぞ。'],
+  ];
+  const MENU_ITEMS = MENU_RAW.map(r => ({ type:'menu', cat:r[0], title:r[1], price:r[2], tags:r[3], desc:r[4] }));
+
+  const NEWS_RAW = [
+    ['news','7月の休業日',['休業日','日程'],'07月分の臨時休業日のお知らせです。台風や仕入れ状況により、営業時間を変更する場合がございます。'],
+    ['menu','ドリンクメニューを追加',['ドリンク','メニュー'],'季節の日本酒を数種類、新たにラインナップへ加えました。蔵元と相談しながら厳選しています。'],
+    ['blog','今日のひとこと',['夏'],'今日は仕入れの魚がとても良い状態でした。冷たい一杯と炙りの香りで、涼を感じていただければと思います。'],
+    ['event','8月10日にイベント',['特別価格','特別メニュー'],'開店5周年を記念して、特別価格・特別メニューをご用意します。数量限定です。'],
+    ['news','6月の休業日',['休業日','日程'],'06月分の臨時休業日のお知らせです。詳細な日程はカレンダーページにてご確認ください。'],
+    ['menu','季節限定メニュー追加',['メニュー','季節限定'],'夏野菜をふんだんに使った特別コースを数量限定でご用意しました。'],
+    ['blog','今日のひとこと',['夏'],'炭火の香りが漂う店内で、今日も一日が始まります。夏の疲れを癒す一皿をお作りします。'],
+    ['event','7月10日にイベント',['特別価格','特別メニュー'],'常連のお客様限定で、裏メニューをご用意する特別な一夜です。'],
+  ];
+  const NEWS_ITEMS = NEWS_RAW.map((r,i) => ({
+    type:'news', cat:r[0], title:r[1], tags:r[2], desc:r[3],
+    created:`2026年06月${String(Math.max(1,10-i)).padStart(2,'0')}日 13:00`,
+    updated:`2026年06月${String(Math.max(1,10-i)).padStart(2,'0')}日 13:00`,
+    author:'鈴木一郎'
+  }));
+
+  const ITEMS = [...MENU_ITEMS, ...NEWS_ITEMS];
+  const ALL_TAGS = [...new Set(ITEMS.flatMap(i => i.tags))];
+
+  /* ---------- state ---------- */
+  const state = { types: new Set(['menu','news']), cats: new Set(), tags: new Set(), keyword: '', page: 1 };
+  const PER_PAGE = 6;
+
+  /* ---------- build filter chips ---------- */
+  const typeChips = document.getElementById('typeChips');
+  typeChips.innerHTML = `
+    <button class="type-toggle selected" data-type="menu"><span class="dot"></span>お品書き</button>
+    <button class="type-toggle selected" data-type="news"><span class="dot"></span>お知らせ</button>
+  `;
+  typeChips.querySelectorAll('.type-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const t = btn.dataset.type;
+      if(state.types.has(t)){
+        if(state.types.size > 1) state.types.delete(t); else return; // keep at least one selected
+      } else state.types.add(t);
+      btn.classList.toggle('selected', state.types.has(t));
+      state.page = 1;
+      render();
+    });
+  });
+
+  const catChips = document.getElementById('catChips');
+  catChips.innerHTML =
+    Object.entries(MENU_CAT_META).map(([k,m]) => `<button class="filter-chip" data-value="${k}">${m.label}</button>`).join('') +
+    Object.entries(NEWS_CAT_META).map(([k,m]) => `<button class="filter-chip" data-value="news_${k}">${m.label}</button>`).join('');
+
+  const tagChips = document.getElementById('tagChips');
+  tagChips.innerHTML = ALL_TAGS.map(tag => `<button class="filter-chip" data-value="${tag}">#${tag}</button>`).join('');
+
+  document.getElementById('catChips').querySelectorAll('.filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const v = chip.dataset.value;
+      state.cats.has(v) ? state.cats.delete(v) : state.cats.add(v);
+      chip.classList.toggle('selected');
+      state.page = 1; render();
+    });
+  });
+  document.getElementById('tagChips').querySelectorAll('.filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const v = chip.dataset.value;
+      state.tags.has(v) ? state.tags.delete(v) : state.tags.add(v);
+      chip.classList.toggle('selected');
+      state.page = 1; render();
+    });
+  });
+
+  document.getElementById('keywordInput').addEventListener('input', (e) => {
+    state.keyword = e.target.value.trim();
+    state.page = 1; render();
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    state.types = new Set(['menu','news']);
+    state.cats.clear(); state.tags.clear(); state.keyword = ''; state.page = 1;
+    document.getElementById('keywordInput').value = '';
+    document.querySelectorAll('.filter-chip.selected').forEach(c => c.classList.remove('selected'));
+    document.querySelectorAll('.type-toggle').forEach(c => c.classList.add('selected'));
+    render();
+  });
+
+  /* ---------- filter panel collapse ---------- */
+  const filterBody = document.getElementById('filterBody');
+  const filterToggleIcon = document.getElementById('filterToggleIcon');
+  let filterOpen = true;
+  filterBody.style.maxHeight = filterBody.scrollHeight + 'px';
+  document.getElementById('filterToggle').addEventListener('click', () => {
+    filterOpen = !filterOpen;
+    filterBody.style.maxHeight = filterOpen ? filterBody.scrollHeight + 'px' : '0px';
+    filterBody.style.opacity = filterOpen ? '1' : '0';
+    filterBody.style.marginTop = filterOpen ? '1.5rem' : '0px';
+    filterToggleIcon.style.transform = filterOpen ? 'rotate(0deg)' : 'rotate(90deg)';
+  });
+
+  /* ---------- filtering ---------- */
+  function itemCatKey(item){ return item.type === 'menu' ? item.cat : 'news_' + item.cat; }
+
+  function getFiltered(){
+    return ITEMS.filter(item => {
+      if(!state.types.has(item.type)) return false;
+      if(state.cats.size && !state.cats.has(itemCatKey(item))) return false;
+      if(state.tags.size && !item.tags.some(t => state.tags.has(t))) return false;
+      if(state.keyword && !item.title.includes(state.keyword)) return false;
+      return true;
+    });
+  }
+
+  /* ---------- render ---------- */
+  const resultList = document.getElementById('resultList');
+  const emptyState = document.getElementById('emptyState');
+  const pagination = document.getElementById('pagination');
+  const resultCount = document.getElementById('resultCount');
+
+  function render(){
+    const filtered = getFiltered();
+    resultCount.textContent = `${filtered.length}件の結果`;
+    const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+    if(state.page > totalPages) state.page = totalPages;
+    const start = (state.page - 1) * PER_PAGE;
+    const pageItems = filtered.slice(start, start + PER_PAGE);
+
+    if(pageItems.length === 0){
+      resultList.innerHTML = '';
+      emptyState.classList.remove('hidden');
+    } else {
+      emptyState.classList.add('hidden');
+      resultList.innerHTML = pageItems.map(item => {
+        const catMeta = item.type === 'menu' ? MENU_CAT_META[item.cat] : NEWS_CAT_META[item.cat];
+        return `
+        <div class="result-card" data-idx="${ITEMS.indexOf(item)}">
+          <div class="result-thumb"></div>
+          <div class="p-5 md:p-6 flex flex-col flex-1 gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="type-pill ${item.type === 'menu' ? 'tp-menu' : 'tp-news'}">${item.type === 'menu' ? 'お品書き' : 'お知らせ'}</span>
+              <span class="text-xs text-[var(--paper-dim)]">${catMeta.label}</span>
+            </div>
+            <p class="result-title">${item.title}</p>
+            ${item.price ? `<p class="result-price">${item.price}</p>` : ''}
+            <div class="flex flex-wrap gap-1.5">
+              ${item.tags.map(t => `<span class="hash-pill">#${t}</span>`).join('')}
+            </div>
+            <p class="result-desc mt-1">${item.desc}</p>
+          </div>
+        </div>`;
+      }).join('');
+      resultList.querySelectorAll('.result-card').forEach(card => {
+        card.addEventListener('click', () => openDetail(ITEMS[+card.dataset.idx]));
+      });
+    }
+    renderPagination(totalPages);
+  }
+
+  function renderPagination(totalPages){
+    const p = state.page;
+    let pages = [];
+    const windowSize = 2;
+    for(let i = 1; i <= totalPages; i++){
+      if(i === 1 || i === totalPages || (i >= p - windowSize && i <= p + windowSize)) pages.push(i);
+    }
+    let html = `<button class="page-btn" data-page="1" ${p===1?'disabled':''}>«</button>`;
+    html += `<button class="page-btn" data-page="${p-1}" ${p===1?'disabled':''}>‹</button>`;
+    let prev = 0;
+    pages.forEach(pg => {
+      if(prev && pg - prev > 1) html += `<span class="page-btn" style="border:none;">···</span>`;
+      html += `<button class="page-btn ${pg===p?'active':''}" data-page="${pg}">${pg}</button>`;
+      prev = pg;
+    });
+    html += `<button class="page-btn" data-page="${p+1}" ${p===totalPages?'disabled':''}>›</button>`;
+    html += `<button class="page-btn" data-page="${totalPages}" ${p===totalPages?'disabled':''}>»</button>`;
+    pagination.innerHTML = html;
+    pagination.querySelectorAll('.page-btn[data-page]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pg = +btn.dataset.page;
+        if(pg >= 1 && pg <= totalPages){ state.page = pg; render(); window.scrollTo({top:0, behavior:'smooth'}); }
+      });
+    });
+  }
+
+  render();
+
+  /* ---------- detail modal routing ---------- */
+  function openDetail(item){
+    if(item.type === 'menu') openMenuModal(item);
+    else openNewsModal(item);
+  }
+
+  function openMenuModal(item){
+    document.getElementById('menuItemName').textContent = item.title;
+    document.getElementById('menuItemPrice').textContent = item.price;
+    document.getElementById('menuItemCat').textContent = MENU_CAT_META[item.cat].label;
+    document.getElementById('menuItemDesc').textContent = item.desc;
+    document.getElementById('menuItemTags').innerHTML = item.tags.map(t => `<span class="hash-pill-lg">#${t}</span>`).join('');
+    document.getElementById('menuModalBackdrop').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function openNewsModal(item){
+    const meta = NEWS_CAT_META[item.cat];
+    document.getElementById('newsItemTitle').textContent = item.title;
+    document.getElementById('newsItemCreated').textContent = item.created;
+    document.getElementById('newsItemUpdated').textContent = item.updated;
+    document.getElementById('newsItemAuthor').textContent = item.author;
+    document.getElementById('newsItemDesc').textContent = item.desc;
+    const catEl = document.getElementById('newsItemCat');
+    catEl.textContent = meta.label;
+    catEl.className = 'cat-pill ' + meta.cls;
+    document.getElementById('newsItemTags').innerHTML = item.tags.map(t => `<span class="hash-pill-lg">#${t}</span>`).join('');
+    document.getElementById('newsModalBackdrop').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  /* ---------- shared modal helpers ---------- */
+  function openReserveModal(){
+    document.getElementById('modalBackdrop').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id){
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closeOnBackdrop(e, id){ if(e.target.id === id) closeModal(id); }
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape'){ closeModal('menuModalBackdrop'); closeModal('newsModalBackdrop'); closeModal('modalBackdrop'); }
+  });
+
+  /* ---------- mobile nav ---------- */
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileNav = document.getElementById('mobileNav');
+  let navOpen = false;
+  menuToggle.addEventListener('click', () => {
+    navOpen = !navOpen;
+    mobileNav.style.maxHeight = navOpen ? mobileNav.scrollHeight + 'px' : '0px';
+  });
+  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { navOpen = false; mobileNav.style.maxHeight = '0px'; }));
+
+  /* ---------- reveal on scroll ---------- */
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  /* ---------- ember particles ---------- */
+  const canvas = document.getElementById('embers');
+  const ctx = canvas.getContext('2d');
+  let w, h, particles = [];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resize(){ w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resize);
+  resize();
+  function makeParticle(){
+    return {
+      x: Math.random()*w, y: h + Math.random()*80,
+      r: Math.random()*1.8 + 0.6, speed: Math.random()*0.5 + 0.25,
+      drift: (Math.random()-0.5)*0.4, alpha: Math.random()*0.5 + 0.25,
+      hue: Math.random() > 0.5 ? '226,87,31' : '199,154,63'
+    };
+  }
+  const COUNT = reduceMotion ? 0 : (window.innerWidth < 768 ? 18 : 34);
+  for(let i=0;i<COUNT;i++) particles.push({...makeParticle(), y: Math.random()*h});
+  function animate(){
+    ctx.clearRect(0,0,w,h);
+    particles.forEach(p => {
+      p.y -= p.speed; p.x += p.drift;
+      if(p.y < -10){ Object.assign(p, makeParticle()); }
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(${p.hue},${p.alpha})`;
+      ctx.shadowColor = `rgba(${p.hue},0.8)`; ctx.shadowBlur = 6;
+      ctx.fill();
+    });
+    requestAnimationFrame(animate);
+  }
+  if(!reduceMotion) animate();
+</script>
+</body>
+</html>
