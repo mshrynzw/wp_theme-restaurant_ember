@@ -119,8 +119,13 @@
       radial-gradient(circle at 35% 25%, rgba(226,87,31,0.26), transparent 55%),
       linear-gradient(160deg, #241a15, #150f0d);
     width:100%; height:180px; flex-shrink:0;
+    overflow:hidden;
   }
-  @media (min-width:768px){ .result-thumb{ width:220px; height:auto; } }
+  @media (min-width:768px){ .result-thumb{ width:220px; height:auto; align-self:stretch; min-height:180px; } }
+  .result-thumb img{
+    display:block; width:100%; height:100%;
+    object-fit:cover; object-position:center;
+  }
   .result-title{ font-family:'Shippori Mincho', serif; font-size:1.3rem; color:var(--paper); }
   .result-price{ font-size:1.05rem; color:var(--gold); }
   .result-desc{
@@ -194,10 +199,15 @@
   }
   .item-modal-box{ max-width:760px; }
   .item-thumb{
+    border:1px solid var(--line);
+    overflow:hidden;
     background:
       radial-gradient(circle at 35% 25%, rgba(226,87,31,0.3), transparent 55%),
       linear-gradient(160deg, #2b2019, #17110e);
-    border:1px solid var(--line);
+  }
+  .item-thumb img{
+    display:block; width:100%; height:100%;
+    object-fit:cover; object-position:center;
   }
   .cat-pill{ display:inline-block; font-size:.72rem; letter-spacing:.05em; color:var(--gold); background:rgba(199,154,63,0.12); border:1px solid rgba(199,154,63,0.35); border-radius:999px; padding:.28rem .9rem; }
   .cat-pill.cat-news { color:var(--ember); border-color:rgba(226,87,31,0.5); background:rgba(226,87,31,0.08); }
@@ -379,7 +389,9 @@
     </div>
     <p id="menuItemPrice" class="text-xl text-[var(--gold)] mb-6">700円（税込み）</p>
     <div class="grid sm:grid-cols-[200px_1fr] gap-6">
-      <div class="item-thumb rounded-2xl h-48 sm:h-full w-full"></div>
+      <div class="item-thumb rounded-2xl h-48 sm:h-full w-full">
+        <img id="menuItemThumb" src="../img/menu_00.webp" alt="" width="800" height="450" decoding="async">
+      </div>
       <div>
         <div class="flex flex-wrap items-center gap-2 mb-4">
           <span id="menuItemCat" class="cat-pill cat-menu">お飲み物</span>
@@ -488,7 +500,18 @@
     ['otsumami','炭火焼き鳥盛り合わせ','980円（税込み）',['焼き鳥','人気'],'もも・つくね・皮など、部位ごとに焼き加減を変えた盛り合わせ。'],
     ['otsumami','揚げ出し豆腐','580円（税込み）',['豆腐','定番'],'外はカリッと、中はとろり。出汁の効いたつゆでどうぞ。'],
   ];
-  const MENU_ITEMS = MENU_RAW.map(r => ({ type:'menu', cat:r[0], title:r[1], price:r[2], tags:r[3], desc:r[4] }));
+  const MENU_THUMBS = {
+    'ビール': '../img/menu_00.webp',
+    'チューハイ': '../img/menu_10.webp',
+    '日本酒': '../img/menu_11.webp',
+    'ウイスキー': '../img/menu_12.webp',
+    '石焼きビビンバ': '../img/menu_13.webp',
+    '焼きおにぎり茶漬け': '../img/menu_14.webp',
+  };
+  const MENU_ITEMS = MENU_RAW.map(r => ({
+    type:'menu', cat:r[0], title:r[1], price:r[2], tags:r[3], desc:r[4],
+    thumb: MENU_THUMBS[r[1]] || null,
+  }));
 
   const NEWS_RAW = [
     ['news','7月の休業日',['休業日','日程'],'07月分の臨時休業日のお知らせです。台風や仕入れ状況により、営業時間を変更する場合がございます。'],
@@ -620,7 +643,7 @@
         const catMeta = item.type === 'menu' ? MENU_CAT_META[item.cat] : NEWS_CAT_META[item.cat];
         return `
         <div class="result-card" data-idx="${ITEMS.indexOf(item)}">
-          <div class="result-thumb"></div>
+          <div class="result-thumb">${item.thumb ? `<img src="${item.thumb}" alt="" width="800" height="450" loading="lazy" decoding="async">` : ''}</div>
           <div class="p-5 md:p-6 flex flex-col flex-1 gap-2">
             <div class="flex flex-wrap items-center gap-2">
               <span class="type-pill ${item.type === 'menu' ? 'tp-menu' : 'tp-news'}">${item.type === 'menu' ? 'お品書き' : 'お知らせ'}</span>
@@ -682,6 +705,14 @@
     document.getElementById('menuItemCat').textContent = MENU_CAT_META[item.cat].label;
     document.getElementById('menuItemDesc').textContent = item.desc;
     document.getElementById('menuItemTags').innerHTML = item.tags.map(t => `<span class="hash-pill-lg">#${t}</span>`).join('');
+    const thumbEl = document.getElementById('menuItemThumb');
+    if(item.thumb){
+      thumbEl.src = item.thumb;
+      thumbEl.hidden = false;
+    } else {
+      thumbEl.removeAttribute('src');
+      thumbEl.hidden = true;
+    }
     document.getElementById('menuModalBackdrop').classList.add('open');
     document.body.style.overflow = 'hidden';
   }
