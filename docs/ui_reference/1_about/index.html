@@ -91,10 +91,12 @@
 
   /* gallery */
   .g-tile{
-    background:
-      radial-gradient(circle at 35% 25%, rgba(226,87,31,0.26), transparent 55%),
-      linear-gradient(160deg, #241a15, #150f0d);
     border:1px solid var(--line);
+    overflow:hidden;
+  }
+  .g-tile img{
+    display:block; width:100%; height:100%;
+    object-fit:cover; object-position:center;
   }
 
   /* section heading with side rule */
@@ -167,10 +169,12 @@
   }
   .staff-photo{
     width:104px; height:104px; border-radius:50%; margin:0 auto 1.3rem;
-    background:
-      radial-gradient(circle at 35% 30%, rgba(226,87,31,0.35), transparent 60%),
-      linear-gradient(160deg, #2b2019, #17110e);
     border:1px solid var(--line);
+    overflow:hidden;
+  }
+  .staff-photo img{
+    display:block; width:100%; height:100%;
+    object-fit:cover; object-position:center top;
   }
   .staff-role{
     display:inline-block; font-size:.7rem; letter-spacing:.1em; color:var(--gold);
@@ -282,13 +286,23 @@
     <!-- asymmetric gallery -->
     <div class="grid grid-cols-3 gap-3 md:gap-4 reveal">
       <div class="flex flex-col gap-3 md:gap-4">
-        <div class="g-tile rounded-2xl h-32 sm:h-40 md:h-52"></div>
-        <div class="g-tile rounded-2xl h-32 sm:h-40 md:h-52"></div>
+        <div class="g-tile rounded-2xl h-32 sm:h-40 md:h-52">
+          <img src="../img/about_01.webp" alt="" width="800" height="600" loading="lazy" decoding="async">
+        </div>
+        <div class="g-tile rounded-2xl h-32 sm:h-40 md:h-52">
+          <img src="../img/about_02.webp" alt="" width="800" height="600" loading="lazy" decoding="async">
+        </div>
       </div>
-      <div class="g-tile rounded-2xl h-[17.5rem] sm:h-[21.5rem] md:h-[27rem]"></div>
+      <div class="g-tile rounded-2xl h-[17.5rem] sm:h-[21.5rem] md:h-[27rem]">
+        <img src="../img/about_00.webp" alt="" width="800" height="1200" loading="lazy" decoding="async">
+      </div>
       <div class="flex flex-col gap-3 md:gap-4 mt-6 md:mt-10">
-        <div class="g-tile rounded-2xl h-32 sm:h-40 md:h-52"></div>
-        <div class="g-tile rounded-2xl h-32 sm:h-40 md:h-52"></div>
+        <div class="g-tile rounded-2xl h-32 sm:h-40 md:h-52">
+          <img src="../img/about_03.webp" alt="" width="800" height="600" loading="lazy" decoding="async">
+        </div>
+        <div class="g-tile rounded-2xl h-32 sm:h-40 md:h-52">
+          <img src="../img/about_04.webp" alt="" width="800" height="600" loading="lazy" decoding="async">
+        </div>
       </div>
     </div>
 
@@ -407,7 +421,9 @@
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
       <div class="staff-card reveal">
-        <div class="staff-photo"></div>
+        <div class="staff-photo">
+          <img src="../img/staff_00.webp" alt="高橋 隼人" width="208" height="208" loading="lazy" decoding="async">
+        </div>
         <p class="f-display text-xl text-[var(--paper)]">高橋 隼人</p>
         <span class="staff-role">料理長</span>
         <p class="text-sm text-[var(--paper-dim)] leading-relaxed mt-4">炭火焼きひと筋15年。素材の声を聞き、火加減で味を決める。</p>
@@ -418,7 +434,9 @@
       </div>
 
       <div class="staff-card reveal">
-        <div class="staff-photo"></div>
+        <div class="staff-photo">
+          <img src="../img/staff_01.webp" alt="佐藤 茜" width="208" height="208" loading="lazy" decoding="async">
+        </div>
         <p class="f-display text-xl text-[var(--paper)]">佐藤 茜</p>
         <span class="staff-role">女将</span>
         <p class="text-sm text-[var(--paper-dim)] leading-relaxed mt-4">初めての一人客にも、常連にも同じ距離で。店の空気をつくる人。</p>
@@ -429,7 +447,9 @@
       </div>
 
       <div class="staff-card reveal">
-        <div class="staff-photo"></div>
+        <div class="staff-photo">
+          <img src="../img/staff_02.webp" alt="渡辺 健太" width="208" height="208" loading="lazy" decoding="async">
+        </div>
         <p class="f-display text-xl text-[var(--paper)]">渡辺 健太</p>
         <span class="staff-role">焼き場担当</span>
         <p class="text-sm text-[var(--paper-dim)] leading-relaxed mt-4">炭の匂いが服に染みついた男。串の焼き加減にだけは妥協しない。</p>
@@ -440,7 +460,9 @@
       </div>
 
       <div class="staff-card reveal">
-        <div class="staff-photo"></div>
+        <div class="staff-photo">
+          <img src="../img/staff_03.webp" alt="伊藤 さくら" width="208" height="208" loading="lazy" decoding="async">
+        </div>
         <p class="f-display text-xl text-[var(--paper)]">伊藤 さくら</p>
         <span class="staff-role">唎酒師</span>
         <p class="text-sm text-[var(--paper-dim)] leading-relaxed mt-4">料理に合う一杯を、その時々の気分に合わせて選ぶのが得意。</p>
@@ -451,7 +473,9 @@
       </div>
 
       <div class="staff-card reveal">
-        <div class="staff-photo"></div>
+        <div class="staff-photo">
+          <img src="../img/staff_04.webp" alt="中村 悠人" width="208" height="208" loading="lazy" decoding="async">
+        </div>
         <p class="f-display text-xl text-[var(--paper)]">中村 悠人</p>
         <span class="staff-role">ホールスタッフ</span>
         <p class="text-sm text-[var(--paper-dim)] leading-relaxed mt-4">お客様の顔と好みをよく覚えている。二度目の来店が楽しみになる接客。</p>
@@ -462,7 +486,9 @@
       </div>
 
       <div class="staff-card reveal">
-        <div class="staff-photo"></div>
+        <div class="staff-photo">
+          <img src="../img/staff_05.webp" alt="山本 美咲" width="208" height="208" loading="lazy" decoding="async">
+        </div>
         <p class="f-display text-xl text-[var(--paper)]">山本 美咲</p>
         <span class="staff-role">ホールスタッフ</span>
         <p class="text-sm text-[var(--paper-dim)] leading-relaxed mt-4">季節の器選びが趣味。盛り付けの最後のひと手間にこだわる。</p>
