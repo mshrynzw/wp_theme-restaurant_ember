@@ -39,10 +39,20 @@
   }
   .nav-link{ position:relative; color:var(--paper-dim); font-size:.92rem; letter-spacing:.04em; transition:color .3s ease; }
   .nav-link::after{ content:""; position:absolute; left:0; bottom:-6px; height:1px; width:0; background:var(--ember); transition:width .35s ease; }
-  .nav-link:hover{ color:var(--paper); }
-  .nav-link:hover::after{ width:100%; }
-  .nav-link.active{ color:var(--gold); }
+  .nav-link:hover:not(.active){ color:var(--paper); }
+  .nav-link:hover:not(.active)::after{ width:100%; }
+  .nav-link.active{ color:var(--gold); pointer-events:none; cursor:default; }
   .nav-link.active::after{ width:100%; background:var(--gold); }
+
+  .header-search{ display:none; align-items:center; gap:.25rem; height:2.25rem; padding:0 .25rem 0 .85rem; border:1px solid var(--line); border-radius:999px; background:rgba(18,14,12,0.4); transition:border-color .3s ease; }
+  @media (min-width:1024px){ .header-search--desktop{ display:flex; } }
+  .header-search:focus-within{ border-color:var(--gold); }
+  .header-search input{ width:9.5rem; min-width:0; background:transparent; border:none; outline:none; color:var(--paper); font-size:.82rem; letter-spacing:.04em; }
+  .header-search input::placeholder{ color:var(--paper-dim); }
+  .header-search button{ flex-shrink:0; display:flex; align-items:center; justify-content:center; width:2rem; height:2rem; border-radius:50%; color:var(--paper-dim); transition:color .3s ease; }
+  .header-search button:hover{ color:var(--gold); }
+  .header-search--mobile{ display:flex; width:100%; margin-top:.25rem; }
+  .header-search--mobile input{ flex:1; width:auto; }
 
   .btn-ember{
     display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
@@ -199,30 +209,40 @@
 <!-- ============ HEADER ============ -->
 <header class="site-header">
   <div class="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between h-[76px]">
-    <a href="index.html" class="f-logo text-2xl tracking-[0.18em] text-[var(--paper)]">EMBER</a>
-    <nav class="hidden lg:flex items-center gap-10">
-      <a href="index.html" class="nav-link">はじめに</a>
-      <a href="about.html" class="nav-link">お店について</a>
-      <a href="menu.html" class="nav-link">お品書き</a>
-      <a href="news.html" class="nav-link active">お知らせ</a>
+    <a href="../0_top/index.html" class="f-logo text-2xl tracking-[0.18em] text-[var(--paper)]">EMBER</a>
+    <nav class="hidden lg:flex items-center gap-10" aria-label="メインメニュー">
+      <a href="../0_top/index.html" class="nav-link">はじめに</a>
+      <a href="../1_about/index.html" class="nav-link">お店について</a>
+      <a href="../2_menu/index.html" class="nav-link">お品書き</a>
+      <a href="./index.html" class="nav-link active" aria-current="page">お知らせ</a>
     </nav>
     <div class="flex items-center gap-4">
-      <button aria-label="検索" class="hidden md:flex w-9 h-9 rounded-full border border-[var(--line)] items-center justify-center text-[var(--paper-dim)] hover:text-[var(--gold)] hover:border-[var(--gold)] transition-colors">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      </button>
+      <form class="header-search header-search--desktop" action="../4_search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="キーワード検索" autocomplete="off">
+        <button type="submit" aria-label="検索">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </button>
+      </form>
       <button class="btn-ember" onclick="openReserveModal()">ご予約</button>
       <button id="menuToggle" class="lg:hidden w-9 h-9 flex flex-col items-center justify-center gap-[5px]" aria-label="メニュー">
+        <span class="block w-5 h-px bg-[var(--paper)]"></span>
         <span class="block w-5 h-px bg-[var(--paper)]"></span>
         <span class="block w-5 h-px bg-[var(--paper)]"></span>
       </button>
     </div>
   </div>
   <div id="mobileNav" class="lg:hidden max-h-0 overflow-hidden transition-[max-height] duration-500 ease-out bg-[rgba(18,14,12,0.97)] border-t border-[var(--line)]">
-    <nav class="flex flex-col px-6 py-5 gap-4">
-      <a href="index.html" class="nav-link">はじめに</a>
-      <a href="about.html" class="nav-link">お店について</a>
-      <a href="menu.html" class="nav-link">お品書き</a>
-      <a href="news.html" class="nav-link active">お知らせ</a>
+    <nav class="flex flex-col px-6 py-5 gap-4" aria-label="モバイルメニュー">
+      <a href="../0_top/index.html" class="nav-link">はじめに</a>
+      <a href="../1_about/index.html" class="nav-link">お店について</a>
+      <a href="../2_menu/index.html" class="nav-link">お品書き</a>
+      <a href="./index.html" class="nav-link active" aria-current="page">お知らせ</a>
+      <form class="header-search header-search--mobile" action="../4_search/index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="キーワード検索" autocomplete="off">
+        <button type="submit" aria-label="検索">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        </button>
+      </form>
     </nav>
   </div>
 </header>
@@ -230,7 +250,7 @@
 <!-- ============ BREADCRUMB ============ -->
 <div class="breadcrumb px-5 md:px-8">
   <div class="max-w-7xl mx-auto text-xs md:text-sm flex items-center">
-    <a href="index.html">はじめに</a>
+    <a href="../0_top/index.html">はじめに</a>
     <span class="sep">／</span>
     <span class="current">お知らせ</span>
   </div>
@@ -308,11 +328,11 @@
     </div>
     <div>
       <p class="f-display text-[var(--gold)] mb-4">サイトマップ</p>
-      <ul class="space-y-2.5 text-sm text-[var(--paper-dim)]">
-        <li><a href="index.html" class="hover:text-[var(--paper)] transition-colors">はじめに</a></li>
-        <li><a href="about.html" class="hover:text-[var(--paper)] transition-colors">お店について</a></li>
-        <li><a href="menu.html" class="hover:text-[var(--paper)] transition-colors">お品書き</a></li>
-        <li><a href="news.html" class="hover:text-[var(--paper)] transition-colors">お知らせ</a></li>
+      <ul class="space-y-3 text-sm">
+        <li><a href="../0_top/index.html" class="nav-link">はじめに</a></li>
+        <li><a href="../1_about/index.html" class="nav-link">お店について</a></li>
+        <li><a href="../2_menu/index.html" class="nav-link">お品書き</a></li>
+        <li><a href="./index.html" class="nav-link active" aria-current="page">お知らせ</a></li>
       </ul>
     </div>
     <div>

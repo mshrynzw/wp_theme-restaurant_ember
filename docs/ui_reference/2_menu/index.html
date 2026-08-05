@@ -1,445 +1,1133 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>お品書き | EMBER</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Shippori+Mincho:wght@500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<style>
-  :root{
-    --bg-void:      #120e0c;
-    --bg-panel:     #1c1512;
-    --bg-panel-2:   #241a15;
-    --ember:        #e2571f;
-    --ember-deep:   #a63a15;
-    --gold:         #c79a3f;
-    --paper:        #f2e7d8;
-    --paper-dim:    #a9998a;
-    --line:         rgba(242,231,216,0.10);
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg-void);
-    color:var(--paper);
-    font-family:'Noto Sans JP', sans-serif;
-    overflow-x:hidden;
-  }
-  .f-display{ font-family:'Shippori Mincho', serif; }
-  .f-logo{ font-family:'Cinzel', serif; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>お品書き | EMBER</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Shippori+Mincho:wght@500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --bg-void: #120e0c;
+        --bg-panel: #1c1512;
+        --bg-panel-2: #241a15;
+        --ember: #e2571f;
+        --ember-deep: #a63a15;
+        --gold: #c79a3f;
+        --paper: #f2e7d8;
+        --paper-dim: #a9998a;
+        --line: rgba(242, 231, 216, 0.1);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg-void);
+        color: var(--paper);
+        font-family: "Noto Sans JP", sans-serif;
+        overflow-x: hidden;
+      }
+      .f-display {
+        font-family: "Shippori Mincho", serif;
+      }
+      .f-logo {
+        font-family: "Cinzel", serif;
+      }
 
-  .grain{
-    position:fixed; inset:0; pointer-events:none; z-index:2; opacity:.5;
-    background-image:radial-gradient(circle at 50% 0%, rgba(226,87,31,0.06), transparent 55%),
-      radial-gradient(circle at 85% 90%, rgba(199,154,63,0.05), transparent 45%);
-  }
-  #embers{ position:fixed; inset:0; pointer-events:none; z-index:3; }
+      .grain {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 2;
+        opacity: 0.5;
+        background-image:
+          radial-gradient(
+            circle at 50% 0%,
+            rgba(226, 87, 31, 0.06),
+            transparent 55%
+          ),
+          radial-gradient(
+            circle at 85% 90%,
+            rgba(199, 154, 63, 0.05),
+            transparent 45%
+          );
+      }
+      #embers {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 3;
+      }
 
-  /* header */
-  .site-header{
-    position:fixed; top:0; left:0; right:0; z-index:50;
-    background-color:rgba(18,14,12,0.88);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-link{
-    position:relative; color:var(--paper-dim); font-size:.92rem; letter-spacing:.04em;
-    transition:color .3s ease;
-  }
-  .nav-link::after{
-    content:""; position:absolute; left:0; bottom:-6px; height:1px; width:0;
-    background:var(--ember); transition:width .35s ease;
-  }
-  .nav-link:hover{ color:var(--paper); }
-  .nav-link:hover::after{ width:100%; }
-  .nav-link.active{ color:var(--gold); }
-  .nav-link.active::after{ width:100%; background:var(--gold); }
+      /* header */
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        background-color: rgba(18, 14, 12, 0.88);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-link {
+        position: relative;
+        color: var(--paper-dim);
+        font-size: 0.92rem;
+        letter-spacing: 0.04em;
+        transition: color 0.3s ease;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        height: 1px;
+        width: 0;
+        background: var(--ember);
+        transition: width 0.35s ease;
+      }
+      .nav-link:hover:not(.active) {
+        color: var(--paper);
+      }
+      .nav-link:hover:not(.active)::after {
+        width: 100%;
+      }
+      .nav-link.active {
+        color: var(--gold);
+        pointer-events: none;
+        cursor: default;
+      }
+      .nav-link.active::after {
+        width: 100%;
+        background: var(--gold);
+      }
 
-  /* buttons */
-  .btn-ember{
-    display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
-    background:linear-gradient(135deg, var(--ember), var(--ember-deep));
-    color:#fff6ec; font-size:.9rem; letter-spacing:.06em;
-    padding:.85rem 1.9rem; border-radius:999px;
-    box-shadow:0 8px 24px -6px rgba(226,87,31,0.55), 0 0 0 1px rgba(255,180,120,0.15) inset;
-    transition:transform .35s ease, box-shadow .35s ease;
-  }
-  .btn-ember:hover{ transform:translateY(-2px); box-shadow:0 12px 32px -6px rgba(226,87,31,0.75), 0 0 0 1px rgba(255,180,120,0.25) inset; }
+      .header-search {
+        display: none;
+        align-items: center;
+        gap: 0.25rem;
+        height: 2.25rem;
+        padding: 0 0.25rem 0 0.85rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(18, 14, 12, 0.4);
+        transition: border-color 0.3s ease;
+      }
+      @media (min-width: 1024px) {
+        .header-search--desktop {
+          display: flex;
+        }
+      }
+      .header-search:focus-within {
+        border-color: var(--gold);
+      }
+      .header-search input {
+        width: 9.5rem;
+        min-width: 0;
+        background: transparent;
+        border: none;
+        outline: none;
+        color: var(--paper);
+        font-size: 0.82rem;
+        letter-spacing: 0.04em;
+      }
+      .header-search input::placeholder {
+        color: var(--paper-dim);
+      }
+      .header-search button {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        color: var(--paper-dim);
+        transition: color 0.3s ease;
+      }
+      .header-search button:hover {
+        color: var(--gold);
+      }
+      .header-search--mobile {
+        display: flex;
+        width: 100%;
+        margin-top: 0.25rem;
+      }
+      .header-search--mobile input {
+        flex: 1;
+        width: auto;
+      }
 
-  .btn-outline{
-    display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
-    border:1px solid rgba(242,231,216,0.28); color:var(--paper);
-    font-size:.85rem; letter-spacing:.05em; padding:.75rem 1.7rem; border-radius:999px;
-    transition:border-color .3s ease, background-color .3s ease;
-  }
-  .btn-outline:hover{ border-color:var(--gold); background-color:rgba(199,154,63,0.08); }
+      /* buttons */
+      .btn-ember {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        background: linear-gradient(135deg, var(--ember), var(--ember-deep));
+        color: #fff6ec;
+        font-size: 0.9rem;
+        letter-spacing: 0.06em;
+        padding: 0.85rem 1.9rem;
+        border-radius: 999px;
+        box-shadow:
+          0 8px 24px -6px rgba(226, 87, 31, 0.55),
+          0 0 0 1px rgba(255, 180, 120, 0.15) inset;
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease;
+      }
+      .btn-ember:hover {
+        transform: translateY(-2px);
+        box-shadow:
+          0 12px 32px -6px rgba(226, 87, 31, 0.75),
+          0 0 0 1px rgba(255, 180, 120, 0.25) inset;
+      }
 
-  .eyebrow{ letter-spacing:.32em; font-size:.72rem; color:var(--gold); font-family:'Cinzel',serif; }
-  .eyebrow::before{ content:"— "; color:var(--ember); }
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border: 1px solid rgba(242, 231, 216, 0.28);
+        color: var(--paper);
+        font-size: 0.85rem;
+        letter-spacing: 0.05em;
+        padding: 0.75rem 1.7rem;
+        border-radius: 999px;
+        transition:
+          border-color 0.3s ease,
+          background-color 0.3s ease;
+      }
+      .btn-outline:hover {
+        border-color: var(--gold);
+        background-color: rgba(199, 154, 63, 0.08);
+      }
 
-  /* breadcrumb */
-  .breadcrumb{ padding-top:110px; }
-  .breadcrumb a{ color:var(--paper-dim); transition:color .3s ease; }
-  .breadcrumb a:hover{ color:var(--gold); }
-  .breadcrumb .sep{ color:rgba(242,231,216,0.25); margin:0 .55rem; }
-  .breadcrumb .current{ color:var(--gold); }
+      .eyebrow {
+        letter-spacing: 0.32em;
+        font-size: 0.72rem;
+        color: var(--gold);
+        font-family: "Cinzel", serif;
+      }
+      .eyebrow::before {
+        content: "— ";
+        color: var(--ember);
+      }
 
-  /* category tabs */
-  .tab-scroll{ overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none; }
-  .tab-scroll::-webkit-scrollbar{ display:none; }
-  .cat-tab{
-    position:relative; white-space:nowrap; padding:1.1rem 1.6rem;
-    font-family:'Shippori Mincho', serif; font-size:1.02rem; color:var(--paper-dim);
-    border-bottom:2px solid transparent; transition:color .3s ease, border-color .3s ease;
-    flex-shrink:0;
-  }
-  .cat-tab::after{
-    content:""; position:absolute; left:50%; bottom:-2px; width:0; height:2px;
-    background:var(--ember); transition:width .35s ease, left .35s ease;
-  }
-  .cat-tab.active{ color:var(--paper); }
-  .cat-tab.active::after{ width:100%; left:0; background:linear-gradient(90deg,var(--ember),var(--gold)); }
-  .cat-tab:hover:not(.active){ color:var(--paper); }
+      /* breadcrumb */
+      .breadcrumb {
+        padding-top: 110px;
+      }
+      .breadcrumb a {
+        color: var(--paper-dim);
+        transition: color 0.3s ease;
+      }
+      .breadcrumb a:hover {
+        color: var(--gold);
+      }
+      .breadcrumb .sep {
+        color: rgba(242, 231, 216, 0.25);
+        margin: 0 0.55rem;
+      }
+      .breadcrumb .current {
+        color: var(--gold);
+      }
 
-  /* menu list */
-  .menu-row{
-    display:flex; align-items:center; justify-content:space-between; gap:1.5rem;
-    padding:1.6rem 0.25rem; border-bottom:1px dashed rgba(242,231,216,0.16);
-    cursor:pointer; transition:padding-left .3s ease, background-color .3s ease;
-  }
-  .menu-row:hover{ padding-left:.6rem; background-color:rgba(226,87,31,0.05); }
-  .menu-row:last-child{ border-bottom:none; }
-  .menu-row-name{
-    font-family:'Shippori Mincho', serif; font-size:1.15rem; color:var(--paper);
-    display:flex; align-items:center; gap:.75rem; flex-wrap:wrap;
-  }
-  .menu-row-price{
-    font-size:1.02rem; color:var(--gold); white-space:nowrap; letter-spacing:.02em;
-  }
-  .mini-tag{
-    font-size:.62rem; letter-spacing:.05em; color:var(--ember);
-    border:1px solid rgba(226,87,31,0.45); border-radius:999px; padding:.15rem .55rem;
-  }
-  .row-arrow{
-    color:var(--paper-dim); transition:transform .3s ease, color .3s ease;
-  }
-  .menu-row:hover .row-arrow{ transform:translateX(4px); color:var(--gold); }
+      /* category tabs */
+      .tab-scroll {
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+      .tab-scroll::-webkit-scrollbar {
+        display: none;
+      }
+      .cat-tab {
+        position: relative;
+        white-space: nowrap;
+        padding: 1.1rem 1.6rem;
+        font-family: "Shippori Mincho", serif;
+        font-size: 1.02rem;
+        color: var(--paper-dim);
+        border-bottom: 2px solid transparent;
+        transition:
+          color 0.3s ease,
+          border-color 0.3s ease;
+        flex-shrink: 0;
+      }
+      .cat-tab::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -2px;
+        width: 0;
+        height: 2px;
+        background: var(--ember);
+        transition:
+          width 0.35s ease,
+          left 0.35s ease;
+      }
+      .cat-tab.active {
+        color: var(--paper);
+      }
+      .cat-tab.active::after {
+        width: 100%;
+        left: 0;
+        background: linear-gradient(90deg, var(--ember), var(--gold));
+      }
+      .cat-tab:hover:not(.active) {
+        color: var(--paper);
+      }
 
-  .fade-panel{ transition:opacity .35s ease; }
-  .fade-panel.hidden-panel{ display:none; }
+      /* menu list */
+      .menu-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+        padding: 1.6rem 0.25rem;
+        border-bottom: 1px dashed rgba(242, 231, 216, 0.16);
+        cursor: pointer;
+        transition:
+          padding-left 0.3s ease,
+          background-color 0.3s ease;
+      }
+      .menu-row:hover {
+        padding-left: 0.6rem;
+        background-color: rgba(226, 87, 31, 0.05);
+      }
+      .menu-row:last-child {
+        border-bottom: none;
+      }
+      .menu-row-name {
+        font-family: "Shippori Mincho", serif;
+        font-size: 1.15rem;
+        color: var(--paper);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+      .menu-row-price {
+        font-size: 1.02rem;
+        color: var(--gold);
+        white-space: nowrap;
+        letter-spacing: 0.02em;
+      }
+      .mini-tag {
+        font-size: 0.62rem;
+        letter-spacing: 0.05em;
+        color: var(--ember);
+        border: 1px solid rgba(226, 87, 31, 0.45);
+        border-radius: 999px;
+        padding: 0.15rem 0.55rem;
+      }
+      .row-arrow {
+        color: var(--paper-dim);
+        transition:
+          transform 0.3s ease,
+          color 0.3s ease;
+      }
+      .menu-row:hover .row-arrow {
+        transform: translateX(4px);
+        color: var(--gold);
+      }
 
-  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .8s ease, transform .8s ease; }
-  .reveal.in{ opacity:1; transform:translateY(0); }
+      .fade-panel {
+        transition: opacity 0.35s ease;
+      }
+      .fade-panel.hidden-panel {
+        display: none;
+      }
 
-  .map-tile{
-    background:
-      repeating-linear-gradient(0deg, rgba(242,231,216,0.05) 0 1px, transparent 1px 34px),
-      repeating-linear-gradient(90deg, rgba(242,231,216,0.05) 0 1px, transparent 1px 34px),
-      linear-gradient(160deg, #241a15, #150f0d);
-    border:1px solid var(--line);
-  }
-  .social-ico{
-    width:32px; height:32px; border-radius:50%;
-    border:1px solid rgba(242,231,216,0.2);
-    display:flex; align-items:center; justify-content:center;
-    color:var(--paper-dim); transition:all .3s ease;
-  }
-  .social-ico:hover{ border-color:var(--ember); color:var(--ember); transform:translateY(-2px); }
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: translateY(0);
+      }
 
-  /* modals (shared pattern) */
-  .modal-backdrop{
-    position:fixed; inset:0; background:rgba(9,7,6,0.78); backdrop-filter:blur(4px);
-    z-index:100; display:flex; align-items:center; justify-content:center; padding:1.25rem;
-    opacity:0; pointer-events:none; transition:opacity .35s ease;
-  }
-  .modal-backdrop.open{ opacity:1; pointer-events:auto; }
-  .modal-box{
-    background:linear-gradient(160deg, #221813, #150f0d);
-    border:1px solid rgba(199,154,63,0.25);
-    box-shadow:0 40px 90px -20px rgba(0,0,0,0.7), 0 0 60px -20px rgba(226,87,31,0.3);
-    max-width:640px; width:100%; max-height:90vh; overflow-y:auto;
-    transform:translateY(18px) scale(.98); transition:transform .35s ease;
-  }
-  .modal-backdrop.open .modal-box{ transform:translateY(0) scale(1); }
-  .reserve-btn{
-    display:flex; align-items:center; gap:.85rem;
-    border:1px solid var(--line); background:rgba(242,231,216,0.03);
-    border-radius:.9rem; padding:.9rem 1.1rem;
-    transition:border-color .3s ease, background-color .3s ease, transform .3s ease;
-  }
-  .reserve-btn:hover{ border-color:var(--gold); background-color:rgba(199,154,63,0.08); transform:translateY(-2px); }
-  .reserve-ico{
-    width:38px; height:38px; border-radius:50%; flex-shrink:0;
-    display:flex; align-items:center; justify-content:center;
-    background:rgba(226,87,31,0.15); color:var(--ember);
-  }
+      .map-tile {
+        background:
+          repeating-linear-gradient(
+            0deg,
+            rgba(242, 231, 216, 0.05) 0 1px,
+            transparent 1px 34px
+          ),
+          repeating-linear-gradient(
+            90deg,
+            rgba(242, 231, 216, 0.05) 0 1px,
+            transparent 1px 34px
+          ),
+          linear-gradient(160deg, #241a15, #150f0d);
+        border: 1px solid var(--line);
+      }
+      .social-ico {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid rgba(242, 231, 216, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--paper-dim);
+        transition: all 0.3s ease;
+      }
+      .social-ico:hover {
+        border-color: var(--ember);
+        color: var(--ember);
+        transform: translateY(-2px);
+      }
 
-  /* item detail modal specifics */
-  .item-modal-box{ max-width:760px; }
-  .item-thumb{
-    border:1px solid var(--line);
-    overflow:hidden;
-  }
-  .item-thumb img{
-    display:block; width:100%; height:100%;
-    object-fit:cover; object-position:center;
-  }
-  .cat-pill{
-    display:inline-block; font-size:.72rem; letter-spacing:.05em; color:var(--gold);
-    background:rgba(199,154,63,0.12); border:1px solid rgba(199,154,63,0.35);
-    border-radius:999px; padding:.28rem .9rem;
-  }
-  .hash-pill{
-    display:inline-block; font-size:.72rem; color:var(--paper-dim);
-    border:1px solid var(--line); border-radius:999px; padding:.28rem .8rem;
-  }
+      /* modals (shared pattern) */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(9, 7, 6, 0.78);
+        backdrop-filter: blur(4px);
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.25rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.35s ease;
+      }
+      .modal-backdrop.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .modal-box {
+        background: linear-gradient(160deg, #221813, #150f0d);
+        border: 1px solid rgba(199, 154, 63, 0.25);
+        box-shadow:
+          0 40px 90px -20px rgba(0, 0, 0, 0.7),
+          0 0 60px -20px rgba(226, 87, 31, 0.3);
+        max-width: 640px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        transform: translateY(18px) scale(0.98);
+        transition: transform 0.35s ease;
+      }
+      .modal-backdrop.open .modal-box {
+        transform: translateY(0) scale(1);
+      }
+      .reserve-btn {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        border: 1px solid var(--line);
+        background: rgba(242, 231, 216, 0.03);
+        border-radius: 0.9rem;
+        padding: 0.9rem 1.1rem;
+        transition:
+          border-color 0.3s ease,
+          background-color 0.3s ease,
+          transform 0.3s ease;
+      }
+      .reserve-btn:hover {
+        border-color: var(--gold);
+        background-color: rgba(199, 154, 63, 0.08);
+        transform: translateY(-2px);
+      }
+      .reserve-ico {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(226, 87, 31, 0.15);
+        color: var(--ember);
+      }
 
-  ::-webkit-scrollbar{ width:8px; }
-  ::-webkit-scrollbar-track{ background:transparent; }
-  ::-webkit-scrollbar-thumb{ background:rgba(199,154,63,0.35); border-radius:99px; }
+      /* item detail modal specifics */
+      .item-modal-box {
+        max-width: 760px;
+      }
+      .item-thumb {
+        border: 1px solid var(--line);
+        overflow: hidden;
+      }
+      .item-thumb img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+      .cat-pill {
+        display: inline-block;
+        font-size: 0.72rem;
+        letter-spacing: 0.05em;
+        color: var(--gold);
+        background: rgba(199, 154, 63, 0.12);
+        border: 1px solid rgba(199, 154, 63, 0.35);
+        border-radius: 999px;
+        padding: 0.28rem 0.9rem;
+      }
+      .hash-pill {
+        display: inline-block;
+        font-size: 0.72rem;
+        color: var(--paper-dim);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 0.28rem 0.8rem;
+      }
 
-  @media (prefers-reduced-motion: reduce){
-    *{ animation:none !important; transition:none !important; }
-  }
-</style>
-</head>
-<body class="antialiased">
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(199, 154, 63, 0.35);
+        border-radius: 99px;
+      }
 
-<div class="grain"></div>
-<canvas id="embers"></canvas>
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <div class="grain"></div>
+    <canvas id="embers"></canvas>
 
-<!-- ============ HEADER ============ -->
-<header class="site-header">
-  <div class="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between h-[76px]">
-    <a href="index.html" class="f-logo text-2xl tracking-[0.18em] text-[var(--paper)]">EMBER</a>
+    <!-- ============ HEADER ============ -->
+    <header class="site-header">
+      <div
+        class="max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between h-[76px]"
+      >
+        <a
+          href="../0_top/index.html"
+          class="f-logo text-2xl tracking-[0.18em] text-[var(--paper)]"
+          >EMBER</a
+        >
 
-    <nav class="hidden lg:flex items-center gap-10">
-      <a href="index.html" class="nav-link">はじめに</a>
-      <a href="about.html" class="nav-link">お店について</a>
-      <a href="menu.html" class="nav-link active">お品書き</a>
-      <a href="#" class="nav-link">お知らせ</a>
-    </nav>
+        <nav
+          class="hidden lg:flex items-center gap-10"
+          aria-label="メインメニュー"
+        >
+          <a href="../0_top/index.html" class="nav-link">はじめに</a>
+          <a href="../1_about/index.html" class="nav-link">お店について</a>
+          <a href="./index.html" class="nav-link active" aria-current="page"
+            >お品書き</a
+          >
+          <a href="../3_news/index.html" class="nav-link">お知らせ</a>
+        </nav>
 
-    <div class="flex items-center gap-4">
-      <button aria-label="検索" class="hidden md:flex w-9 h-9 rounded-full border border-[var(--line)] items-center justify-center text-[var(--paper-dim)] hover:text-[var(--gold)] hover:border-[var(--gold)] transition-colors">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      </button>
-      <button class="btn-ember" onclick="openReserveModal()">ご予約</button>
-      <button id="menuToggle" class="lg:hidden w-9 h-9 flex flex-col items-center justify-center gap-[5px]" aria-label="メニュー">
-        <span class="block w-5 h-px bg-[var(--paper)]"></span>
-        <span class="block w-5 h-px bg-[var(--paper)]"></span>
-      </button>
-    </div>
-  </div>
+        <div class="flex items-center gap-4">
+          <form
+            class="header-search header-search--desktop"
+            action="../4_search/index.html"
+            method="get"
+            role="search"
+          >
+            <input
+              type="search"
+              name="q"
+              placeholder="キーワード検索"
+              autocomplete="off"
+            />
+            <button type="submit" aria-label="検索">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-4.3-4.3" />
+              </svg>
+            </button>
+          </form>
+          <button class="btn-ember" onclick="openReserveModal()">ご予約</button>
+          <button
+            id="menuToggle"
+            class="lg:hidden w-9 h-9 flex flex-col items-center justify-center gap-[5px]"
+            aria-label="メニュー"
+          >
+            <span class="block w-5 h-px bg-[var(--paper)]"></span>
+            <span class="block w-5 h-px bg-[var(--paper)]"></span>
+            <span class="block w-5 h-px bg-[var(--paper)]"></span>
+          </button>
+        </div>
+      </div>
 
-  <div id="mobileNav" class="lg:hidden max-h-0 overflow-hidden transition-[max-height] duration-500 ease-out bg-[rgba(18,14,12,0.97)] border-t border-[var(--line)]">
-    <nav class="flex flex-col px-6 py-5 gap-4">
-      <a href="index.html" class="nav-link">はじめに</a>
-      <a href="about.html" class="nav-link">お店について</a>
-      <a href="menu.html" class="nav-link active">お品書き</a>
-      <a href="#" class="nav-link">お知らせ</a>
-    </nav>
-  </div>
-</header>
+      <div
+        id="mobileNav"
+        class="lg:hidden max-h-0 overflow-hidden transition-[max-height] duration-500 ease-out bg-[rgba(18,14,12,0.97)] border-t border-[var(--line)]"
+      >
+        <nav
+          class="flex flex-col px-6 py-5 gap-4"
+          aria-label="モバイルメニュー"
+        >
+          <a href="../0_top/index.html" class="nav-link">はじめに</a>
+          <a href="../1_about/index.html" class="nav-link">お店について</a>
+          <a href="./index.html" class="nav-link active" aria-current="page"
+            >お品書き</a
+          >
+          <a href="../3_news/index.html" class="nav-link">お知らせ</a>
+          <form
+            class="header-search header-search--mobile"
+            action="../4_search/index.html"
+            method="get"
+            role="search"
+          >
+            <input
+              type="search"
+              name="q"
+              placeholder="キーワード検索"
+              autocomplete="off"
+            />
+            <button type="submit" aria-label="検索">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <circle cx="11" cy="11" r="7" />
+                <path d="M21 21l-4.3-4.3" />
+              </svg>
+            </button>
+          </form>
+        </nav>
+      </div>
+    </header>
 
-<!-- ============ BREADCRUMB ============ -->
-<div class="breadcrumb px-5 md:px-8">
-  <div class="max-w-7xl mx-auto text-xs md:text-sm flex items-center">
-    <a href="index.html">はじめに</a>
-    <span class="sep">／</span>
-    <span class="current">お品書き</span>
-  </div>
-</div>
-
-<!-- ============ PAGE HEADING ============ -->
-<section class="px-5 md:px-8 pt-8 pb-10">
-  <div class="max-w-5xl mx-auto">
-    <p class="eyebrow mb-3 reveal">MENU</p>
-    <h1 class="f-display text-3xl md:text-4xl text-[var(--paper)] mb-4 reveal">お品書き</h1>
-    <p class="text-sm text-[var(--paper-dim)] leading-relaxed reveal">
-      炭火で炙った肴から、季節の日本酒まで。気になる一品を選ぶと、詳しい説明がご覧いただけます。
-    </p>
-  </div>
-</section>
-
-<!-- ============ CATEGORY TABS + LIST ============ -->
-<section class="px-5 md:px-8 pb-16">
-  <div class="max-w-5xl mx-auto reveal">
-    <div class="tab-scroll flex border-b border-[var(--line)]" id="tabBar">
-      <button class="cat-tab active" data-cat="drink">お飲み物</button>
-      <button class="cat-tab" data-cat="staple">主食</button>
-      <button class="cat-tab" data-cat="starter">前菜</button>
-      <button class="cat-tab" data-cat="otsumami">おつまみ</button>
-    </div>
-
-    <div id="listArea" class="mt-2"></div>
-
-    <p class="text-xs text-[var(--paper-dim)] mt-8">※お値段は税込み価格になります。</p>
-  </div>
-</section>
-
-<!-- ============ FOOTER ============ -->
-<footer class="px-5 md:px-8 pt-16 pb-8 border-t border-[var(--line)]">
-  <div class="max-w-7xl mx-auto grid md:grid-cols-[1.3fr_0.8fr_0.9fr_1fr] gap-12 md:gap-8">
-    <div>
-      <p class="f-logo text-2xl tracking-[0.18em] text-[var(--paper)] mb-4">EMBER</p>
-      <p class="text-sm text-[var(--paper-dim)] leading-relaxed mb-6">灯りひとつ、酒肴ひとつ。<br>今夜のひとときを、EMBERで。</p>
-      <div class="flex items-center gap-3">
-        <a href="#" class="social-ico" aria-label="Facebook"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z"/></svg></a>
-        <a href="#" class="social-ico" aria-label="X"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2H21l-6.6 7.5L22.2 22h-6.6l-5.2-6.8L4.4 22H1.6l7.1-8.1L1 2h6.8l4.7 6.2L18.2 2z"/></svg></a>
-        <a href="#" class="social-ico" aria-label="Instagram"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.4" cy="6.6" r="1"/></svg></a>
-        <a href="#" class="social-ico" aria-label="YouTube"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12s0-3.2-.4-4.7a2.6 2.6 0 00-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.5a2.6 2.6 0 00-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.7a2.6 2.6 0 001.8 1.8C5.7 19 12 19 12 19s6.3 0 7.8-.5a2.6 2.6 0 001.8-1.8c.4-1.5.4-4.7.4-4.7zM10 15.3V8.7L15.8 12 10 15.3z"/></svg></a>
-        <a href="#" class="social-ico" aria-label="TikTok"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.2v13.9a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .9.1V9.9a6 6 0 105 6V8.6a7.2 7.2 0 004.2 1.3V6.7a4 4 0 01-4-4.7z"/></svg></a>
+    <!-- ============ BREADCRUMB ============ -->
+    <div class="breadcrumb px-5 md:px-8">
+      <div class="max-w-7xl mx-auto text-xs md:text-sm flex items-center">
+        <a href="../0_top/index.html">はじめに</a>
+        <span class="sep">／</span>
+        <span class="current">お品書き</span>
       </div>
     </div>
 
-    <div>
-      <p class="f-display text-[var(--gold)] mb-4">サイトマップ</p>
-      <ul class="space-y-2.5 text-sm text-[var(--paper-dim)]">
-        <li><a href="index.html" class="hover:text-[var(--paper)] transition-colors">はじめに</a></li>
-        <li><a href="about.html" class="hover:text-[var(--paper)] transition-colors">お店について</a></li>
-        <li><a href="menu.html" class="hover:text-[var(--paper)] transition-colors">お品書き</a></li>
-        <li><a href="#" class="hover:text-[var(--paper)] transition-colors">お知らせ</a></li>
-      </ul>
-    </div>
+    <!-- ============ PAGE HEADING ============ -->
+    <section class="px-5 md:px-8 pt-8 pb-10">
+      <div class="max-w-5xl mx-auto">
+        <p class="eyebrow mb-3 reveal">MENU</p>
+        <h1
+          class="f-display text-3xl md:text-4xl text-[var(--paper)] mb-4 reveal"
+        >
+          お品書き
+        </h1>
+        <p class="text-sm text-[var(--paper-dim)] leading-relaxed reveal">
+          炭火で炙った肴から、季節の日本酒まで。気になる一品を選ぶと、詳しい説明がご覧いただけます。
+        </p>
+      </div>
+    </section>
 
-    <div>
-      <p class="f-display text-[var(--gold)] mb-4">オーナー</p>
-      <p class="text-sm text-[var(--paper-dim)] mb-6">店主　鈴木一郎</p>
-      <p class="f-display text-[var(--gold)] mb-4">お問い合わせ</p>
-      <p class="text-sm text-[var(--paper-dim)]">ember@sample.com</p>
-      <p class="text-sm text-[var(--paper-dim)]">03-XXXX-XXXX</p>
-    </div>
+    <!-- ============ CATEGORY TABS + LIST ============ -->
+    <section class="px-5 md:px-8 pb-16">
+      <div class="max-w-5xl mx-auto reveal">
+        <div class="tab-scroll flex border-b border-[var(--line)]" id="tabBar">
+          <button class="cat-tab active" data-cat="drink">お飲み物</button>
+          <button class="cat-tab" data-cat="staple">主食</button>
+          <button class="cat-tab" data-cat="starter">前菜</button>
+          <button class="cat-tab" data-cat="otsumami">おつまみ</button>
+        </div>
 
-    <div>
-      <p class="f-display text-[var(--gold)] mb-4">ご住所</p>
-      <p class="text-sm text-[var(--paper-dim)] mb-5 leading-relaxed">東京都新宿区◯◯町<br>3丁目8-1</p>
-      <div class="map-tile rounded-xl h-32 relative overflow-hidden">
-        <div class="absolute inset-0 flex items-center justify-center">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="var(--ember)"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+        <div id="listArea" class="mt-2"></div>
+
+        <p class="text-xs text-[var(--paper-dim)] mt-8">
+          ※お値段は税込み価格になります。
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="px-5 md:px-8 pt-16 pb-8 border-t border-[var(--line)]">
+      <div
+        class="max-w-7xl mx-auto grid md:grid-cols-[1.3fr_0.8fr_0.9fr_1fr] gap-12 md:gap-8"
+      >
+        <div>
+          <p class="f-logo text-2xl tracking-[0.18em] text-[var(--paper)] mb-4">
+            EMBER
+          </p>
+          <p class="text-sm text-[var(--paper-dim)] leading-relaxed mb-6">
+            灯りひとつ、酒肴ひとつ。<br />今夜のひとときを、EMBERで。
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="#" class="social-ico" aria-label="Facebook"
+              ><svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z"
+                /></svg
+            ></a>
+            <a href="#" class="social-ico" aria-label="X"
+              ><svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M18.2 2H21l-6.6 7.5L22.2 22h-6.6l-5.2-6.8L4.4 22H1.6l7.1-8.1L1 2h6.8l4.7 6.2L18.2 2z"
+                /></svg
+            ></a>
+            <a href="#" class="social-ico" aria-label="Instagram"
+              ><svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="3.6" />
+                <circle cx="17.4" cy="6.6" r="1" /></svg
+            ></a>
+            <a href="#" class="social-ico" aria-label="YouTube"
+              ><svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M22 12s0-3.2-.4-4.7a2.6 2.6 0 00-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.5a2.6 2.6 0 00-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.7a2.6 2.6 0 001.8 1.8C5.7 19 12 19 12 19s6.3 0 7.8-.5a2.6 2.6 0 001.8-1.8c.4-1.5.4-4.7.4-4.7zM10 15.3V8.7L15.8 12 10 15.3z"
+                /></svg
+            ></a>
+            <a href="#" class="social-ico" aria-label="TikTok"
+              ><svg
+                width="13"
+                height="13"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M16.6 2h-3.2v13.9a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .9.1V9.9a6 6 0 105 6V8.6a7.2 7.2 0 004.2 1.3V6.7a4 4 0 01-4-4.7z"
+                /></svg
+            ></a>
+          </div>
+        </div>
+
+        <div>
+          <p class="f-display text-[var(--gold)] mb-4">サイトマップ</p>
+          <ul class="space-y-3 text-sm">
+            <li><a href="../0_top/index.html" class="nav-link">はじめに</a></li>
+            <li>
+              <a href="../1_about/index.html" class="nav-link">お店について</a>
+            </li>
+            <li>
+              <a href="./index.html" class="nav-link active" aria-current="page"
+                >お品書き</a
+              >
+            </li>
+            <li>
+              <a href="../3_news/index.html" class="nav-link">お知らせ</a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="f-display text-[var(--gold)] mb-4">オーナー</p>
+          <p class="text-sm text-[var(--paper-dim)] mb-6">店主　鈴木一郎</p>
+          <p class="f-display text-[var(--gold)] mb-4">お問い合わせ</p>
+          <p class="text-sm text-[var(--paper-dim)]">ember@sample.com</p>
+          <p class="text-sm text-[var(--paper-dim)]">03-XXXX-XXXX</p>
+        </div>
+
+        <div>
+          <p class="f-display text-[var(--gold)] mb-4">ご住所</p>
+          <p class="text-sm text-[var(--paper-dim)] mb-5 leading-relaxed">
+            東京都新宿区◯◯町<br />3丁目8-1
+          </p>
+          <div class="map-tile rounded-xl h-32 relative overflow-hidden">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="var(--ember)"
+              >
+                <path
+                  d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="max-w-7xl mx-auto border-t border-[var(--line)] mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--paper-dim)]"
+      >
+        <p>Copyright © 2026 EMBER | All Rights Reserved</p>
+        <div class="flex items-center gap-5">
+          <a href="#" class="hover:text-[var(--paper)] transition-colors"
+            >Terms and Conditions</a
+          >
+          <a href="#" class="hover:text-[var(--paper)] transition-colors"
+            >Privacy Policy</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- ============ ITEM DETAIL MODAL ============ -->
+    <div
+      class="modal-backdrop"
+      id="itemModalBackdrop"
+      onclick="closeOnBackdrop(event, 'itemModalBackdrop')"
+    >
+      <div class="modal-box item-modal-box rounded-2xl p-6 md:p-9">
+        <div class="flex items-start justify-between gap-4 mb-6">
+          <h3
+            id="itemName"
+            class="f-display text-2xl md:text-3xl text-[var(--paper)]"
+          >
+            ビール
+          </h3>
+          <button
+            onclick="closeModal('itemModalBackdrop')"
+            aria-label="閉じる"
+            class="w-9 h-9 rounded-full border border-[var(--line)] flex items-center justify-center text-[var(--paper-dim)] hover:text-[var(--ember)] hover:border-[var(--ember)] transition-colors flex-shrink-0"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+        <p id="itemPrice" class="text-xl text-[var(--gold)] mb-6">
+          700円（税込み）
+        </p>
+
+        <div class="grid sm:grid-cols-[200px_1fr] gap-6">
+          <div class="item-thumb rounded-2xl h-48 sm:h-full w-full">
+            <img
+              src="../img/menu_00.webp"
+              alt=""
+              width="800"
+              height="450"
+              decoding="async"
+            />
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+              <span id="itemCat" class="cat-pill">お飲み物</span>
+            </div>
+            <div id="itemHashtags" class="flex flex-wrap gap-2 mb-5"></div>
+            <p
+              id="itemDesc"
+              class="text-sm text-[var(--paper-dim)] leading-relaxed"
+            ></p>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="max-w-7xl mx-auto border-t border-[var(--line)] mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--paper-dim)]">
-    <p>Copyright © 2026 EMBER | All Rights Reserved</p>
-    <div class="flex items-center gap-5">
-      <a href="#" class="hover:text-[var(--paper)] transition-colors">Terms and Conditions</a>
-      <a href="#" class="hover:text-[var(--paper)] transition-colors">Privacy Policy</a>
-    </div>
-  </div>
-</footer>
-
-<!-- ============ ITEM DETAIL MODAL ============ -->
-<div class="modal-backdrop" id="itemModalBackdrop" onclick="closeOnBackdrop(event,'itemModalBackdrop')">
-  <div class="modal-box item-modal-box rounded-2xl p-6 md:p-9">
-    <div class="flex items-start justify-between gap-4 mb-6">
-      <h3 id="itemName" class="f-display text-2xl md:text-3xl text-[var(--paper)]">ビール</h3>
-      <button onclick="closeModal('itemModalBackdrop')" aria-label="閉じる" class="w-9 h-9 rounded-full border border-[var(--line)] flex items-center justify-center text-[var(--paper-dim)] hover:text-[var(--ember)] hover:border-[var(--ember)] transition-colors flex-shrink-0">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </div>
-    <p id="itemPrice" class="text-xl text-[var(--gold)] mb-6">700円（税込み）</p>
-
-    <div class="grid sm:grid-cols-[200px_1fr] gap-6">
-      <div class="item-thumb rounded-2xl h-48 sm:h-full w-full">
-        <img src="../img/menu_00.webp" alt="" width="800" height="450" decoding="async">
-      </div>
-      <div>
-        <div class="flex flex-wrap items-center gap-2 mb-4">
-          <span id="itemCat" class="cat-pill">お飲み物</span>
+    <!-- ============ RESERVATION MODAL ============ -->
+    <div
+      class="modal-backdrop"
+      id="modalBackdrop"
+      onclick="closeOnBackdrop(event, 'modalBackdrop')"
+    >
+      <div class="modal-box rounded-2xl p-6 md:p-9">
+        <div class="flex items-center justify-between mb-8">
+          <h3 class="f-display text-2xl text-[var(--paper)]">ご予約</h3>
+          <button
+            onclick="closeModal('modalBackdrop')"
+            aria-label="閉じる"
+            class="w-9 h-9 rounded-full border border-[var(--line)] flex items-center justify-center text-[var(--paper-dim)] hover:text-[var(--ember)] hover:border-[var(--ember)] transition-colors"
+          >
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
         </div>
-        <div id="itemHashtags" class="flex flex-wrap gap-2 mb-5"></div>
-        <p id="itemDesc" class="text-sm text-[var(--paper-dim)] leading-relaxed"></p>
+
+        <div class="grid sm:grid-cols-2 gap-3.5">
+          <a href="#" class="reserve-btn">
+            <span class="reserve-ico"
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <path d="M8 2v4M16 2v4M3 10h18" /></svg
+            ></span>
+            <span class="text-sm text-[var(--paper)]">Rakuten ぐるなび</span>
+          </a>
+          <a href="#" class="reserve-btn">
+            <span class="reserve-ico"
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M4 4l16 16M9 4h11v11" /></svg
+            ></span>
+            <span class="text-sm text-[var(--paper)]">食べログ</span>
+          </a>
+          <a href="#" class="reserve-btn">
+            <span class="reserve-ico"
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M12 3v18M6 8c0 3 2.7 4 6 4s6 1 6 4" /></svg
+            ></span>
+            <span class="text-sm text-[var(--paper)]">HOT PEPPER グルメ</span>
+          </a>
+          <a href="#" class="reserve-btn">
+            <span class="reserve-ico"
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M8 12l3 3 5-6" /></svg
+            ></span>
+            <span class="text-sm text-[var(--paper)]">一休.com</span>
+          </a>
+          <a href="#" class="reserve-btn sm:col-span-2">
+            <span
+              class="reserve-ico"
+              style="background: rgba(6, 199, 85, 0.15); color: #06c755"
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M12 2C6.5 2 2 5.8 2 10.4c0 3.7 2.9 6.9 6.9 8-.3.9-1.1 3.1-1.2 3.5-.2.5.2.5.4.4.2-.1 2.8-1.9 4-2.7.6.1 1.3.1 1.9.1 5.5 0 10-3.8 10-8.3S17.5 2 12 2z"
+                /></svg
+            ></span>
+            <span class="text-sm text-[var(--paper)]">LINEで予約する</span>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-4 my-8">
+          <span class="flex-1 h-px bg-[var(--line)]"></span>
+          <span class="text-xs tracking-[0.2em] text-[var(--paper-dim)]"
+            >OR</span
+          >
+          <span class="flex-1 h-px bg-[var(--line)]"></span>
+        </div>
+
+        <div class="text-center">
+          <p class="f-display text-lg text-[var(--gold)] mb-3">お問い合わせ</p>
+          <p class="text-sm text-[var(--paper-dim)]">ember@sample.com</p>
+          <p class="text-sm text-[var(--paper-dim)]">03-XXXX-XXXX</p>
+        </div>
       </div>
     </div>
-  </div>
-</div>
 
-<!-- ============ RESERVATION MODAL ============ -->
-<div class="modal-backdrop" id="modalBackdrop" onclick="closeOnBackdrop(event,'modalBackdrop')">
-  <div class="modal-box rounded-2xl p-6 md:p-9">
-    <div class="flex items-center justify-between mb-8">
-      <h3 class="f-display text-2xl text-[var(--paper)]">ご予約</h3>
-      <button onclick="closeModal('modalBackdrop')" aria-label="閉じる" class="w-9 h-9 rounded-full border border-[var(--line)] flex items-center justify-center text-[var(--paper-dim)] hover:text-[var(--ember)] hover:border-[var(--ember)] transition-colors">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </div>
+    <script>
+      /* ---------- menu data ---------- */
+      const CATS = {
+        drink: "お飲み物",
+        staple: "主食",
+        starter: "前菜",
+        otsumami: "おつまみ",
+      };
 
-    <div class="grid sm:grid-cols-2 gap-3.5">
-      <a href="#" class="reserve-btn">
-        <span class="reserve-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span>
-        <span class="text-sm text-[var(--paper)]">Rakuten ぐるなび</span>
-      </a>
-      <a href="#" class="reserve-btn">
-        <span class="reserve-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l16 16M9 4h11v11"/></svg></span>
-        <span class="text-sm text-[var(--paper)]">食べログ</span>
-      </a>
-      <a href="#" class="reserve-btn">
-        <span class="reserve-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M6 8c0 3 2.7 4 6 4s6 1 6 4"/></svg></span>
-        <span class="text-sm text-[var(--paper)]">HOT PEPPER グルメ</span>
-      </a>
-      <a href="#" class="reserve-btn">
-        <span class="reserve-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span>
-        <span class="text-sm text-[var(--paper)]">一休.com</span>
-      </a>
-      <a href="#" class="reserve-btn sm:col-span-2">
-        <span class="reserve-ico" style="background:rgba(6,199,85,0.15); color:#06c755;"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 5.8 2 10.4c0 3.7 2.9 6.9 6.9 8-.3.9-1.1 3.1-1.2 3.5-.2.5.2.5.4.4.2-.1 2.8-1.9 4-2.7.6.1 1.3.1 1.9.1 5.5 0 10-3.8 10-8.3S17.5 2 12 2z"/></svg></span>
-        <span class="text-sm text-[var(--paper)]">LINEで予約する</span>
-      </a>
-    </div>
+      const ITEMS = [
+        {
+          cat: "drink",
+          name: "ビール",
+          price: "700円（税込み）",
+          tags: ["#ビール", "#定番"],
+          desc: "キリッと冷やした生ビール。一杯目にふさわしい、飲みごたえのある王道の一杯。",
+        },
+        {
+          cat: "drink",
+          name: "チューハイ",
+          price: "700円（税込み）",
+          tags: ["#チューハイ", "#低アルコール"],
+          desc: "季節のフルーツを使ったチューハイ。すっきりとした後味で食事にもよく合う。",
+        },
+        {
+          cat: "drink",
+          name: "ウォッカ",
+          price: "700円（税込み）",
+          tags: ["#ウォッカ", "#ロック"],
+          desc: "クセのないクリアな味わい。ロック・ソーダ割りなど、お好みでどうぞ。",
+        },
+        {
+          cat: "drink",
+          name: "日本酒",
+          price: "700円（税込み）",
+          tags: ["#日本酒", "#季節限定"],
+          desc: "蔵元から直送される、その季節ならではの一本。冷や・熱燗どちらでも。",
+        },
+        {
+          cat: "drink",
+          name: "ワイン",
+          price: "700円（税込み）",
+          tags: ["#ワイン", "#グラス"],
+          desc: "赤・白ともにグラスでご用意。炭火焼きの香ばしさによく合う一杯です。",
+        },
+        {
+          cat: "drink",
+          name: "ウイスキー",
+          price: "1,000円（税込み）",
+          tags: ["#ウイスキー", "#ハイボール"],
+          desc: "ロック・水割り・ハイボールなど、飲み方はお好みで承ります。",
+        },
 
-    <div class="flex items-center gap-4 my-8">
-      <span class="flex-1 h-px bg-[var(--line)]"></span>
-      <span class="text-xs tracking-[0.2em] text-[var(--paper-dim)]">OR</span>
-      <span class="flex-1 h-px bg-[var(--line)]"></span>
-    </div>
+        {
+          cat: "staple",
+          name: "石焼きビビンバ",
+          price: "980円（税込み）",
+          tags: ["#ご飯もの", "#人気"],
+          desc: "熱々の石鍋でおこげを作りながら仕上げる、しめに人気の一皿。",
+        },
+        {
+          cat: "staple",
+          name: "焼きおにぎり茶漬け",
+          price: "680円（税込み）",
+          tags: ["#しめ", "#出汁"],
+          desc: "香ばしく炙ったおにぎりに、香り高い出汁をかけていただくしめの定番。",
+        },
+        {
+          cat: "staple",
+          name: "鶏飯（けいはん）",
+          price: "880円（税込み）",
+          tags: ["#鶏", "#ご飯もの"],
+          desc: "鶏の旨味がしみ込んだ炊き込みご飯。〆にちょうど良い軽さです。",
+        },
+        {
+          cat: "staple",
+          name: "炙り明太子茶漬け",
+          price: "780円（税込み）",
+          tags: ["#明太子", "#季節限定"],
+          desc: "炙って香ばしさを引き出した明太子と、さらりとした出汁の相性が抜群。",
+        },
 
-    <div class="text-center">
-      <p class="f-display text-lg text-[var(--gold)] mb-3">お問い合わせ</p>
-      <p class="text-sm text-[var(--paper-dim)]">ember@sample.com</p>
-      <p class="text-sm text-[var(--paper-dim)]">03-XXXX-XXXX</p>
-    </div>
-  </div>
-</div>
+        {
+          cat: "starter",
+          name: "自家製冷奴",
+          price: "480円（税込み）",
+          tags: ["#豆腐", "#定番"],
+          desc: "毎朝仕込む自家製豆腐。薬味とともに、まずは一品目にどうぞ。",
+        },
+        {
+          cat: "starter",
+          name: "出汁巻き玉子",
+          price: "580円（税込み）",
+          tags: ["#卵", "#人気"],
+          desc: "ふわふわに巻き上げた出汁巻き玉子。大根おろしを添えて。",
+        },
+        {
+          cat: "starter",
+          name: "自家製ぬか漬け盛り合わせ",
+          price: "520円（税込み）",
+          tags: ["#野菜", "#発酵"],
+          desc: "数年継ぎ足しているぬか床で漬けた、季節野菜の盛り合わせ。",
+        },
+        {
+          cat: "starter",
+          name: "焼き野菜の盛り合わせ",
+          price: "680円（税込み）",
+          tags: ["#野菜", "#炭火"],
+          desc: "炭火でじっくり焼き上げた季節野菜。素材そのものの甘みをお楽しみください。",
+        },
 
-<script>
-  /* ---------- menu data ---------- */
-  const CATS = { drink:'お飲み物', staple:'主食', starter:'前菜', otsumami:'おつまみ' };
+        {
+          cat: "otsumami",
+          name: "炭火焼き鳥盛り合わせ",
+          price: "980円（税込み）",
+          tags: ["#焼き鳥", "#人気"],
+          desc: "もも・つくね・皮など、部位ごとに焼き加減を変えた盛り合わせ。",
+        },
+        {
+          cat: "otsumami",
+          name: "厚切りベーコンの炙り",
+          price: "780円（税込み）",
+          tags: ["#ベーコン", "#炭火"],
+          desc: "分厚く切ったベーコンを炭火でじっくり炙り、脂を程よく落として。",
+        },
+        {
+          cat: "otsumami",
+          name: "揚げ出し豆腐",
+          price: "580円（税込み）",
+          tags: ["#豆腐", "#定番"],
+          desc: "外はカリッと、中はとろり。出汁の効いたつゆでどうぞ。",
+        },
+        {
+          cat: "otsumami",
+          name: "手羽先の唐揚げ",
+          price: "680円（税込み）",
+          tags: ["#鶏", "#揚げ物"],
+          desc: "甘辛いたれに絡めた、ぱりっと揚がった手羽先。ビールとの相性抜群。",
+        },
+      ];
 
-  const ITEMS = [
-    { cat:'drink', name:'ビール', price:'700円（税込み）', tags:['#ビール','#定番'], desc:'キリッと冷やした生ビール。一杯目にふさわしい、飲みごたえのある王道の一杯。' },
-    { cat:'drink', name:'チューハイ', price:'700円（税込み）', tags:['#チューハイ','#低アルコール'], desc:'季節のフルーツを使ったチューハイ。すっきりとした後味で食事にもよく合う。' },
-    { cat:'drink', name:'ウォッカ', price:'700円（税込み）', tags:['#ウォッカ','#ロック'], desc:'クセのないクリアな味わい。ロック・ソーダ割りなど、お好みでどうぞ。' },
-    { cat:'drink', name:'日本酒', price:'700円（税込み）', tags:['#日本酒','#季節限定'], desc:'蔵元から直送される、その季節ならではの一本。冷や・熱燗どちらでも。' },
-    { cat:'drink', name:'ワイン', price:'700円（税込み）', tags:['#ワイン','#グラス'], desc:'赤・白ともにグラスでご用意。炭火焼きの香ばしさによく合う一杯です。' },
-    { cat:'drink', name:'ウイスキー', price:'1,000円（税込み）', tags:['#ウイスキー','#ハイボール'], desc:'ロック・水割り・ハイボールなど、飲み方はお好みで承ります。' },
+      const listArea = document.getElementById("listArea");
 
-    { cat:'staple', name:'石焼きビビンバ', price:'980円（税込み）', tags:['#ご飯もの','#人気'], desc:'熱々の石鍋でおこげを作りながら仕上げる、しめに人気の一皿。' },
-    { cat:'staple', name:'焼きおにぎり茶漬け', price:'680円（税込み）', tags:['#しめ','#出汁'], desc:'香ばしく炙ったおにぎりに、香り高い出汁をかけていただくしめの定番。' },
-    { cat:'staple', name:'鶏飯（けいはん）', price:'880円（税込み）', tags:['#鶏','#ご飯もの'], desc:'鶏の旨味がしみ込んだ炊き込みご飯。〆にちょうど良い軽さです。' },
-    { cat:'staple', name:'炙り明太子茶漬け', price:'780円（税込み）', tags:['#明太子','#季節限定'], desc:'炙って香ばしさを引き出した明太子と、さらりとした出汁の相性が抜群。' },
-
-    { cat:'starter', name:'自家製冷奴', price:'480円（税込み）', tags:['#豆腐','#定番'], desc:'毎朝仕込む自家製豆腐。薬味とともに、まずは一品目にどうぞ。' },
-    { cat:'starter', name:'出汁巻き玉子', price:'580円（税込み）', tags:['#卵','#人気'], desc:'ふわふわに巻き上げた出汁巻き玉子。大根おろしを添えて。' },
-    { cat:'starter', name:'自家製ぬか漬け盛り合わせ', price:'520円（税込み）', tags:['#野菜','#発酵'], desc:'数年継ぎ足しているぬか床で漬けた、季節野菜の盛り合わせ。' },
-    { cat:'starter', name:'焼き野菜の盛り合わせ', price:'680円（税込み）', tags:['#野菜','#炭火'], desc:'炭火でじっくり焼き上げた季節野菜。素材そのものの甘みをお楽しみください。' },
-
-    { cat:'otsumami', name:'炭火焼き鳥盛り合わせ', price:'980円（税込み）', tags:['#焼き鳥','#人気'], desc:'もも・つくね・皮など、部位ごとに焼き加減を変えた盛り合わせ。' },
-    { cat:'otsumami', name:'厚切りベーコンの炙り', price:'780円（税込み）', tags:['#ベーコン','#炭火'], desc:'分厚く切ったベーコンを炭火でじっくり炙り、脂を程よく落として。' },
-    { cat:'otsumami', name:'揚げ出し豆腐', price:'580円（税込み）', tags:['#豆腐','#定番'], desc:'外はカリッと、中はとろり。出汁の効いたつゆでどうぞ。' },
-    { cat:'otsumami', name:'手羽先の唐揚げ', price:'680円（税込み）', tags:['#鶏','#揚げ物'], desc:'甘辛いたれに絡めた、ぱりっと揚がった手羽先。ビールとの相性抜群。' },
-  ];
-
-  const listArea = document.getElementById('listArea');
-
-  function renderList(cat){
-    const items = ITEMS.filter(i => i.cat === cat);
-    listArea.innerHTML = items.map((item, idx) => `
+      function renderList(cat) {
+        const items = ITEMS.filter((i) => i.cat === cat);
+        listArea.innerHTML = items
+          .map(
+            (item, idx) => `
       <div class="menu-row" data-idx="${ITEMS.indexOf(item)}">
         <span class="menu-row-name">${item.name}</span>
         <span class="flex items-center gap-4">
@@ -447,104 +1135,142 @@
           <svg class="row-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
         </span>
       </div>
-    `).join('');
-    listArea.querySelectorAll('.menu-row').forEach(row => {
-      row.addEventListener('click', () => openItemModal(ITEMS[+row.dataset.idx]));
-    });
-  }
+    `,
+          )
+          .join("");
+        listArea.querySelectorAll(".menu-row").forEach((row) => {
+          row.addEventListener("click", () =>
+            openItemModal(ITEMS[+row.dataset.idx]),
+          );
+        });
+      }
 
-  const tabBar = document.getElementById('tabBar');
-  tabBar.querySelectorAll('.cat-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabBar.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      renderList(tab.dataset.cat);
-    });
-  });
-  renderList('drink');
+      const tabBar = document.getElementById("tabBar");
+      tabBar.querySelectorAll(".cat-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          tabBar
+            .querySelectorAll(".cat-tab")
+            .forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          renderList(tab.dataset.cat);
+        });
+      });
+      renderList("drink");
 
-  /* ---------- item modal ---------- */
-  function openItemModal(item){
-    document.getElementById('itemName').textContent = item.name;
-    document.getElementById('itemPrice').textContent = item.price;
-    document.getElementById('itemCat').textContent = CATS[item.cat];
-    document.getElementById('itemDesc').textContent = item.desc;
-    document.getElementById('itemHashtags').innerHTML = item.tags.map(t => `<span class="hash-pill">${t}</span>`).join('');
-    document.getElementById('itemModalBackdrop').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
+      /* ---------- item modal ---------- */
+      function openItemModal(item) {
+        document.getElementById("itemName").textContent = item.name;
+        document.getElementById("itemPrice").textContent = item.price;
+        document.getElementById("itemCat").textContent = CATS[item.cat];
+        document.getElementById("itemDesc").textContent = item.desc;
+        document.getElementById("itemHashtags").innerHTML = item.tags
+          .map((t) => `<span class="hash-pill">${t}</span>`)
+          .join("");
+        document.getElementById("itemModalBackdrop").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
 
-  /* ---------- shared modal helpers ---------- */
-  function openReserveModal(){
-    document.getElementById('modalBackdrop').classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeModal(id){
-    document.getElementById(id).classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  function closeOnBackdrop(e, id){
-    if(e.target.id === id) closeModal(id);
-  }
-  document.addEventListener('keydown', e => {
-    if(e.key === 'Escape'){ closeModal('itemModalBackdrop'); closeModal('modalBackdrop'); }
-  });
+      /* ---------- shared modal helpers ---------- */
+      function openReserveModal() {
+        document.getElementById("modalBackdrop").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      function closeOnBackdrop(e, id) {
+        if (e.target.id === id) closeModal(id);
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeModal("itemModalBackdrop");
+          closeModal("modalBackdrop");
+        }
+      });
 
-  /* ---------- mobile nav ---------- */
-  const menuToggle = document.getElementById('menuToggle');
-  const mobileNav = document.getElementById('mobileNav');
-  let navOpen = false;
-  menuToggle.addEventListener('click', () => {
-    navOpen = !navOpen;
-    mobileNav.style.maxHeight = navOpen ? mobileNav.scrollHeight + 'px' : '0px';
-  });
-  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    navOpen = false; mobileNav.style.maxHeight = '0px';
-  }));
+      /* ---------- mobile nav ---------- */
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileNav = document.getElementById("mobileNav");
+      let navOpen = false;
+      menuToggle.addEventListener("click", () => {
+        navOpen = !navOpen;
+        mobileNav.style.maxHeight = navOpen
+          ? mobileNav.scrollHeight + "px"
+          : "0px";
+      });
+      mobileNav.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => {
+          navOpen = false;
+          mobileNav.style.maxHeight = "0px";
+        }),
+      );
 
-  /* ---------- reveal on scroll ---------- */
-  const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if(entry.isIntersecting){ entry.target.classList.add('in'); io.unobserve(entry.target); }
-    });
-  }, { threshold: 0.15 });
-  revealEls.forEach(el => io.observe(el));
+      /* ---------- reveal on scroll ---------- */
+      const revealEls = document.querySelectorAll(".reveal");
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15 },
+      );
+      revealEls.forEach((el) => io.observe(el));
 
-  /* ---------- ember particles ---------- */
-  const canvas = document.getElementById('embers');
-  const ctx = canvas.getContext('2d');
-  let w, h, particles = [];
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* ---------- ember particles ---------- */
+      const canvas = document.getElementById("embers");
+      const ctx = canvas.getContext("2d");
+      let w,
+        h,
+        particles = [];
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
 
-  function resize(){ w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
-  window.addEventListener('resize', resize);
-  resize();
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resize);
+      resize();
 
-  function makeParticle(){
-    return {
-      x: Math.random()*w, y: h + Math.random()*80,
-      r: Math.random()*1.8 + 0.6, speed: Math.random()*0.5 + 0.25,
-      drift: (Math.random()-0.5)*0.4, alpha: Math.random()*0.5 + 0.25,
-      hue: Math.random() > 0.5 ? '226,87,31' : '199,154,63'
-    };
-  }
-  const COUNT = reduceMotion ? 0 : (window.innerWidth < 768 ? 18 : 34);
-  for(let i=0;i<COUNT;i++) particles.push({...makeParticle(), y: Math.random()*h});
+      function makeParticle() {
+        return {
+          x: Math.random() * w,
+          y: h + Math.random() * 80,
+          r: Math.random() * 1.8 + 0.6,
+          speed: Math.random() * 0.5 + 0.25,
+          drift: (Math.random() - 0.5) * 0.4,
+          alpha: Math.random() * 0.5 + 0.25,
+          hue: Math.random() > 0.5 ? "226,87,31" : "199,154,63",
+        };
+      }
+      const COUNT = reduceMotion ? 0 : window.innerWidth < 768 ? 18 : 34;
+      for (let i = 0; i < COUNT; i++)
+        particles.push({ ...makeParticle(), y: Math.random() * h });
 
-  function animate(){
-    ctx.clearRect(0,0,w,h);
-    particles.forEach(p => {
-      p.y -= p.speed; p.x += p.drift;
-      if(p.y < -10){ Object.assign(p, makeParticle()); }
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
-      ctx.fillStyle = `rgba(${p.hue},${p.alpha})`;
-      ctx.shadowColor = `rgba(${p.hue},0.8)`; ctx.shadowBlur = 6;
-      ctx.fill();
-    });
-    requestAnimationFrame(animate);
-  }
-  if(!reduceMotion) animate();
-</script>
-</body>
+      function animate() {
+        ctx.clearRect(0, 0, w, h);
+        particles.forEach((p) => {
+          p.y -= p.speed;
+          p.x += p.drift;
+          if (p.y < -10) {
+            Object.assign(p, makeParticle());
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.hue},${p.alpha})`;
+          ctx.shadowColor = `rgba(${p.hue},0.8)`;
+          ctx.shadowBlur = 6;
+          ctx.fill();
+        });
+        requestAnimationFrame(animate);
+      }
+      if (!reduceMotion) animate();
+    </script>
+  </body>
 </html>
