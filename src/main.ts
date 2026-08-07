@@ -2,6 +2,7 @@ import './styles/theme.css';
 import { initHeader } from './header';
 import { initReserveModal } from './reserve-modal';
 import { initReveal } from './reveal';
+import { initNoren } from './noren';
 import { initEmbers } from './embers';
 import { initMenuTabs } from './menu-tabs';
 import { initNewsDetailModal } from './news-detail-modal';
@@ -20,6 +21,7 @@ ready(() => {
   initHeader();
   initReserveModal();
   initReveal();
+  initNoren();
   initEmbers();
   initMenuTabs();
   initNewsDetailModal();

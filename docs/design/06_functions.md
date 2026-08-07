@@ -1,7 +1,7 @@
 # 06. PHP 関数・フック仕様（単体テスト基準）
 
 > 命名はすべて `ember_` プレフィックス。
-> §6.1〜6.4 は実装済み（`functions.php` / `inc/helpers.php` / `inc/enqueue.php` / `inc/customizer.php`）。
+> §6.1〜6.7 は実装済み（`functions.php` / `inc/{helpers,enqueue,customizer,menu,staff,setup-pages}.php`）。
 
 ## 6.1 初期化・セットアップ（`functions.php`）
 
@@ -12,7 +12,7 @@
 | `ember_body_class( $classes )` | `body_class` | `is-menu-context` / `is-news-context` / `is-about-context` |
 | （検索拡張・未実装） | `pre_get_posts` | 検索で `post` + `menu_item`、フィルタ引数反映 |
 
-require 順: `helpers → enqueue → customizer`（今後 `menu → staff → setup-pages` を追加）。
+require 順: `helpers → enqueue → customizer → menu → staff → setup-pages`。
 
 ## 6.2 アセット（`inc/enqueue.php`）
 

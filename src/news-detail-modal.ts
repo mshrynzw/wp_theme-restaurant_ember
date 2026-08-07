@@ -1,6 +1,45 @@
 /**
- * NEWS 詳細モーダル。カードの data / JSON から内容を埋める（実装時に拡充）。
+ * NEWS 詳細モーダル。カードの data から内容を埋める。
  */
+function setText(root: ParentNode, selector: string, value: string): void {
+  const el = root.querySelector<HTMLElement>(selector);
+  if (el) {
+    el.textContent = value;
+  }
+}
+
+function fillNewsModal(backdrop: HTMLElement, source: HTMLElement): void {
+  setText(backdrop, '[data-news-modal-title]', source.dataset.newsTitle ?? '');
+  setText(backdrop, '[data-news-modal-cat]', source.dataset.newsCat ?? '');
+  setText(backdrop, '[data-news-modal-desc]', source.dataset.newsDesc ?? '');
+  setText(backdrop, '[data-news-modal-created]', source.dataset.newsCreated ?? '');
+  setText(backdrop, '[data-news-modal-updated]', source.dataset.newsUpdated ?? '');
+  setText(backdrop, '[data-news-modal-author]', source.dataset.newsAuthor ?? '');
+
+  const img = backdrop.querySelector<HTMLImageElement>('[data-news-modal-img]');
+  if (img) {
+    img.src = source.dataset.newsImg ?? '';
+    img.alt = source.dataset.newsTitle ?? '';
+  }
+
+  const link = backdrop.querySelector<HTMLAnchorElement>('[data-news-modal-link]');
+  if (link) {
+    link.href = source.dataset.newsUrl || '#';
+  }
+
+  const tagsRoot = backdrop.querySelector<HTMLElement>('[data-news-modal-tags]');
+  if (tagsRoot) {
+    tagsRoot.innerHTML = '';
+    const tags = (source.dataset.newsTags ?? '').split(',').map((t) => t.trim()).filter(Boolean);
+    tags.forEach((tag) => {
+      const span = document.createElement('span');
+      span.className = 'tag-pill';
+      span.textContent = tag;
+      tagsRoot.appendChild(span);
+    });
+  }
+}
+
 export function initNewsDetailModal(): void {
   const backdrop = document.querySelector<HTMLElement>('[data-news-modal]');
   if (!backdrop) {
@@ -16,6 +55,7 @@ export function initNewsDetailModal(): void {
     const card = (event.target as Element | null)?.closest<HTMLElement>('[data-news-open]');
     if (card) {
       event.preventDefault();
+      fillNewsModal(backdrop, card);
       backdrop.classList.add('open');
       document.body.style.overflow = 'hidden';
       return;

@@ -368,3 +368,5 @@ if (! defined('OBJECT')) {
 require_once dirname(__DIR__, 3) . '/inc/helpers.php';
 require_once dirname(__DIR__, 3) . '/inc/customizer.php';
 require_once dirname(__DIR__, 3) . '/inc/enqueue.php';
+require_once dirname(__DIR__, 3) . '/inc/staff.php';
+

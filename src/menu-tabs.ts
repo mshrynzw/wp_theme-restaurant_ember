@@ -15,8 +15,9 @@ export function initMenuTabs(): void {
       tab.classList.toggle('active', active);
       tab.setAttribute('aria-selected', active ? 'true' : 'false');
     });
+
     panels.forEach((panel) => {
-      const show = panel.dataset.menuPanel === cat || panel.dataset.menuPanel === 'all';
+      const show = cat === 'all' || panel.dataset.menuPanel === cat;
       panel.hidden = !show;
       panel.classList.toggle('active', show);
     });
