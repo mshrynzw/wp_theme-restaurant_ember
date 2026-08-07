@@ -1,0 +1,87 @@
+# 06. PHP 関数・フック仕様（単体テスト基準）
+
+> 実装前の予定一覧。実装後は実コードに合わせて更新する。
+> 命名はすべて `ember_` プレフィックス。
+
+## 6.1 初期化・セットアップ（`functions.php`）
+
+| 関数 | フック | 役割 |
+|---|---|---|
+| `ember_setup()` | `after_setup_theme` | テーマサポート、テキストドメイン、画像サイズ |
+| `ember_body_class( $classes )` | `body_class` | `is-menu-context` / `is-news-context` / `is-about-context` |
+| （検索拡張） | `pre_get_posts` | 検索で `post` + `menu_item`、フィルタ引数反映 |
+
+require 順（案）: `helpers → enqueue → customizer → menu → staff → setup-pages`。
+
+## 6.2 アセット（`inc/enqueue.php`）
+
+| 関数 | フック | 役割 |
+|---|---|---|
+| `ember_register_google_fonts()` | `wp_enqueue_scripts`(5) | Cinzel / Shippori Mincho / Noto Sans JP |
+| `ember_resource_hints()` | `wp_resource_hints` | fonts.googleapis / gstatic preconnect |
+| `ember_enqueue_assets()` | `wp_enqueue_scripts`(20) | `dist/css/app.css` / `dist/js/theme.js`（存在時） |
+| `ember_script_loader_tag()` | `script_loader_tag` | `ember-main` に `type="module"` |
+
+## 6.3 ヘルパー（`inc/helpers.php`）
+
+| 関数 | 出力 / 役割 |
+|---|---|
+| `ember_default( $key )` | カスタマイザー既定値 |
+| `ember_get_theme_mod( $key )` | mod + default |
+| `ember_get_header_nav_items()` | ナビ配列 |
+| `ember_is_news_context()` | bool |
+| `ember_is_menu_context()` | bool |
+| `ember_is_about_context()` | bool |
+| `ember_normalize_tel( $raw )` | `tel:` 用文字列 |
+| `ember_get_sns_links()` | 空でない SNS リンク |
+| `ember_get_reserve_links()` | 空でない予約リンク |
+| `ember_text_with_breaks( $raw )` | `nl2br( esc_html() )` |
+
+## 6.4 カスタマイザー（`inc/customizer.php`）
+
+| 関数 | 役割 |
+|---|---|
+| `ember_customize_register( $wp_customize )` | セクション・設定登録 |
+| `ember_customize_add( ... )` | setting+control 一括登録ヘルパー |
+| `ember_get_hero_image_attrs()` | hero 画像 |
+
+詳細キーは `03_customizer.md`。
+
+## 6.5 MENU（`inc/menu.php`）
+
+| 関数 | フック | 役割 |
+|---|---|---|
+| `ember_register_menu_item_cpt()` | `init`(0) | CPT + tax |
+| `ember_register_menu_item_post_meta()` | `init` | 価格メタ |
+| `ember_menu_item_price_meta_box*()` | meta box / save | 価格保存 |
+| `ember_seed_menu_categories()` | after_switch / init | 初期カテゴリ 4 件 |
+| `ember_register_menu_category_term_meta()` | `init` | 表示順 |
+| `ember_get_menu_categories_sorted()` | - | 並び替え済みターム |
+| `ember_get_menu_items_in_category( $term_id )` | - | カテゴリ内投稿 |
+| `ember_get_recommended_menu_items( $n )` | - | トップおすすめ |
+| `ember_get_menu_archive_url()` | - | アーカイブ URL |
+
+## 6.6 STAFF（`inc/staff.php`）
+
+| 関数 | フック | 役割 |
+|---|---|---|
+| `ember_render_staff_fields( $user )` | show/edit_user_profile | 入力欄 |
+| `ember_save_staff_fields( $user_id )` | personal/edit_user_profile_update | 保存 |
+| `ember_admin_enqueue_staff_assets( $hook )` | admin_enqueue_scripts | メディア選択 |
+| `ember_get_public_staff()` | - | 公開スタッフ配列 |
+| `ember_format_staff( $user )` | - | 表示用配列（単体テスト対象） |
+
+## 6.7 セットアップ（`inc/setup-pages.php`）
+
+| 関数 | フック | 役割 |
+|---|---|---|
+| `ember_setup_pages_on_switch()` | `after_switch_theme` | Home / News / About 固定ページ作成、表示設定、テンプレ割当、rewrite flush |
+| `ember_ensure_about_template()` | - | `about` に `page-about.php` を割当 |
+
+作成する固定ページ（案）:
+
+| タイトル | スラッグ | 用途 |
+|---|---|---|
+| Home | `home` | フロントページ |
+| News | `news` | 投稿ページ |
+| About | `about` | お店について（`page-about.php`） |

@@ -1,0 +1,106 @@
+# 04. テンプレート設計（テンプレート階層・画面遷移）
+
+> UI マッピングの詳細は `.cursor/rules/ui-reference.mdc` も参照。
+
+## 4.1 テンプレート階層と対応画面
+
+| 表示条件 | 使用テンプレート | 画面（ui_reference） |
+|---|---|---|
+| フロントページ（固定ページ Home） | `front-page.php` | `0_top` |
+| 固定ページ（テンプレ「お店について」） | `page-about.php` | `1_about`（STAFF 含む） |
+| 投稿ページ（News） | `home.php` | `3_news` |
+| 投稿詳細 `post` | `single.php` | NEWS 詳細（直リンク） |
+| `menu_item` アーカイブ | `archive-menu_item.php` | `2_menu` |
+| `menu_item` 詳細 | `single-menu_item.php` | MENU 詳細（直リンク） |
+| 検索結果 | `search.php` | `4_search` |
+| その他固定ページ | `page.php` | 汎用 |
+| 404 | `404.php` | Not Found |
+| フォールバック | `index.php` | - |
+
+## 4.2 共通レイアウト
+
+### `header.php`
+
+- `<head>`: `wp_head()` のみ（`<script>` / `<link>` 直書きなし）
+- ロゴ: サイト名（`Cinzel` / `.f-logo`）
+- グローバルナビ: `ember_get_header_nav_items()` をループ
+- ヘッダー検索フォーム: `role="search"`、`action` は `home_url( '/' )`、`name="s"`
+- ご予約ボタン: `data-open-reserve`
+- ハンバーガー: `#menuToggle` / `#mobileNav`
+- `#embers` canvas（共通）は `header.php` 直後または body 冒頭
+
+### ナビゲーション項目（`ember_get_header_nav_items`）
+
+| ラベル | URL | active 判定 |
+|---|---|---|
+| はじめに | フロントページ permalink | `is_front_page()` |
+| お店について | 固定ページ `about` | about 文脈 |
+| お品書き | `menu_item` アーカイブ | menu 文脈 |
+| お知らせ | 投稿ページ permalink | news 文脈 |
+
+### `footer.php`
+
+- 店舗情報・SNS・フッターナビ
+- 予約モーダル / NEWS 詳細モーダル / MENU 詳細モーダルを 1 回だけ読み込み
+- `wp_footer()`
+
+## 4.3 テンプレートパーツ（予定）
+
+| パーツ | 主な `$args` | 出力概要 |
+|---|---|---|
+| `header-nav.php` | - | PC ナビリンク |
+| `hero.php` | - | トップヒーロー |
+| `about-teaser.php` | - | トップの ABOUT 抜粋 |
+| `card-menu.php` | `post: WP_Post` | メニューカード + モーダル用 data |
+| `card-news.php` | `post: WP_Post` | NEWS カード + 詳細 JSON |
+| `card-staff.php` | `user: WP_User` | スタッフカード |
+| `reserve-modal.php` | - | ご予約モーダル |
+| `news-detail-modal.php` | - | NEWS 詳細モーダル枠 |
+| `menu-detail-modal.php` | - | MENU 詳細モーダル枠 |
+| `mobile-nav.php` | - | モバイルナビ |
+
+## 4.4 画面別の構成
+
+### front-page.php（`0_top`）
+
+ヒーロー（カスタマイザー + 新着お知らせカード）
+→ 暖簾ディバイダ
+→ おすすめメニュー（`menu_item` クエリ）
+→ ABOUT 抜粋
+→ （必要なら追加セクション）
+→ footer / モーダル
+
+### page-about.php（`1_about`）
+
+店舗・コンセプト本文
+→ STAFF グリッド（`ember_get_public_staff()`）
+→ 店舗情報ブロック（カスタマイザー）
+
+### archive-menu_item.php（`2_menu`）
+
+見出し → カテゴリタブ（`.cat-tab` / `data-cat`）
+→ カテゴリ別パネル → カード → MENU 詳細モーダル
+
+### home.php（`3_news`）
+
+見出し → NEWS グリッド → NEWS 詳細モーダル
+（カテゴリ/タグフィルタが UI にあれば任意実装）
+
+### single.php / single-menu_item.php
+
+モーダルと同内容をページとして表示。パンくず + 戻るリンク。
+
+### search.php（`4_search`）
+
+キーワード入力・type/cat/tag チップ・結果一覧・件数・ページネーション・空状態。
+結果クリックで MENU/NEWS モーダル、または各 single へ。
+
+## 4.5 画面遷移（要約）
+
+```
+トップ ──ナビ──▶ about / menu / news / search
+menu カード ──▶ モーダル（同一ページ） / single-menu_item
+news カード ──▶ モーダル（同一ページ） / single
+ヘッダー検索 ──▶ search.php?s=...
+ご予約 ──▶ 予約モーダル（外部 URL / tel）
+```

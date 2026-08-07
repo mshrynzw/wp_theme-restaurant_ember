@@ -1,5 +1,5 @@
 ---
-description: PHP / WordPress テンプレートの規約（テキストドメイン hair-salon-atelier、関数プレフィックス atelier_）
+description: PHP / WordPress テンプレートの規約（テキストドメイン restaurant-ember、関数プレフィックス ember_）
 globs: **/*.php
 alwaysApply: false
 ---
@@ -8,11 +8,11 @@ alwaysApply: false
 
 ## 命名
 
-- 関数: `atelier_` プレフィックス必須（例: `atelier_get_hero_image_attrs`）
-- テキストドメイン: `'hair-salon-atelier'`（`style.css` の `Text Domain` と一致）
-- カスタマイザー設定 ID / メタキー: `atelier_` プレフィックス（例: `atelier_shop_phone`）
-- カスタム投稿タイプ: `menu_item` / `gallery_item`（短く、複数形にしない）
-- タクソノミー: `menu_category`
+- 関数: `ember_` プレフィックス必須（例: `ember_get_hero_image_attrs`）
+- テキストドメイン: `'restaurant-ember'`（`style.css` の `Text Domain` と一致）
+- カスタマイザー設定 ID / メタキー: `ember_` プレフィックス（例: `ember_shop_phone`）
+- カスタム投稿タイプ: `menu_item`（短く、複数形にしない）
+- タクソノミー: `menu_category`（お飲み物 / 主食 / 前菜 / おつまみ など）
 
 ## ファイルヘッダ
 
@@ -23,7 +23,7 @@ alwaysApply: false
 /**
  * 1行で機能名（例: カスタム投稿タイプ menu_item）
  *
- * @package hair-salon-atelier
+ * @package restaurant-ember
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -52,12 +52,12 @@ defined( 'ABSPATH' ) || exit;
 ## 翻訳
 
 ```php
-__( 'メニュー', 'hair-salon-atelier' )
-esc_html__( 'メニュー', 'hair-salon-atelier' )
-esc_html_e( 'メニュー', 'hair-salon-atelier' )
+__( 'お品書き', 'restaurant-ember' )
+esc_html__( 'お品書き', 'restaurant-ember' )
+esc_html_e( 'お品書き', 'restaurant-ember' )
 
-/* translators: %s: スタイリスト名 */
-sprintf( __( '担当: %s', 'hair-salon-atelier' ), $name );
+/* translators: %s: スタッフ名 */
+sprintf( __( '担当: %s', 'restaurant-ember' ), $name );
 ```
 
 ## アセット読み込み
@@ -66,27 +66,27 @@ sprintf( __( '担当: %s', 'hair-salon-atelier' ), $name );
 
 ```php
 // ✅ GOOD（inc/enqueue.php）
-add_action( 'wp_enqueue_scripts', 'atelier_enqueue_assets' );
-function atelier_enqueue_assets() {
-    $css_path = get_theme_file_path( '/dist/css/app.css' );
-    if ( file_exists( $css_path ) ) {
-        wp_enqueue_style(
-            'atelier-app',
-            get_theme_file_uri() . '/dist/css/app.css',
-            array(),
-            (string) filemtime( $css_path )
-        );
-    }
-    $js_path = get_theme_file_path( '/dist/js/theme.js' );
-    if ( file_exists( $js_path ) ) {
-        wp_enqueue_script(
-            'atelier-main',
-            get_theme_file_uri() . '/dist/js/theme.js',
-            array(),
-            (string) filemtime( $js_path ),
-            true
-        );
-    }
+add_action( 'wp_enqueue_scripts', 'ember_enqueue_assets' );
+function ember_enqueue_assets() {
+	$css_path = get_theme_file_path( '/dist/css/app.css' );
+	if ( file_exists( $css_path ) ) {
+		wp_enqueue_style(
+			'ember-app',
+			get_theme_file_uri() . '/dist/css/app.css',
+			array(),
+			(string) filemtime( $css_path )
+		);
+	}
+	$js_path = get_theme_file_path( '/dist/js/theme.js' );
+	if ( file_exists( $js_path ) ) {
+		wp_enqueue_script(
+			'ember-main',
+			get_theme_file_uri() . '/dist/js/theme.js',
+			array(),
+			(string) filemtime( $js_path ),
+			true
+		);
+	}
 }
 ```
 
@@ -95,26 +95,34 @@ function atelier_enqueue_assets() {
 サイト情報（店名以外）・店舗情報・ヒーロー文言などは必ずカスタマイザーで管理。
 
 - `add_setting` には **必ず** `sanitize_callback` を指定
-- テンプレート側は `get_theme_mod( 'atelier_xxx', 'デフォルト' )` で取得（第2引数のデフォルト必須）
+- テンプレート側は `get_theme_mod( 'ember_xxx', 'デフォルト' )` で取得（第2引数のデフォルト必須）
 - 画像は `WP_Customize_Media_Control` + `'sanitize_callback' => 'absint'`、表示時は
   `wp_get_attachment_image_url( absint( $id ), 'full' )`
 - ヘルパーは `inc/customizer.php` か `inc/helpers.php` に集約
 
+想定セクション（最低限）:
+
+- `ember_hero` … ヒーロー（画像、Eyebrow、見出し、サブ、CTA）
+- `ember_about` … お店について / キャッチコピー
+- `ember_shop` … 住所、電話、メール、営業時間、定休日、地図
+- `ember_sns` … Facebook / X / Instagram / YouTube / TikTok URL
+- `ember_reserve` … 予約ボタンの遷移先 URL（外部予約システム）
+
 ```php
 $wp_customize->add_setting(
-    'atelier_shop_phone',
-    array(
-        'default'           => '03-0000-0000',
-        'sanitize_callback' => 'sanitize_text_field',
-    )
+	'ember_shop_phone',
+	array(
+		'default'           => '03-0000-0000',
+		'sanitize_callback' => 'sanitize_text_field',
+	)
 );
 $wp_customize->add_control(
-    'atelier_shop_phone',
-    array(
-        'label'   => __( '電話番号', 'hair-salon-atelier' ),
-        'section' => 'atelier_shop',
-        'type'    => 'text',
-    )
+	'ember_shop_phone',
+	array(
+		'label'   => __( '電話番号', 'restaurant-ember' ),
+		'section' => 'ember_shop',
+		'type'    => 'text',
+	)
 );
 ```
 
@@ -122,25 +130,37 @@ $wp_customize->add_control(
 
 - 登録は `init` フックの早い段階（`priority` 0）
 - `show_in_rest => true`（ブロックエディタ対応）
-- `rewrite['slug']` を URL 用に明示
+- `rewrite['slug']` を URL 用に明示（例: `menu`）
 - 投稿メタは `register_post_meta` + `sanitize_callback` + `auth_callback`
+- 価格はポストメタ `ember_menu_item_price`（文字列）
 
 ```php
 register_post_meta(
-    'menu_item',
-    'atelier_menu_item_price',
-    array(
-        'type'              => 'string',
-        'single'            => true,
-        'show_in_rest'      => true,
-        'default'           => '',
-        'sanitize_callback' => 'sanitize_text_field',
-        'auth_callback'     => static function () {
-            return current_user_can( 'edit_posts' );
-        },
-    )
+	'menu_item',
+	'ember_menu_item_price',
+	array(
+		'type'              => 'string',
+		'single'            => true,
+		'show_in_rest'      => true,
+		'default'           => '',
+		'sanitize_callback' => 'sanitize_text_field',
+		'auth_callback'     => static function () {
+			return current_user_can( 'edit_posts' );
+		},
+	)
 );
 ```
+
+## コンテンツモデル（UI 参照との対応）
+
+| 画面 | 実装 | 備考 |
+|---|---|---|
+| はじめに（トップ） | `front-page.php` | `docs/ui_reference/0_top` |
+| お店について | 固定ページ + 専用テンプレ | `1_about`。STAFF ブロックを含む |
+| お品書き | CPT `menu_item` + `menu_category` | `2_menu` |
+| お知らせ | 標準「投稿（`post`）」 | `3_news` → `home.php` / `single.php` |
+| 検索結果 | `search.php` | `4_search` |
+| STAFF | **WordPress ユーザー** | CPT を作らない |
 
 ## STAFF はユーザーで実装（CPT を作らない）
 
@@ -148,26 +168,28 @@ register_post_meta(
 
 - 追加項目は `show_user_profile` / `edit_user_profile` で入力欄を表示
 - 保存は `personal_options_update` / `edit_user_profile_update` で `update_user_meta`
-- 一覧取得は `get_users( array( 'meta_key' => 'atelier_staff_is_public', 'meta_value' => '1' ) )`
-- 表示順は `atelier_staff_order`（数値）でソート
+- 一覧取得は `get_users( array( 'meta_key' => 'ember_staff_is_public', 'meta_value' => '1' ) )`
+- 表示順は `ember_staff_order`（数値）でソート
+- 想定メタ: `ember_staff_position`（役職）、`ember_staff_message`、`ember_staff_instagram_url`、`ember_staff_x_url`、`ember_staff_photo_id`、`ember_staff_order`、`ember_staff_is_public`
+- 表示場所は `page-about.php` 内のみ（STAFF 専用 URL は作らない）
 
 ```php
-add_action( 'show_user_profile', 'atelier_render_staff_fields' );
-add_action( 'edit_user_profile', 'atelier_render_staff_fields' );
-add_action( 'personal_options_update', 'atelier_save_staff_fields' );
-add_action( 'edit_user_profile_update', 'atelier_save_staff_fields' );
+add_action( 'show_user_profile', 'ember_render_staff_fields' );
+add_action( 'edit_user_profile', 'ember_render_staff_fields' );
+add_action( 'personal_options_update', 'ember_save_staff_fields' );
+add_action( 'edit_user_profile_update', 'ember_save_staff_fields' );
 ```
 
 ## ループ・テンプレート
 
-- 再利用パーツは `get_template_part( 'template-parts/card-staff' )` で分割
+- 再利用パーツは `get_template_part( 'template-parts/card-menu' )` で分割
 - パーツへの値渡しは第3引数の `$args`（WP 5.5+）
 
 ```php
 get_template_part(
-    'template-parts/card-staff',
-    null,
-    array( 'user' => $user )
+	'template-parts/card-staff',
+	null,
+	array( 'user' => $user )
 );
 ```
 
@@ -176,7 +198,7 @@ get_template_part(
 ```php
 $user = isset( $args['user'] ) && $args['user'] instanceof WP_User ? $args['user'] : null;
 if ( ! $user ) {
-    return;
+	return;
 }
 ```
 
@@ -194,3 +216,5 @@ if ( ! $user ) {
 - ❌ `function customizer_register()` のような非プレフィックス関数
 - ❌ `<?php echo "<script>...</script>"; ?>` のような直書き
 - ❌ `eval` / `extract` / `create_function`
+- ❌ STAFF を CPT として実装すること
+- ❌ ギャラリー用 CPT を salon 流儀で安易に追加すること（UI 参照に GALLERY 画面はない）

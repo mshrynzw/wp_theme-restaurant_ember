@@ -1,0 +1,106 @@
+# 05. フロントエンド設計（TypeScript / ビルド / デザイントークン）
+
+> 出典: `docs/ui_reference/*/index.html` / `.cursor/rules/frontend.mdc` / `vite.config.ts`
+
+## 5.1 ビルド構成
+
+| 項目 | 値 |
+|---|---|
+| バンドラ | Vite 6（`@tailwindcss/vite`） |
+| 言語 | TypeScript 5（strict） |
+| エントリ | `src/main.ts` |
+| 出力 JS | `dist/js/theme.js` |
+| 出力 CSS | `dist/css/app.css`（`cssCodeSplit: false`） |
+| `emptyOutDir` | true |
+
+- 読み込みは `inc/enqueue.php` が `dist/` の存在を確認して `wp_enqueue_*`。
+- JS は `script_loader_tag` で `type="module"` を付与。
+- CSS は Google Fonts ハンドルに依存させる。
+
+## 5.2 初期化フロー（`main.ts`）
+
+```ts
+import './styles/theme.css';
+import { initHeader } from './header';
+import { initReserveModal } from './reserve-modal';
+import { initReveal } from './reveal';
+import { initEmbers } from './embers';
+import { initMenuTabs } from './menu-tabs';
+import { initNewsDetailModal } from './news-detail-modal';
+import { initMenuDetailModal } from './menu-detail-modal';
+import { initSearchFilters } from './search-filters';
+
+ready(() => {
+  initHeader();
+  initReserveModal();
+  initReveal();
+  initEmbers();
+  initMenuTabs();
+  initNewsDetailModal();
+  initMenuDetailModal();
+  initSearchFilters();
+});
+```
+
+- 各 `init*` は対象 DOM が無ければ早期 return。
+- `onclick="openModal()"` 等のレガシー API は使わない。
+
+## 5.3 モジュール仕様
+
+| モジュール | 対象 DOM | 役割 |
+|---|---|---|
+| `header.ts` | `#siteHeader` / `#menuToggle` / `#mobileNav` | `scrolled`、モバイルナビ開閉、body スクロールロック |
+| `reserve-modal.ts` | `[data-open-reserve]` + 予約モーダル | 開閉・Esc・フォーカス復帰 |
+| `reveal.ts` | `.reveal` | IntersectionObserver で `.in` 付与 |
+| `embers.ts` | `#embers` | canvas パーティクル。タブ非表示時は停止を検討 |
+| `menu-tabs.ts` | `.cat-tab[data-cat]` | お品書きカテゴリ切替 |
+| `news-detail-modal.ts` | NEWS カード + モーダル枠 | JSON / data-* から内容表示 |
+| `menu-detail-modal.ts` | MENU カード + モーダル枠 | 同上 |
+| `search-filters.ts` | `#typeChips` 等 / 結果リスト | type/cat/tag/keyword UI。サーバクエリと連携 |
+
+### モーダル共通パターン
+
+1. `lastFocus` 保持
+2. open クラス付与 → `body` overflow hidden → 閉じるボタンへ focus
+3. Esc / 背景クリックでクローズ → focus 復帰
+4. 可能なら `ember:close-overlays` CustomEvent で一括クローズ
+
+## 5.4 デザイントークン（`src/styles/theme.css`）
+
+```css
+@theme {
+  --color-bg-void: #120e0c;
+  --color-bg-panel: #1c1512;
+  --color-bg-panel-2: #241a15;
+  --color-ember: #e2571f;
+  --color-ember-deep: #a63a15;
+  --color-gold: #c79a3f;
+  --color-paper: #f2e7d8;
+  --color-paper-dim: #a9998a;
+
+  --font-display: 'Shippori Mincho', serif;
+  --font-logo: 'Cinzel', serif;
+  --font-body: 'Noto Sans JP', sans-serif;
+
+  --spacing-site-header: 4.75rem;
+}
+```
+
+- `--line: rgba(242, 231, 216, 0.1)` は通常の CSS 変数として残す。
+- `.btn-ember` / `.menu-card` / `.reveal` / `.site-header` 等は `@layer components` に UI 参照から移植。
+
+## 5.5 Google Fonts
+
+`inc/enqueue.php` から読み込む:
+
+- Cinzel（500–700）
+- Shippori Mincho（500–700）
+- Noto Sans JP（300–700）
+
+CDN Tailwind（`cdn.tailwindcss.com`）は本番で使わない。
+
+## 5.6 アクセシビリティ / パフォーマンス
+
+- `aria-label` / `aria-modal` / `role="search"` を UI 参照どおり維持
+- 画像は `loading="lazy"`（hero のみ eager + `fetchpriority="high"`）
+- 不要な npm 依存を入れない（Three.js / GSAP は不要）

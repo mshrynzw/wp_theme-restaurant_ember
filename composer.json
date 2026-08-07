@@ -1,6 +1,6 @@
 {
-  "name": "shoji/wp-theme-hair-salon-atelier",
-  "description": "WordPress theme for the Hair Salon Atelier demo site.",
+  "name": "shoji/wp-theme-restaurant-ember",
+  "description": "WordPress theme for the Restaurant Ember (izakaya) demo site.",
   "license": "GPL-2.0-or-later",
   "scripts": {
     "test": [

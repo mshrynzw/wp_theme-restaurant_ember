@@ -18,8 +18,10 @@ alwaysApply: true
 ## 実装ルール
 
 - PHP 単体は WordPress 非依存の純粋ロジックを対象にし、`tests/unit/php/bootstrap.php` のスタブを使う。
-- PHP 結合は `WP_UnitTestCase` を使い、CPT / タクソノミー / メタ保存 / nonce / 権限を検証する。
-- TS 単体は Vitest + jsdom を使い、DOM を組んで `src/<feature>.ts` の公開関数を検証する。
+- PHP 結合は `WP_UnitTestCase` を使い、CPT / タクソノミー / メタ保存 / nonce / 権限を検証する
+  （例: `menu_item`、`menu_category`、`ember_*` メタ、スタッフ用 `user_meta`）。
+- TS 単体は Vitest + jsdom を使い、DOM を組んで `src/<feature>.ts` の公開関数を検証する
+  （例: `header`、`reserve-modal`、`reveal`、`embers`、`menu-tabs`）。
 - 既存挙動を変える場合は、先に失敗するテストを追加してから実装を直す。
 
 ## 実行コマンド

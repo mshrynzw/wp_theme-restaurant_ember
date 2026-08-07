@@ -21,9 +21,10 @@ alwaysApply: false
 // src/main.ts
 import './styles/theme.css';
 import { initHeader } from './header';
-import { initGalleryModal } from './gallery-modal';
 import { initReserveModal } from './reserve-modal';
-import { initFadeUp } from './fade-up';
+import { initReveal } from './reveal';
+import { initEmbers } from './embers';
+import { initMenuTabs } from './menu-tabs';
 
 const ready = (cb: () => void) => {
   if (document.readyState !== 'loading') cb();
@@ -32,11 +33,22 @@ const ready = (cb: () => void) => {
 
 ready(() => {
   initHeader();
-  initGalleryModal();
   initReserveModal();
-  initFadeUp();
+  initReveal();
+  initEmbers();
+  initMenuTabs();
 });
 ```
+
+想定モジュール（UI 参照に合わせる）:
+
+- `header.ts` … `#siteHeader` の `scrolled`、`#menuToggle` / `#mobileNav`
+- `reserve-modal.ts` … ご予約モーダル（`openModal` レガシーを置換）
+- `reveal.ts` … `.reveal` に交差時 `in` を付与
+- `embers.ts` … `#embers` canvas のパーティクル
+- `menu-tabs.ts` … お品書きの `.cat-tab` / `data-cat` 切替（該当ページのみ）
+- `news-detail-modal.ts` / `menu-detail-modal.ts` … 一覧モーダル（single ページも別途用意）
+- `search-filters.ts` … 検索の type/cat/tag UI
 
 ## TypeScript
 
@@ -45,10 +57,10 @@ ready(() => {
 
 ```ts
 // ❌ BAD
-document.querySelector('.gallery-item')!.addEventListener('click', open);
+document.querySelector('.menu-card')!.addEventListener('click', open);
 
 // ✅ GOOD
-const item = document.querySelector<HTMLElement>('.gallery-item');
+const item = document.querySelector<HTMLElement>('.menu-card');
 if (!item) return;
 item.addEventListener('click', open);
 ```
@@ -68,24 +80,22 @@ button.addEventListener('click', (event: MouseEvent) => {
 
 - jQuery は使わない（依存追加禁止）
 - グローバル関数 `window.openModal(...)` のようなレガシー API は使わない。
-  `sample-html` の `onclick="openModal(...)"` は WordPress 化のときに
+  `docs/ui_reference` の `onclick="openModal()"` は WordPress 化のときに
   `data-*` 属性 + `addEventListener` のイベント委譲に置き換える
 
 ```ts
 // ✅ イベント委譲パターン
 document.addEventListener('click', (event) => {
-  const target = (event.target as Element | null)?.closest<HTMLElement>('[data-gallery-item]');
+  const target = (event.target as Element | null)?.closest<HTMLElement>('[data-open-reserve]');
   if (!target) return;
-  const id = target.dataset.galleryId;
-  if (!id) return;
-  openGalleryModal(id);
+  openReserveModal();
 });
 ```
 
 ## Tailwind v4（CSS-first）
 
 - 設定は `src/styles/theme.css` に **CSS で書く**。`tailwind.config.js` は作らない。
-- `sample-html/index.html` の `tailwind.config` と `sample-html/style.css` の `:root` 変数を
+- `docs/ui_reference/*/index.html` の `:root` 変数とフォント指定を
   `@theme` に転記してデザイントークンを共有する。
 
 ```css
@@ -93,64 +103,75 @@ document.addEventListener('click', (event) => {
 @import 'tailwindcss';
 
 @theme {
-  /* Colors（sample-html の salon.* と一致） */
-  --color-salon-black: #0a0a0a;
-  --color-salon-charcoal: #1a1a1a;
-  --color-salon-gray-dark: #3a3a3a;
-  --color-salon-gray: #6a6a6a;
-  --color-salon-gray-mid: #9a9a9a;
-  --color-salon-gray-light: #c8c8c8;
-  --color-salon-warm: #f0ede8;
-  --color-salon-cream: #f8f6f3;
-  --color-salon-white: #fefefe;
+  /* Colors（docs/ui_reference の :root と一致） */
+  --color-bg-void: #120e0c;
+  --color-bg-panel: #1c1512;
+  --color-bg-panel-2: #241a15;
+  --color-ember: #e2571f;
+  --color-ember-deep: #a63a15;
+  --color-gold: #c79a3f;
+  --color-paper: #f2e7d8;
+  --color-paper-dim: #a9998a;
 
   /* Fonts */
-  --font-display: 'Cormorant Garamond', 'Zen Old Mincho', serif;
-  --font-body: 'Zen Kaku Gothic New', sans-serif;
-  --font-serif-jp: 'Zen Old Mincho', serif;
-  --font-garamond: 'EB Garamond', 'Cormorant Garamond', serif;
+  --font-display: 'Shippori Mincho', serif;
+  --font-logo: 'Cinzel', serif;
+  --font-body: 'Noto Sans JP', sans-serif;
 
-  /* Letter spacing */
-  --tracking-widest: 0.3em;
-  --tracking-ultra: 0.5em;
-
-  /* Header height（sample-html の --site-header-height と一致） */
-  --spacing-site-header: 5.75rem;
+  /* Header height（UI 参照の h-[76px] と一致） */
+  --spacing-site-header: 4.75rem;
 }
 ```
 
-- ユーティリティだけで足りないコンポーネントクラス（`.gallery-item`、`.hero-title` など）は
-  `@layer components` に書く。`sample-html/style.css` から段階的に移植。
+- CSS 変数 `--line`（`rgba(...)`）は `@theme` の色トークンではなく、
+  通常の CSS カスタムプロパティとして `theme.css` に残してよい。
+
+- ユーティリティだけで足りないコンポーネントクラス（`.btn-ember`、`.menu-card`、`.reveal` など）は
+  `@layer components` に書く。`docs/ui_reference` 内の `<style>` から段階的に移植。
 
 ```css
 @layer components {
-  .hero-title {
-    @apply font-display text-salon-black;
-    font-size: clamp(2.5rem, 6vw, 5rem);
-    letter-spacing: 0.05em;
-    line-height: 1.05;
+  .btn-ember {
+    @apply font-body text-paper;
+    background: linear-gradient(135deg, var(--color-ember), var(--color-ember-deep));
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.8s ease,
+      transform 0.8s ease;
+  }
+
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 ```
 
 ## Google Fonts
 
-- `<script src="https://cdn.tailwindcss.com">` は **本番では使わない**（sample-html だけ）
+- `<script src="https://cdn.tailwindcss.com">` は **本番では使わない**（`docs/ui_reference` だけ）
 - フォントは `wp_enqueue_style` 経由で `https://fonts.googleapis.com/...` を読み込む
   （TS からではなく PHP の `inc/enqueue.php` で）
+- 対象: Cinzel / Shippori Mincho / Noto Sans JP（UI 参照の `<link>` と揃える）
 
 ## アクセシビリティ
 
-- `aria-label` / `aria-modal` / `role` は `sample-html` の指定を踏襲
+- `aria-label` / `aria-modal` / `role` は `docs/ui_reference` の指定を踏襲
 - モーダルを開くときに `document.body.style.overflow = 'hidden'`、閉じるときに戻す
 - `Escape` キーでモーダルを閉じる
 - フォーカストラップを掛ける（少なくとも開いたとき閉じるボタンに `focus()`）
+- ヘッダー検索は `role="search"` を維持する
 
 ## パフォーマンス
 
 - 画像は `loading="lazy"` / `decoding="async"`（hero のみ `loading="eager"` + `fetchpriority="high"`）
-- `IntersectionObserver` で `.fade-up` クラスに `is-visible` を付ける（jQuery 非依存）
-- 不要な npm 依存を入れない（GSAP、Three などはサロンサイトでは不要）
+- `IntersectionObserver` で `.reveal` に `in` を付ける（jQuery 非依存）
+- `#embers` canvas は `requestAnimationFrame` で回し、タブ非表示時は停止を検討する
+- 不要な npm 依存を入れない（GSAP、Three などは居酒屋デモサイトでは不要）
 
 ## ファイル末尾
 

@@ -1,0 +1,69 @@
+---
+description: docs/ui_reference はデザイン参照専用（編集禁止）。WordPress 化のマッピング指針もここに集約。
+globs: docs/ui_reference/**
+alwaysApply: false
+---
+
+# docs/ui_reference の扱い
+
+`docs/ui_reference/` 配下のファイルは **元デザインの参照用ソース** で、テーマの出力には含めない。
+直接編集してはいけない（差分が出てもコミット対象外）。
+
+WordPress 化するときは、ここの HTML 構造・クラス・テキストを
+`template-parts/` と `front-page.php` / `home.php` / `archive-*.php` / `search.php` 等に
+分解して移植する。
+
+## 元ファイル → WordPress テンプレートのマッピング
+
+| docs/ui_reference | 移植先 | 補足 |
+|---|---|---|
+| `0_top/index.html` `<header>` | `header.php` + `template-parts/header-nav.php` | ナビは `ember_get_header_nav_items()` を配列ベースに。ヘッダー検索フォームも含める |
+| `0_top/index.html` HERO | `template-parts/hero.php`（`front-page.php` から読込） | 画像・コピーはカスタマイザー `ember_hero_*` |
+| `0_top/index.html` MENU（おすすめ） | `front-page.php` 内で `WP_Query( 'post_type' => 'menu_item' )` | カードは `template-parts/card-menu.php` |
+| `0_top/index.html` ABOUT 抜粋 | `template-parts/about-teaser.php` など | 文言は `ember_about_*` |
+| `0_top/index.html` RESERVATION MODAL | DOM は `footer.php` 直前に 1 個だけ置き、TS（`src/reserve-modal.ts`）で制御 | 予約 URL は `ember_reserve_url` |
+| `0_top/index.html` `<footer>` | `footer.php` | 店舗情報は `ember_shop_*`、SNS は `ember_sns_*` |
+| `0_top` / 各ページの `#embers` canvas | 共通レイアウト（`header.php` 直後など）+ `src/embers.ts` | |
+| `1_about/index.html` | `page-about.php`（スラッグ `about`） | STAFF は同ページ内のみ（`/staff/` は作らない）。WP ユーザー + `card-staff.php` |
+| `2_menu/index.html` | `archive-menu_item.php` + カテゴリタブ + 詳細モーダル | 直リンク用に `single-menu_item.php` も実装（両方） |
+| `3_news/index.html` | `home.php` + 詳細モーダル + `template-parts/card-news.php` | 直リンク用に `single.php` も実装（両方） |
+| `4_search/index.html` | `search.php` | type/cat/tag フィルタ＋ページネーションまで再現。ヘッダー検索 `action` は WP 検索 URL |
+
+## 移植時のチェックリスト
+
+- [ ] 文言（店名・住所・電話・料理名・スタッフ名など）を **すべてカスタマイザー or 投稿データ** に置き換えた
+- [ ] `onclick="..."` を `data-*` 属性 + TS のイベント委譲に変換した
+- [ ] 各 HTML 内の `:root` / コンポーネント CSS を `src/styles/theme.css` の `@theme` / `@layer components` に転記した
+- [ ] `<link rel="stylesheet">` や CDN Tailwind は使わず、`wp_enqueue_style` 経由で `dist/css/app.css` を読み込んでいる
+- [ ] 画像パスを `<?php echo esc_url( get_theme_file_uri( '/images/xxx.png' ) ); ?>` または
+      `wp_get_attachment_image_url( $id, 'full' )` に置き換えた
+- [ ] `style="..."` のインライン CSS を可能な範囲で `theme.css` に集約した
+- [ ] 出力する変数を **すべてエスケープ**（`esc_html` / `esc_attr` / `esc_url` / `wp_kses_post`）した
+- [ ] `style.css`（テーマヘッダー）と `docs/ui_reference` 内の `<style>` を混同していない
+- [ ] `.reveal` → 交差時 `in`、予約モーダル、ヘッダー検索、`#embers` を TS モジュールに分離した
+
+## デザイントークン抜粋（`docs/ui_reference/*/index.html` の `:root` より）
+
+これらは `src/styles/theme.css` の `@theme` に転記すること。
+
+- 色:
+  - bg-void: `#120e0c`
+  - bg-panel: `#1c1512`
+  - bg-panel-2: `#241a15`
+  - ember: `#e2571f`
+  - ember-deep: `#a63a15`
+  - gold: `#c79a3f`
+  - paper: `#f2e7d8`
+  - paper-dim: `#a9998a`
+  - line: `rgba(242, 231, 216, 0.1)`（通常の CSS 変数として残してよい）
+- フォント:
+  - display / `.f-display`: `Shippori Mincho`, serif
+  - logo / `.f-logo`: `Cinzel`, serif
+  - body: `Noto Sans JP`, sans-serif
+
+## 禁止事項
+
+- ❌ `docs/ui_reference/` 配下のファイルを **編集** すること
+- ❌ `docs/ui_reference/` を本番テーマの出力経路（`get_template_part`、`include` など）に含めること
+- ❌ `docs/ui_reference/` の画像をテーマで直接参照すること（必要なら `images/` か WP メディアにコピー）
+- ❌ `docs/ui_reference/` の `<script src="https://cdn.tailwindcss.com">` を本番テーマで使うこと

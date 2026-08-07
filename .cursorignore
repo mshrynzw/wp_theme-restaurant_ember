@@ -6,8 +6,8 @@
 # 方針:
 #   - 依存・ビルド成果物・ロックファイルは AI コンテキストに不要
 #   - 画像・動画などのバイナリはトークンの無駄
-#   - sample-html/ の HTML / CSS は **読ませたい** ので除外しない
-#     （sample-html/images/ の画像だけ除外）
+#   - docs/ui_reference/ の HTML / CSS は **読ませたい** ので除外しない
+#     （docs/ui_reference 配下の画像だけ除外）
 # =========================================================================
 
 # ---- 依存 ----
@@ -50,9 +50,9 @@ tmp/
 *.pem
 *.key
 
-# ---- 画像・動画・バイナリ（テーマ同梱画像と sample-html 画像） ----
+# ---- 画像・動画・バイナリ ----
 images/
-sample-html/images/
+docs/ui_reference/**/img/
 *.png
 *.jpg
 *.jpeg

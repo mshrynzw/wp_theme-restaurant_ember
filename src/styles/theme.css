@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Colors（docs/ui_reference の :root と一致） */
+  --color-bg-void: #120e0c;
+  --color-bg-panel: #1c1512;
+  --color-bg-panel-2: #241a15;
+  --color-ember: #e2571f;
+  --color-ember-deep: #a63a15;
+  --color-gold: #c79a3f;
+  --color-paper: #f2e7d8;
+  --color-paper-dim: #a9998a;
+
+  /* Fonts */
+  --font-display: 'Shippori Mincho', serif;
+  --font-logo: 'Cinzel', serif;
+  --font-body: 'Noto Sans JP', sans-serif;
+
+  /* Header height（UI 参照の h-[76px] と一致） */
+  --spacing-site-header: 4.75rem;
+}
+
+:root {
+  --line: rgba(242, 231, 216, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-bg-void font-body text-paper antialiased;
+  }
+}
+
+@layer components {
+  .f-display {
+    font-family: var(--font-display);
+  }
+
+  .f-logo {
+    font-family: var(--font-logo);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.8s ease,
+      transform 0.8s ease;
+  }
+
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .btn-ember {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-body text-sm text-paper;
+    background: linear-gradient(135deg, var(--color-ember), var(--color-ember-deep));
+  }
+}
