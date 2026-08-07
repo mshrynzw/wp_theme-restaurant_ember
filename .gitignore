@@ -3,6 +3,8 @@ node_modules/
 
 # Composer / PHPUnit
 vendor/
+composer.phar
+php-unit.ini
 .phpunit.cache/
 .phpunit.result.cache
 

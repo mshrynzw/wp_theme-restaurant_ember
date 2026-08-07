@@ -26,14 +26,36 @@ if (! class_exists('WP_User')) {
 	}
 }
 
+if (! class_exists('WP_Post')) {
+	class WP_Post {
+		public int $ID = 0;
+		public string $post_name = '';
+		public string $post_type = 'post';
+	}
+}
+
 $GLOBALS['ember_test_user_meta']  = array();
 $GLOBALS['ember_test_theme_mods'] = array();
+$GLOBALS['ember_test_flags']      = array(
+	'is_front_page' => false,
+	'is_home'       => false,
+	'is_singular'   => false,
+	'singular_type' => 'post',
+	'is_category'   => false,
+	'is_tag'        => false,
+	'is_date'       => false,
+	'is_author'     => false,
+	'is_tax'        => false,
+	'taxonomy'      => '',
+	'is_post_type_archive' => false,
+	'post_type_archive'    => '',
+	'page_template' => '',
+	'queried'       => null,
+	'page_for_posts'=> 0,
+	'about_page'    => null,
+	'menu_archive'  => '',
+);
 
-/**
- * @param int    $user_id User ID.
- * @param string $key     Meta key.
- * @param mixed  $value   Meta value.
- */
 function ember_test_set_user_meta(int $user_id, string $key, mixed $value): void {
 	$GLOBALS['ember_test_user_meta'][$user_id][$key] = $value;
 }
@@ -46,13 +68,29 @@ function ember_test_reset_theme_mods(): void {
 	$GLOBALS['ember_test_theme_mods'] = array();
 }
 
+function ember_test_reset_flags(): void {
+	$GLOBALS['ember_test_flags'] = array(
+		'is_front_page' => false,
+		'is_home'       => false,
+		'is_singular'   => false,
+		'singular_type' => 'post',
+		'is_category'   => false,
+		'is_tag'        => false,
+		'is_date'       => false,
+		'is_author'     => false,
+		'is_tax'        => false,
+		'taxonomy'      => '',
+		'is_post_type_archive' => false,
+		'post_type_archive'    => '',
+		'page_template' => '',
+		'queried'       => null,
+		'page_for_posts'=> 0,
+		'about_page'    => null,
+		'menu_archive'  => '',
+	);
+}
+
 if (! function_exists('get_user_meta')) {
-	/**
-	 * @param int    $user_id User ID.
-	 * @param string $key     Meta key.
-	 * @param bool   $single  Single value.
-	 * @return mixed
-	 */
 	function get_user_meta($user_id, $key = '', $single = false) {
 		$meta = $GLOBALS['ember_test_user_meta'][(int) $user_id] ?? array();
 		if ('' === $key) {
@@ -64,11 +102,6 @@ if (! function_exists('get_user_meta')) {
 }
 
 if (! function_exists('get_theme_mod')) {
-	/**
-	 * @param string $name    Setting name.
-	 * @param mixed  $default Default value.
-	 * @return mixed
-	 */
 	function get_theme_mod($name, $default = false) {
 		$key = (string) $name;
 		if (array_key_exists($key, $GLOBALS['ember_test_theme_mods'])) {
@@ -78,44 +111,260 @@ if (! function_exists('get_theme_mod')) {
 	}
 }
 
+if (! function_exists('set_theme_mod')) {
+	function set_theme_mod($name, $value): void {
+		$GLOBALS['ember_test_theme_mods'][(string) $name] = $value;
+	}
+}
+
+if (! function_exists('remove_theme_mod')) {
+	function remove_theme_mod($name): void {
+		unset($GLOBALS['ember_test_theme_mods'][(string) $name]);
+	}
+}
+
 if (! function_exists('sanitize_text_field')) {
-	function sanitize_text_field($str) {
-		return trim(strip_tags((string) $str));
+	function sanitize_text_field($str): string {
+		$str = strip_tags((string) $str);
+		$str = preg_replace('/[\r\n\t]+/', ' ', $str) ?? '';
+		return trim($str);
 	}
 }
 
 if (! function_exists('sanitize_textarea_field')) {
-	function sanitize_textarea_field($str) {
+	function sanitize_textarea_field($str): string {
 		return trim((string) $str);
 	}
 }
 
+if (! function_exists('sanitize_email')) {
+	function sanitize_email($email): string {
+		$email = filter_var((string) $email, FILTER_SANITIZE_EMAIL);
+		return is_string($email) ? $email : '';
+	}
+}
+
 if (! function_exists('esc_url_raw')) {
-	function esc_url_raw($url) {
-		return filter_var((string) $url, FILTER_SANITIZE_URL) ?: '';
+	function esc_url_raw($url): string {
+		$clean = filter_var((string) $url, FILTER_SANITIZE_URL);
+		return is_string($clean) ? $clean : '';
 	}
 }
 
 if (! function_exists('absint')) {
-	function absint($value) {
+	function absint($value): int {
 		return abs((int) $value);
 	}
 }
 
 if (! function_exists('esc_html')) {
-	function esc_html($text) {
-		return htmlspecialchars((string) $text, ENT_QUOTES, 'UTF-8');
+	function esc_html($text): string {
+		return htmlspecialchars((string) $text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 	}
 }
 
 if (! function_exists('esc_attr')) {
-	function esc_attr($text) {
-		return htmlspecialchars((string) $text, ENT_QUOTES, 'UTF-8');
+	function esc_attr($text): string {
+		return htmlspecialchars((string) $text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 	}
 }
 
 if (! function_exists('esc_url')) {
-	function esc_url($url) {
-		return htmlspecialchars((string) $url, ENT_QUOTES, 'UTF-8');
+	function esc_url($url): string {
+		return (string) $url;
 	}
 }
+
+if (! function_exists('__')) {
+	function __($text, $domain = 'default'): string {
+		return (string) $text;
+	}
+}
+
+if (! function_exists('add_action')) {
+	function add_action($hook_name, $callback, $priority = 10, $accepted_args = 1): bool {
+		return true;
+	}
+}
+
+if (! function_exists('add_filter')) {
+	function add_filter($hook_name, $callback, $priority = 10, $accepted_args = 1): bool {
+		return true;
+	}
+}
+
+if (! function_exists('get_theme_file_uri')) {
+	function get_theme_file_uri($file = ''): string {
+		return 'https://example.test/theme' . (string) $file;
+	}
+}
+
+if (! function_exists('get_theme_file_path')) {
+	function get_theme_file_path($file = ''): string {
+		return dirname(__DIR__, 3) . (string) $file;
+	}
+}
+
+if (! function_exists('wp_attachment_is_image')) {
+	function wp_attachment_is_image($attachment_id): bool {
+		return (int) $attachment_id > 0;
+	}
+}
+
+if (! function_exists('wp_get_attachment_image_url')) {
+	function wp_get_attachment_image_url($attachment_id, $size = 'thumbnail') {
+		if ((int) $attachment_id <= 0) {
+			return false;
+		}
+		return 'https://example.test/uploads/' . (int) $attachment_id . '-' . (string) $size . '.jpg';
+	}
+}
+
+if (! function_exists('get_post_meta')) {
+	function get_post_meta($post_id, $key = '', $single = false) {
+		return $single ? '' : array();
+	}
+}
+
+if (! function_exists('home_url')) {
+	function home_url($path = ''): string {
+		return 'https://example.test' . (string) $path;
+	}
+}
+
+if (! function_exists('get_option')) {
+	function get_option($option, $default = false) {
+		if ('page_for_posts' === $option) {
+			return $GLOBALS['ember_test_flags']['page_for_posts'];
+		}
+		return $default;
+	}
+}
+
+if (! function_exists('get_permalink')) {
+	function get_permalink($post = 0): string {
+		if ($post instanceof WP_Post) {
+			return 'https://example.test/' . $post->post_name . '/';
+		}
+		if ((int) $post === (int) $GLOBALS['ember_test_flags']['page_for_posts'] && (int) $post > 0) {
+			return 'https://example.test/news/';
+		}
+		return 'https://example.test/?p=' . (int) $post;
+	}
+}
+
+if (! function_exists('get_page_by_path')) {
+	function get_page_by_path($page_path, $output = OBJECT, $post_type = 'page') {
+		if ('about' === $page_path) {
+			return $GLOBALS['ember_test_flags']['about_page'];
+		}
+		return null;
+	}
+}
+
+if (! function_exists('get_post_type_archive_link')) {
+	function get_post_type_archive_link($post_type) {
+		if ('menu_item' === $post_type) {
+			$link = $GLOBALS['ember_test_flags']['menu_archive'];
+			return '' !== $link ? $link : false;
+		}
+		return false;
+	}
+}
+
+if (! function_exists('is_front_page')) {
+	function is_front_page(): bool {
+		return (bool) $GLOBALS['ember_test_flags']['is_front_page'];
+	}
+}
+
+if (! function_exists('is_home')) {
+	function is_home(): bool {
+		return (bool) $GLOBALS['ember_test_flags']['is_home'];
+	}
+}
+
+if (! function_exists('is_singular')) {
+	function is_singular($post_types = ''): bool {
+		if (! $GLOBALS['ember_test_flags']['is_singular']) {
+			return false;
+		}
+		if ('' === $post_types || array() === $post_types) {
+			return true;
+		}
+		$types = (array) $post_types;
+		return in_array($GLOBALS['ember_test_flags']['singular_type'], $types, true);
+	}
+}
+
+if (! function_exists('is_category')) {
+	function is_category(): bool {
+		return (bool) $GLOBALS['ember_test_flags']['is_category'];
+	}
+}
+
+if (! function_exists('is_tag')) {
+	function is_tag(): bool {
+		return (bool) $GLOBALS['ember_test_flags']['is_tag'];
+	}
+}
+
+if (! function_exists('is_date')) {
+	function is_date(): bool {
+		return (bool) $GLOBALS['ember_test_flags']['is_date'];
+	}
+}
+
+if (! function_exists('is_author')) {
+	function is_author(): bool {
+		return (bool) $GLOBALS['ember_test_flags']['is_author'];
+	}
+}
+
+if (! function_exists('is_tax')) {
+	function is_tax($taxonomy = '', $term = ''): bool {
+		if (! $GLOBALS['ember_test_flags']['is_tax']) {
+			return false;
+		}
+		if ('' === $taxonomy) {
+			return true;
+		}
+		return $GLOBALS['ember_test_flags']['taxonomy'] === $taxonomy;
+	}
+}
+
+if (! function_exists('is_post_type_archive')) {
+	function is_post_type_archive($post_types = ''): bool {
+		if (! $GLOBALS['ember_test_flags']['is_post_type_archive']) {
+			return false;
+		}
+		if ('' === $post_types) {
+			return true;
+		}
+		return in_array($GLOBALS['ember_test_flags']['post_type_archive'], (array) $post_types, true);
+	}
+}
+
+if (! function_exists('is_page_template')) {
+	function is_page_template($template = ''): bool {
+		$current = (string) $GLOBALS['ember_test_flags']['page_template'];
+		if ('' === $template) {
+			return '' !== $current;
+		}
+		return $current === $template;
+	}
+}
+
+if (! function_exists('get_queried_object')) {
+	function get_queried_object() {
+		return $GLOBALS['ember_test_flags']['queried'];
+	}
+}
+
+if (! defined('OBJECT')) {
+	define('OBJECT', 'OBJECT');
+}
+
+require_once dirname(__DIR__, 3) . '/inc/helpers.php';
+require_once dirname(__DIR__, 3) . '/inc/customizer.php';
+require_once dirname(__DIR__, 3) . '/inc/enqueue.php';

@@ -1,17 +1,18 @@
 # 06. PHP 関数・フック仕様（単体テスト基準）
 
-> 実装前の予定一覧。実装後は実コードに合わせて更新する。
 > 命名はすべて `ember_` プレフィックス。
+> §6.1〜6.4 は実装済み（`functions.php` / `inc/helpers.php` / `inc/enqueue.php` / `inc/customizer.php`）。
 
 ## 6.1 初期化・セットアップ（`functions.php`）
 
 | 関数 | フック | 役割 |
 |---|---|---|
 | `ember_setup()` | `after_setup_theme` | テーマサポート、テキストドメイン、画像サイズ |
+| `ember_set_posts_per_page( $query )` | `pre_get_posts` | NEWS 一覧（`is_home`）を全件 |
 | `ember_body_class( $classes )` | `body_class` | `is-menu-context` / `is-news-context` / `is-about-context` |
-| （検索拡張） | `pre_get_posts` | 検索で `post` + `menu_item`、フィルタ引数反映 |
+| （検索拡張・未実装） | `pre_get_posts` | 検索で `post` + `menu_item`、フィルタ引数反映 |
 
-require 順（案）: `helpers → enqueue → customizer → menu → staff → setup-pages`。
+require 順: `helpers → enqueue → customizer`（今後 `menu → staff → setup-pages` を追加）。
 
 ## 6.2 アセット（`inc/enqueue.php`）
 

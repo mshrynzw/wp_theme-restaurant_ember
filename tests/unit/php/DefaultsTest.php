@@ -1,0 +1,30 @@
+<?php
+/**
+ * Tests for ember_default().
+ *
+ * @package restaurant-ember
+ */
+
+declare(strict_types=1);
+
+use PHPUnit\Framework\TestCase;
+
+final class DefaultsTest extends TestCase {
+	public function test_returns_known_customizer_default(): void {
+		self::assertSame('IZAKAYA EMBER — SINCE 2016', ember_default('ember_hero_eyebrow'));
+		self::assertSame('03-XXXX-XXXX', ember_default('ember_shop_phone'));
+		self::assertSame('', ember_default('ember_sns_instagram_url'));
+		self::assertSame('お品書き', ember_default('ember_menu_archive_title'));
+	}
+
+	public function test_returns_empty_string_for_unknown_key(): void {
+		self::assertSame('', ember_default('ember_unknown_key'));
+	}
+
+	public function test_footer_copyright_contains_current_year(): void {
+		$copyright = ember_default('ember_footer_copyright');
+
+		self::assertStringContainsString(gmdate('Y'), $copyright);
+		self::assertStringContainsString('EMBER', $copyright);
+	}
+}
