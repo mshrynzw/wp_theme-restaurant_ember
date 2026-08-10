@@ -288,29 +288,46 @@ function ember_get_sns_icon_html( $network, $size = 14 ) {
 }
 
 /**
- * 空でない予約導線一覧。
+ * 空でない予約導線一覧（UI 参照順。電話ボタンは出さずお問い合わせ欄で案内）。
  *
- * @return array<int, array{id: string, label: string, url: string, type: string}>
+ * @return array<int, array{id: string, label: string, url: string, type: string, icon: string, full_width: bool}>
  */
 function ember_get_reserve_links() {
 	$defs = array(
 		array(
-			'id'    => 'gurunavi',
-			'key'   => 'ember_reserve_gurunavi_url',
-			'label' => __( 'Rakuten ぐるなび', 'restaurant-ember' ),
-			'type'  => 'url',
+			'id'         => 'gurunavi',
+			'key'        => 'ember_reserve_gurunavi_url',
+			'label'      => __( 'Rakuten ぐるなび', 'restaurant-ember' ),
+			'icon'       => 'logo_rakuten_gurunabi.webp',
+			'full_width' => false,
 		),
 		array(
-			'id'    => 'hotpepper',
-			'key'   => 'ember_reserve_hotpepper_url',
-			'label' => __( 'ホットペッパーグルメ', 'restaurant-ember' ),
-			'type'  => 'url',
+			'id'         => 'tabelog',
+			'key'        => 'ember_reserve_tabelog_url',
+			'label'      => __( '食べログ', 'restaurant-ember' ),
+			'icon'       => 'logo_taberogu.webp',
+			'full_width' => false,
 		),
 		array(
-			'id'    => 'line',
-			'key'   => 'ember_reserve_line_url',
-			'label' => __( 'LINE', 'restaurant-ember' ),
-			'type'  => 'url',
+			'id'         => 'hotpepper',
+			'key'        => 'ember_reserve_hotpepper_url',
+			'label'      => __( 'HOT PEPPER グルメ', 'restaurant-ember' ),
+			'icon'       => 'logo_hotpepper_gurume.webp',
+			'full_width' => false,
+		),
+		array(
+			'id'         => 'ikkyu',
+			'key'        => 'ember_reserve_ikkyu_url',
+			'label'      => __( '一休.com', 'restaurant-ember' ),
+			'icon'       => 'logo_ikkyu_com.webp',
+			'full_width' => false,
+		),
+		array(
+			'id'         => 'line',
+			'key'        => 'ember_reserve_line_url',
+			'label'      => __( 'LINEで予約する', 'restaurant-ember' ),
+			'icon'       => 'logo_line.webp',
+			'full_width' => true,
 		),
 	);
 
@@ -321,28 +338,34 @@ function ember_get_reserve_links() {
 			continue;
 		}
 		$links[] = array(
-			'id'    => $def['id'],
-			'label' => $def['label'],
-			'url'   => $url,
-			'type'  => 'url',
-		);
-	}
-
-	$tel = trim( (string) ember_get_theme_mod( 'ember_reserve_tel' ) );
-	if ( '' === $tel ) {
-		$tel = trim( (string) ember_get_theme_mod( 'ember_shop_phone' ) );
-	}
-	$tel_normalized = ember_normalize_tel( $tel );
-	if ( '' !== $tel_normalized ) {
-		$links[] = array(
-			'id'    => 'tel',
-			'label' => __( '電話で予約', 'restaurant-ember' ),
-			'url'   => 'tel:' . $tel_normalized,
-			'type'  => 'tel',
+			'id'         => $def['id'],
+			'label'      => $def['label'],
+			'url'        => $url,
+			'type'       => 'url',
+			'icon'       => $def['icon'],
+			'full_width' => (bool) $def['full_width'],
 		);
 	}
 
 	return $links;
+}
+
+/**
+ * 予約導線アイコンの URL。
+ *
+ * @param string $filename images/ 配下のファイル名。
+ * @return string
+ */
+function ember_get_reserve_icon_url( $filename ) {
+	$filename = basename( (string) $filename );
+	if ( '' === $filename ) {
+		return '';
+	}
+	$path = get_theme_file_path( '/images/' . $filename );
+	if ( ! is_readable( $path ) ) {
+		return '';
+	}
+	return esc_url( get_theme_file_uri( '/images/' . $filename ) );
 }
 
 /**
@@ -398,9 +421,10 @@ function ember_default( $key ) {
 			'ember_sns_tiktok_url'          => '',
 			// 予約.
 			'ember_reserve_gurunavi_url'    => '',
+			'ember_reserve_tabelog_url'     => '',
 			'ember_reserve_hotpepper_url'   => '',
+			'ember_reserve_ikkyu_url'       => '',
 			'ember_reserve_line_url'        => '',
-			'ember_reserve_tel'             => '',
 			'ember_reserve_subtitle'        => "ご予約は以下の方法からお選びください。\nはじめての方もお気軽にどうぞ。",
 			// フッター.
 			'ember_footer_copyright'        => '© ' . gmdate( 'Y' ) . ' EMBER. All rights reserved.',

@@ -84,16 +84,18 @@
 
 ### 予約（`ember_reserve`）
 
-UI 参照の予約モーダルは複数導線。
+UI 参照の予約モーダルは複数導線（電話ボタンは出さず、お問い合わせ欄で案内）。
 
 | 設定キー | type | sanitize | デフォルトラベル想定 |
 |---|---|---|---|
 | `ember_reserve_gurunavi_url` | url | `esc_url_raw` | Rakuten ぐるなび |
-| `ember_reserve_hotpepper_url` | url | `esc_url_raw` | ホットペッパーグルメ |
-| `ember_reserve_line_url` | url | `esc_url_raw` | LINE |
-| `ember_reserve_tel` | text | `sanitize_text_field` | 電話（`ember_shop_phone` を流用しても可） |
+| `ember_reserve_tabelog_url` | url | `esc_url_raw` | 食べログ |
+| `ember_reserve_hotpepper_url` | url | `esc_url_raw` | HOT PEPPER グルメ |
+| `ember_reserve_ikkyu_url` | url | `esc_url_raw` | 一休.com |
+| `ember_reserve_line_url` | url | `esc_url_raw` | LINEで予約する（全幅） |
+| `ember_reserve_subtitle` | textarea | `sanitize_textarea_field` | モーダルリード文 |
 
-空 URL のボタンは非表示。すべて空ならモーダルに案内文のみ。
+空 URL のボタンは非表示。すべて空ならモーダルに案内文のみ。各ボタンには `images/logo_*.webp` のアイコンを表示。
 
 ### お品書きアーカイブ（`ember_menu_archive`・任意）
 
@@ -118,4 +120,5 @@ UI 参照の予約モーダルは複数導線。
 | `ember_get_map_app_url()` | 地図アプリ URL（未設定時は住所から生成） |
 | `ember_normalize_tel( $raw )` | `tel:` 用に数字と `+` のみ |
 | `ember_get_sns_links()` | 空でない SNS のみの配列 |
-| `ember_get_reserve_links()` | 空でない予約導線の配列 |
+| `ember_get_reserve_links()` | 空でない予約導線の配列（アイコン・全幅フラグ付き） |
+| `ember_get_reserve_icon_url( $filename )` | 予約ボタン用ロゴ URL |

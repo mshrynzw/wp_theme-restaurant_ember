@@ -70,4 +70,20 @@ class CustomizerTest extends WP_UnitTestCase {
 		self::assertNotNull( $map_app );
 		self::assertSame( 'esc_url_raw', $map_app->sanitize_callback );
 	}
+
+	public function test_customizer_registers_reserve_tabelog_and_ikkyu_without_tel(): void {
+		require_once ABSPATH . WPINC . '/class-wp-customize-manager.php';
+		$wp_customize = new WP_Customize_Manager();
+		$wp_customize->wp_loaded();
+
+		$tabelog = $wp_customize->get_setting( 'ember_reserve_tabelog_url' );
+		self::assertNotNull( $tabelog );
+		self::assertSame( 'esc_url_raw', $tabelog->sanitize_callback );
+
+		$ikkyu = $wp_customize->get_setting( 'ember_reserve_ikkyu_url' );
+		self::assertNotNull( $ikkyu );
+		self::assertSame( 'esc_url_raw', $ikkyu->sanitize_callback );
+
+		self::assertNull( $wp_customize->get_setting( 'ember_reserve_tel' ) );
+	}
 }

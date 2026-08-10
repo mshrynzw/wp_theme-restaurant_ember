@@ -7,10 +7,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$links   = ember_get_reserve_links();
-$sub     = (string) ember_get_theme_mod( 'ember_reserve_subtitle' );
-$email   = (string) ember_get_theme_mod( 'ember_shop_email' );
-$phone   = (string) ember_get_theme_mod( 'ember_shop_phone' );
+$links    = ember_get_reserve_links();
+$sub      = (string) ember_get_theme_mod( 'ember_reserve_subtitle' );
+$email    = (string) ember_get_theme_mod( 'ember_shop_email' );
+$phone    = (string) ember_get_theme_mod( 'ember_shop_phone' );
 $tel_href = ember_normalize_tel( $phone );
 ?>
 <div class="modal-backdrop" data-reserve-modal role="dialog" aria-modal="true" aria-labelledby="ember-reserve-title">
@@ -32,19 +32,34 @@ $tel_href = ember_normalize_tel( $phone );
 			<div class="grid sm:grid-cols-2 gap-3.5">
 				<?php foreach ( $links as $link ) : ?>
 					<?php
-					$url   = isset( $link['url'] ) ? (string) $link['url'] : '';
-					$label = isset( $link['label'] ) ? (string) $link['label'] : '';
-					$type  = isset( $link['type'] ) ? (string) $link['type'] : 'url';
+					$url        = isset( $link['url'] ) ? (string) $link['url'] : '';
+					$label      = isset( $link['label'] ) ? (string) $link['label'] : '';
+					$icon_file  = isset( $link['icon'] ) ? (string) $link['icon'] : '';
+					$full_width = ! empty( $link['full_width'] );
 					if ( '' === $url || '' === $label ) {
 						continue;
 					}
-					$span = ( 'tel' === $type ) ? ' sm:col-span-2' : '';
+					$icon_url = ember_get_reserve_icon_url( $icon_file );
+					$span     = $full_width ? ' sm:col-span-2' : '';
 					?>
 					<a
 						href="<?php echo esc_url( $url ); ?>"
 						class="reserve-btn<?php echo esc_attr( $span ); ?>"
-						<?php echo ( 'url' === $type ) ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>
+						target="_blank"
+						rel="noopener noreferrer"
 					>
+						<?php if ( '' !== $icon_url ) : ?>
+							<span class="reserve-ico">
+								<img
+									src="<?php echo esc_url( $icon_url ); ?>"
+									alt=""
+									width="22"
+									height="22"
+									loading="lazy"
+									decoding="async"
+								/>
+							</span>
+						<?php endif; ?>
 						<span class="text-sm text-paper"><?php echo esc_html( $label ); ?></span>
 					</a>
 				<?php endforeach; ?>
@@ -53,7 +68,13 @@ $tel_href = ember_normalize_tel( $phone );
 			<p class="text-sm text-paper-dim"><?php esc_html_e( '予約導線はカスタマイザーで設定してください。', 'restaurant-ember' ); ?></p>
 		<?php endif; ?>
 
-		<div class="text-center mt-8">
+		<div class="flex items-center gap-4 my-8">
+			<span class="flex-1 h-px bg-[color:var(--line)]"></span>
+			<span class="text-xs tracking-[0.2em] text-paper-dim"><?php esc_html_e( 'OR', 'restaurant-ember' ); ?></span>
+			<span class="flex-1 h-px bg-[color:var(--line)]"></span>
+		</div>
+
+		<div class="text-center">
 			<p class="f-display text-lg text-gold mb-3"><?php esc_html_e( 'お問い合わせ', 'restaurant-ember' ); ?></p>
 			<?php if ( '' !== $email ) : ?>
 				<p class="text-sm text-paper-dim">

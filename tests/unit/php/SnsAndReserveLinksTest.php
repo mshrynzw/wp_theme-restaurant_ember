@@ -49,18 +49,32 @@ final class SnsAndReserveLinksTest extends TestCase {
 		self::assertSame('', ember_get_sns_icon_html('unknown'));
 	}
 
-	public function test_reserve_links_include_tel_from_shop_phone_fallback(): void {
+	public function test_reserve_links_follow_ui_order_without_tel_button(): void {
 		set_theme_mod('ember_reserve_hotpepper_url', 'https://hotpepper.example/ember');
-		set_theme_mod('ember_reserve_tel', '');
+		set_theme_mod('ember_reserve_tabelog_url', 'https://tabelog.example/ember');
+		set_theme_mod('ember_reserve_gurunavi_url', 'https://gurunavi.example/ember');
+		set_theme_mod('ember_reserve_ikkyu_url', 'https://ikkyu.example/ember');
+		set_theme_mod('ember_reserve_line_url', 'https://line.example/ember');
 		set_theme_mod('ember_shop_phone', '03-1234-5678');
 
 		$links = ember_get_reserve_links();
 
-		self::assertCount(2, $links);
-		self::assertSame('hotpepper', $links[0]['id']);
-		self::assertSame('tel', $links[1]['id']);
-		self::assertSame('tel:0312345678', $links[1]['url']);
-		self::assertSame('tel', $links[1]['type']);
+		self::assertCount(5, $links);
+		self::assertSame(
+			array('gurunavi', 'tabelog', 'hotpepper', 'ikkyu', 'line'),
+			array_column($links, 'id')
+		);
+		self::assertSame('HOT PEPPER グルメ', $links[2]['label']);
+		self::assertSame('LINEで予約する', $links[4]['label']);
+		self::assertTrue($links[4]['full_width']);
+		self::assertSame('logo_line.webp', $links[4]['icon']);
+		self::assertNotContains('tel', array_column($links, 'id'));
+	}
+
+	public function test_reserve_icon_url_returns_theme_asset(): void {
+		$url = ember_get_reserve_icon_url('logo_taberogu.webp');
+		self::assertSame('https://example.test/theme/images/logo_taberogu.webp', $url);
+		self::assertSame('', ember_get_reserve_icon_url('../evil.svg'));
 	}
 
 	public function test_get_theme_mod_uses_default(): void {

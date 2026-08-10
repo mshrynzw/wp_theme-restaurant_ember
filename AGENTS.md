@@ -135,7 +135,7 @@ EMBER（居酒屋）デモサイト用の WordPress テーマ。
 - **`ember_about`** … お店について / キャッチコピー
 - **`ember_shop`** … 住所、電話、メール、営業時間、定休日、地図埋め込み URL
 - **`ember_sns`** … Facebook / X / Instagram / YouTube / TikTok URL
-- **`ember_reserve`** … 予約導線（ぐるなび / HOT PEPPER / LINE / 電話 など複数 URL）
+- **`ember_reserve`** … 予約導線（ぐるなび / 食べログ / HOT PEPPER / 一休.com / LINE）
 
 設定キー・sanitize・デフォルトの一覧は `docs/design/03_customizer.md` を参照。
 

@@ -370,7 +370,7 @@ function ember_customize_register( $wp_customize ) {
 		'ember_reserve',
 		array(
 			'title'       => __( '予約', 'restaurant-ember' ),
-			'description' => __( '予約モーダルから飛ばす外部予約サービス・電話を設定します。', 'restaurant-ember' ),
+			'description' => __( '予約モーダルから飛ばす外部予約サービスを設定します。電話は店舗情報のお問い合わせ欄に表示されます。', 'restaurant-ember' ),
 			'priority'    => 39,
 		)
 	);
@@ -382,9 +382,21 @@ function ember_customize_register( $wp_customize ) {
 			'type'     => 'url',
 			'sanitize' => 'esc_url_raw',
 		),
+		'ember_reserve_tabelog_url'   => array(
+			'default'  => ember_default( 'ember_reserve_tabelog_url' ),
+			'label'    => __( '食べログ URL', 'restaurant-ember' ),
+			'type'     => 'url',
+			'sanitize' => 'esc_url_raw',
+		),
 		'ember_reserve_hotpepper_url' => array(
 			'default'  => ember_default( 'ember_reserve_hotpepper_url' ),
-			'label'    => __( 'ホットペッパーグルメ URL', 'restaurant-ember' ),
+			'label'    => __( 'HOT PEPPER グルメ URL', 'restaurant-ember' ),
+			'type'     => 'url',
+			'sanitize' => 'esc_url_raw',
+		),
+		'ember_reserve_ikkyu_url'     => array(
+			'default'  => ember_default( 'ember_reserve_ikkyu_url' ),
+			'label'    => __( '一休.com URL', 'restaurant-ember' ),
 			'type'     => 'url',
 			'sanitize' => 'esc_url_raw',
 		),
@@ -393,12 +405,6 @@ function ember_customize_register( $wp_customize ) {
 			'label'    => __( 'LINE URL', 'restaurant-ember' ),
 			'type'     => 'url',
 			'sanitize' => 'esc_url_raw',
-		),
-		'ember_reserve_tel'           => array(
-			'default'  => ember_default( 'ember_reserve_tel' ),
-			'label'    => __( '予約用電話（空なら店舗電話を使用）', 'restaurant-ember' ),
-			'type'     => 'text',
-			'sanitize' => 'sanitize_text_field',
 		),
 		'ember_reserve_subtitle'      => array(
 			'default'  => ember_default( 'ember_reserve_subtitle' ),
