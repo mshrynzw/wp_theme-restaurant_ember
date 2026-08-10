@@ -34,6 +34,15 @@ if (! class_exists('WP_Post')) {
 	}
 }
 
+if (! class_exists('WP_Term')) {
+	class WP_Term {
+		public int $term_id = 0;
+		public string $name = '';
+		public string $slug = '';
+		public string $taxonomy = 'category';
+	}
+}
+
 $GLOBALS['ember_test_user_meta']  = array();
 $GLOBALS['ember_test_theme_mods'] = array();
 $GLOBALS['ember_test_flags']      = array(
@@ -256,6 +265,20 @@ if (! function_exists('get_permalink')) {
 			return 'https://example.test/news/';
 		}
 		return 'https://example.test/?p=' . (int) $post;
+	}
+}
+
+if (! function_exists('get_the_date')) {
+	function get_the_date($format = '', $post = null): string {
+		unset($format, $post);
+		return '2026年08月10日 13:00';
+	}
+}
+
+if (! function_exists('get_the_modified_date')) {
+	function get_the_modified_date($format = '', $post = null): string {
+		unset($format, $post);
+		return '2026年08月11日 09:30';
 	}
 }
 

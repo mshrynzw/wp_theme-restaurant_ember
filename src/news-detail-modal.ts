@@ -10,11 +10,17 @@ function setText(root: ParentNode, selector: string, value: string): void {
 
 function fillNewsModal(backdrop: HTMLElement, source: HTMLElement): void {
   setText(backdrop, '[data-news-modal-title]', source.dataset.newsTitle ?? '');
-  setText(backdrop, '[data-news-modal-cat]', source.dataset.newsCat ?? '');
   setText(backdrop, '[data-news-modal-desc]', source.dataset.newsDesc ?? '');
   setText(backdrop, '[data-news-modal-created]', source.dataset.newsCreated ?? '');
   setText(backdrop, '[data-news-modal-updated]', source.dataset.newsUpdated ?? '');
   setText(backdrop, '[data-news-modal-author]', source.dataset.newsAuthor ?? '');
+
+  const cat = backdrop.querySelector<HTMLElement>('[data-news-modal-cat]');
+  if (cat) {
+    const catClass = source.dataset.newsCatClass || 'cat-news';
+    cat.className = `cat-pill ${catClass}`;
+    cat.textContent = source.dataset.newsCat ?? '';
+  }
 
   const img = backdrop.querySelector<HTMLImageElement>('[data-news-modal-img]');
   if (img) {
@@ -33,8 +39,8 @@ function fillNewsModal(backdrop: HTMLElement, source: HTMLElement): void {
     const tags = (source.dataset.newsTags ?? '').split(',').map((t) => t.trim()).filter(Boolean);
     tags.forEach((tag) => {
       const span = document.createElement('span');
-      span.className = 'tag-pill';
-      span.textContent = tag;
+      span.className = 'hash-pill';
+      span.textContent = `#${tag}`;
       tagsRoot.appendChild(span);
     });
   }

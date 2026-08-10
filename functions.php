@@ -60,7 +60,7 @@ function ember_setup() {
 add_action( 'after_setup_theme', 'ember_setup' );
 
 /**
- * NEWS 一覧（ブログ）は全件取得する（モーダル閲覧用。ページネーションは使わない）。
+ * NEWS 一覧（ブログ）は全件取得する（クライアント側フィルタ／ページネーション用）。
  *
  * @param WP_Query $query メインクエリ。
  */

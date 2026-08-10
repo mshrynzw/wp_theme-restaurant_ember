@@ -163,7 +163,7 @@ $search_query = new WP_Query( $query_args );
 			</p>
 
 			<?php if ( $search_query->have_posts() ) : ?>
-				<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+				<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
 					<?php
 					while ( $search_query->have_posts() ) :
 						$search_query->the_post();

@@ -8,6 +8,7 @@ import { initMenuTabs } from './menu-tabs';
 import { initNewsDetailModal } from './news-detail-modal';
 import { initMenuDetailModal } from './menu-detail-modal';
 import { initSearchFilters } from './search-filters';
+import { initNewsFilters } from './news-filters';
 
 const ready = (cb: () => void): void => {
   if (document.readyState !== 'loading') {
@@ -27,4 +28,5 @@ ready(() => {
   initNewsDetailModal();
   initMenuDetailModal();
   initSearchFilters();
+  initNewsFilters();
 });

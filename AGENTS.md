@@ -81,6 +81,7 @@ EMBER（居酒屋）デモサイト用の WordPress テーマ。
 │   ├── embers.ts
 │   ├── menu-tabs.ts
 │   ├── news-detail-modal.ts
+│   ├── news-filters.ts
 │   ├── menu-detail-modal.ts
 │   └── search-filters.ts
 ├── dist/                      ← Vite 出力（コミット対象）

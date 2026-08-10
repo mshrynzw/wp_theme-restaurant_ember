@@ -29,6 +29,7 @@ import { initMenuTabs } from './menu-tabs';
 import { initNewsDetailModal } from './news-detail-modal';
 import { initMenuDetailModal } from './menu-detail-modal';
 import { initSearchFilters } from './search-filters';
+import { initNewsFilters } from './news-filters';
 
 ready(() => {
   initHeader();
@@ -39,6 +40,7 @@ ready(() => {
   initNewsDetailModal();
   initMenuDetailModal();
   initSearchFilters();
+  initNewsFilters();
 });
 ```
 
@@ -57,6 +59,7 @@ ready(() => {
 | `news-detail-modal.ts` | NEWS カード + モーダル枠 | JSON / data-* から内容表示 |
 | `menu-detail-modal.ts` | MENU カード + モーダル枠 | 同上 |
 | `search-filters.ts` | `#typeChips` 等 / 結果リスト | type/cat/tag/keyword UI。サーバクエリと連携 |
+| `news-filters.ts` | `[data-news-filters]` / `[data-news-grid]` | お知らせ一覧のカテゴリ・タグ・キーワード絞り込みとページネーション |
 
 ### モーダル共通パターン
 

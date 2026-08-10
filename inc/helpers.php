@@ -369,6 +369,50 @@ function ember_get_reserve_icon_url( $filename ) {
 }
 
 /**
+ * お知らせカテゴリの pill クラス（UI 参照の cat-news / cat-menu / cat-blog / cat-event）。
+ *
+ * @param WP_Term|null $term          カテゴリ。
+ * @param string       $fallback_name タームがないときの表示名。
+ * @return string
+ */
+function ember_get_news_cat_pill_class( $term = null, $fallback_name = '' ) {
+	$slug = '';
+	$name = (string) $fallback_name;
+	if ( $term instanceof WP_Term ) {
+		$slug = strtolower( (string) $term->slug );
+		$name = (string) $term->name;
+	}
+
+	if ( in_array( $slug, array( 'menu', 'oshinagaki' ), true ) || 'お品書き' === $name ) {
+		return 'cat-menu';
+	}
+	if ( in_array( $slug, array( 'blog', 'burogu' ), true ) || 'ブログ' === $name ) {
+		return 'cat-blog';
+	}
+	if ( in_array( $slug, array( 'event', 'ibento' ), true ) || 'イベント' === $name ) {
+		return 'cat-event';
+	}
+
+	return 'cat-news';
+}
+
+/**
+ * お知らせカード用の日時表示（例: 2026年08月10日 13:00）。
+ *
+ * @param int    $post_id 投稿 ID。
+ * @param string $which   'created' | 'modified'。
+ * @return string
+ */
+function ember_format_news_datetime( $post_id, $which = 'created' ) {
+	$post_id = absint( $post_id );
+	$format  = 'Y年m月d日 H:i';
+	if ( 'modified' === $which ) {
+		return (string) get_the_modified_date( $format, $post_id );
+	}
+	return (string) get_the_date( $format, $post_id );
+}
+
+/**
  * カスタマイザー設定のデフォルト値（唯一の定義元）。
  *
  * @param string $key 設定 ID。
