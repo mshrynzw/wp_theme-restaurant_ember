@@ -15,6 +15,9 @@ final class DefaultsTest extends TestCase {
 		self::assertSame('03-XXXX-XXXX', ember_default('ember_shop_phone'));
 		self::assertSame('', ember_default('ember_sns_instagram_url'));
 		self::assertSame('お品書き', ember_default('ember_menu_archive_title'));
+		self::assertSame('鈴木一郎', ember_default('ember_about_owner_name'));
+		self::assertSame('業態', ember_default('ember_about_detail_business_title'));
+		self::assertStringContainsString('2013.06.01|オープン', ember_default('ember_about_history'));
 	}
 
 	public function test_returns_empty_string_for_unknown_key(): void {

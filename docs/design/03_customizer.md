@@ -40,24 +40,34 @@
 | 設定キー | type | sanitize | デフォルト（要約） |
 |---|---|---|---|
 | `ember_about_eyebrow` | text | `sanitize_text_field` | `ABOUT` |
-| `ember_about_title` | text | `sanitize_text_field` | （UI 参照の見出し） |
-| `ember_about_lead` | textarea | `sanitize_textarea_field` | リード文 |
-| `ember_about_body` | textarea | `sanitize_textarea_field` | 本文（複数段落） |
-| `ember_about_image` | media | `absint` | `0` |
+| `ember_about_title` | text | `sanitize_text_field` | `お店について` |
+| `ember_about_lead` | textarea | `sanitize_textarea_field` | リード文（トップ抜粋） |
+| `ember_about_body` | textarea | `sanitize_textarea_field` | 本文（トップ抜粋） |
+| `ember_about_gallery_0`〜`4` | media | `absint` | `0`（未設定 → `images/about_0N.webp`） |
+| `ember_about_image` | media | `absint` | `0`（互換・ギャラリー中央のフォールバック） |
+| `ember_about_owner_label` | text | `sanitize_text_field` | `オーナー` |
+| `ember_about_owner_name` | text | `sanitize_text_field` | `鈴木一郎` |
+| `ember_about_owner_bio` | textarea | `sanitize_textarea_field` | オーナー紹介 |
+| `ember_about_history_label` | text | `sanitize_text_field` | `歴史` |
+| `ember_about_history` | textarea | `sanitize_textarea_field` | `日付\|できごと` を改行区切り |
+| `ember_about_concept_eyebrow` | text | `sanitize_text_field` | `CONCEPT` |
+| `ember_about_concept_heading` | textarea | `sanitize_textarea_field` | CONCEPT 見出し |
+| `ember_about_detail_*_title/body` | text/textarea | sanitize_* | 業態・席数・営業時間・設備カード |
 
-※ 固定ページ `about` の本文を優先し、カスタマイザーはフォールバックとしてもよい。実装時にどちらかに寄せて文書を更新する。
+ギャラリー配置（UI 参照どおり）: `0`=中央大 / `1`=左上 / `2`=左下 / `3`=右上 / `4`=右下。
 
 ### 店舗情報（`ember_shop`）
 
 | 設定キー | type | sanitize | デフォルト |
 |---|---|---|---|
-| `ember_shop_address` | textarea | `sanitize_textarea_field` | `東京都新宿区◯◯町3-8-1` |
+| `ember_shop_address` | textarea | `sanitize_textarea_field` | `東京都新宿区◯◯町3丁目8-1` |
 | `ember_shop_phone` | text | `sanitize_text_field` | `03-XXXX-XXXX` |
 | `ember_shop_email` | email | `sanitize_email` | `info@ember.example` |
 | `ember_shop_hours` | textarea | `sanitize_textarea_field` | `17:00 – 24:00（L.O. 23:00）` |
 | `ember_shop_holiday` | text | `sanitize_text_field` | `不定休` |
-| `ember_shop_access` | textarea | `sanitize_textarea_field` | （空可） |
+| `ember_shop_access` | textarea | `sanitize_textarea_field` | `◯◯駅 東口より徒歩4分` |
 | `ember_shop_map_embed_url` | url | `esc_url_raw` | （空可） |
+| `ember_shop_map_app_url` | url | `esc_url_raw` | （空可・空なら住所から Google Maps 検索 URL） |
 | `ember_shop_noren_mark` | text | `sanitize_text_field` | `炭 火 酒 場` |
 
 ### SNS（`ember_sns`）
@@ -100,6 +110,12 @@ UI 参照の予約モーダルは複数導線。
 | `ember_default( $key )` | 全デフォルトの唯一の定義元 |
 | `ember_get_theme_mod( $key )` | `get_theme_mod` + `ember_default` |
 | `ember_get_hero_image_attrs()` | hero 画像 url/alt |
+| `ember_get_about_image_attrs()` | about ギャラリー中央画像 url/alt |
+| `ember_get_about_gallery_attrs()` | about ギャラリー 5 枚 |
+| `ember_parse_about_history( $raw )` | `日付\|できごと` テキスト → 配列 |
+| `ember_get_about_history_items()` | 歴史タイムライン |
+| `ember_get_about_detail_cards()` | CONCEPT 詳細カード |
+| `ember_get_map_app_url()` | 地図アプリ URL（未設定時は住所から生成） |
 | `ember_normalize_tel( $raw )` | `tel:` 用に数字と `+` のみ |
 | `ember_get_sns_links()` | 空でない SNS のみの配列 |
 | `ember_get_reserve_links()` | 空でない予約導線の配列 |

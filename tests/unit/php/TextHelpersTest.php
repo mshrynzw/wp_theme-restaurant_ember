@@ -26,6 +26,12 @@ final class TextHelpersTest extends TestCase {
 		self::assertStringContainsString('<p>二段落</p>', $html);
 	}
 
+	public function test_about_image_attrs_use_gallery_default_when_unset(): void {
+		$attrs = ember_get_about_image_attrs();
+		self::assertSame('https://example.test/theme/images/about_00.webp', $attrs['url']);
+		self::assertNotSame('', $attrs['alt']);
+	}
+
 	public function test_hero_image_attrs_use_default_when_unset(): void {
 		$attrs = ember_get_hero_image_attrs();
 		self::assertSame('https://example.test/theme/images/hero-default.webp', $attrs['url']);

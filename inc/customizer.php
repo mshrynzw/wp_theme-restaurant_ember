@@ -67,7 +67,7 @@ function ember_customize_register( $wp_customize ) {
 			$wp_customize,
 			'ember_hero_image',
 			array(
-				'label'     => __( 'ヒーロー画像', 'restaurant-ember' ),
+				'label'     => __( 'ヒーロー画像（サイズ 2560px x 1600px 推奨）', 'restaurant-ember' ),
 				'section'   => 'ember_hero',
 				'mime_type' => 'image',
 			)
@@ -87,27 +87,117 @@ function ember_customize_register( $wp_customize ) {
 	);
 
 	$about_settings = array(
-		'ember_about_eyebrow' => array(
+		'ember_about_eyebrow'                 => array(
 			'default'  => ember_default( 'ember_about_eyebrow' ),
 			'label'    => __( '小見出し', 'restaurant-ember' ),
 			'type'     => 'text',
 			'sanitize' => 'sanitize_text_field',
 		),
-		'ember_about_title'   => array(
+		'ember_about_title'                   => array(
 			'default'  => ember_default( 'ember_about_title' ),
 			'label'    => __( '見出し', 'restaurant-ember' ),
 			'type'     => 'text',
 			'sanitize' => 'sanitize_text_field',
 		),
-		'ember_about_lead'    => array(
+		'ember_about_lead'                    => array(
 			'default'  => ember_default( 'ember_about_lead' ),
-			'label'    => __( 'リード文', 'restaurant-ember' ),
+			'label'    => __( 'リード文（トップ抜粋用）', 'restaurant-ember' ),
 			'type'     => 'textarea',
 			'sanitize' => 'sanitize_textarea_field',
 		),
-		'ember_about_body'    => array(
+		'ember_about_body'                    => array(
 			'default'  => ember_default( 'ember_about_body' ),
-			'label'    => __( '本文（改行可・空行で段落）', 'restaurant-ember' ),
+			'label'    => __( '本文（トップ抜粋・改行可・空行で段落）', 'restaurant-ember' ),
+			'type'     => 'textarea',
+			'sanitize' => 'sanitize_textarea_field',
+		),
+		'ember_about_owner_label'             => array(
+			'default'  => ember_default( 'ember_about_owner_label' ),
+			'label'    => __( 'オーナー見出し', 'restaurant-ember' ),
+			'type'     => 'text',
+			'sanitize' => 'sanitize_text_field',
+		),
+		'ember_about_owner_name'              => array(
+			'default'  => ember_default( 'ember_about_owner_name' ),
+			'label'    => __( 'オーナー名', 'restaurant-ember' ),
+			'type'     => 'text',
+			'sanitize' => 'sanitize_text_field',
+		),
+		'ember_about_owner_bio'               => array(
+			'default'  => ember_default( 'ember_about_owner_bio' ),
+			'label'    => __( 'オーナー紹介（改行可）', 'restaurant-ember' ),
+			'type'     => 'textarea',
+			'sanitize' => 'sanitize_textarea_field',
+		),
+		'ember_about_history_label'           => array(
+			'default'  => ember_default( 'ember_about_history_label' ),
+			'label'    => __( '歴史見出し', 'restaurant-ember' ),
+			'type'     => 'text',
+			'sanitize' => 'sanitize_text_field',
+		),
+		'ember_about_history'                 => array(
+			'default'  => ember_default( 'ember_about_history' ),
+			'label'    => __( '歴史（1行ごと「日付|できごと」）', 'restaurant-ember' ),
+			'type'     => 'textarea',
+			'sanitize' => 'sanitize_textarea_field',
+		),
+		'ember_about_concept_eyebrow'         => array(
+			'default'  => ember_default( 'ember_about_concept_eyebrow' ),
+			'label'    => __( 'CONCEPT 小見出し', 'restaurant-ember' ),
+			'type'     => 'text',
+			'sanitize' => 'sanitize_text_field',
+		),
+		'ember_about_concept_heading'         => array(
+			'default'  => ember_default( 'ember_about_concept_heading' ),
+			'label'    => __( 'CONCEPT 見出し（改行可）', 'restaurant-ember' ),
+			'type'     => 'textarea',
+			'sanitize' => 'sanitize_textarea_field',
+		),
+		'ember_about_detail_business_title'   => array(
+			'default'  => ember_default( 'ember_about_detail_business_title' ),
+			'label'    => __( 'カード1 見出し（業態）', 'restaurant-ember' ),
+			'type'     => 'text',
+			'sanitize' => 'sanitize_text_field',
+		),
+		'ember_about_detail_business_body'    => array(
+			'default'  => ember_default( 'ember_about_detail_business_body' ),
+			'label'    => __( 'カード1 本文（改行可）', 'restaurant-ember' ),
+			'type'     => 'textarea',
+			'sanitize' => 'sanitize_textarea_field',
+		),
+		'ember_about_detail_seats_title'      => array(
+			'default'  => ember_default( 'ember_about_detail_seats_title' ),
+			'label'    => __( 'カード2 見出し（席数）', 'restaurant-ember' ),
+			'type'     => 'text',
+			'sanitize' => 'sanitize_text_field',
+		),
+		'ember_about_detail_seats_body'       => array(
+			'default'  => ember_default( 'ember_about_detail_seats_body' ),
+			'label'    => __( 'カード2 本文（改行可）', 'restaurant-ember' ),
+			'type'     => 'textarea',
+			'sanitize' => 'sanitize_textarea_field',
+		),
+		'ember_about_detail_hours_title'      => array(
+			'default'  => ember_default( 'ember_about_detail_hours_title' ),
+			'label'    => __( 'カード3 見出し（営業時間）', 'restaurant-ember' ),
+			'type'     => 'text',
+			'sanitize' => 'sanitize_text_field',
+		),
+		'ember_about_detail_hours_body'       => array(
+			'default'  => ember_default( 'ember_about_detail_hours_body' ),
+			'label'    => __( 'カード3 本文（改行可）', 'restaurant-ember' ),
+			'type'     => 'textarea',
+			'sanitize' => 'sanitize_textarea_field',
+		),
+		'ember_about_detail_facilities_title' => array(
+			'default'  => ember_default( 'ember_about_detail_facilities_title' ),
+			'label'    => __( 'カード4 見出し（設備）', 'restaurant-ember' ),
+			'type'     => 'text',
+			'sanitize' => 'sanitize_text_field',
+		),
+		'ember_about_detail_facilities_body'  => array(
+			'default'  => ember_default( 'ember_about_detail_facilities_body' ),
+			'label'    => __( 'カード4 本文（改行可）', 'restaurant-ember' ),
 			'type'     => 'textarea',
 			'sanitize' => 'sanitize_textarea_field',
 		),
@@ -116,6 +206,7 @@ function ember_customize_register( $wp_customize ) {
 		ember_customize_add( $wp_customize, 'ember_about', $id, $cfg );
 	}
 
+	/* 互換: 旧シングル画像（ギャラリー中央のフォールバック）。 */
 	$wp_customize->add_setting(
 		'ember_about_image',
 		array(
@@ -123,17 +214,35 @@ function ember_customize_register( $wp_customize ) {
 			'sanitize_callback' => 'absint',
 		)
 	);
-	$wp_customize->add_control(
-		new WP_Customize_Media_Control(
-			$wp_customize,
-			'ember_about_image',
-			array(
-				'label'     => __( 'お店について画像', 'restaurant-ember' ),
-				'section'   => 'ember_about',
-				'mime_type' => 'image',
-			)
-		)
+
+	$gallery_labels = array(
+		0 => __( 'ギャラリー中央（大）', 'restaurant-ember' ),
+		1 => __( 'ギャラリー左上', 'restaurant-ember' ),
+		2 => __( 'ギャラリー左下', 'restaurant-ember' ),
+		3 => __( 'ギャラリー右上', 'restaurant-ember' ),
+		4 => __( 'ギャラリー右下', 'restaurant-ember' ),
 	);
+	foreach ( $gallery_labels as $index => $label ) {
+		$setting_id = 'ember_about_gallery_' . $index;
+		$wp_customize->add_setting(
+			$setting_id,
+			array(
+				'default'           => 0,
+				'sanitize_callback' => 'absint',
+			)
+		);
+		$wp_customize->add_control(
+			new WP_Customize_Media_Control(
+				$wp_customize,
+				$setting_id,
+				array(
+					'label'     => $label,
+					'section'   => 'ember_about',
+					'mime_type' => 'image',
+				)
+			)
+		);
+	}
 
 	/* -----------------------------------------------------------------
 	 * Section: 店舗情報
@@ -187,6 +296,12 @@ function ember_customize_register( $wp_customize ) {
 		'ember_shop_map_embed_url' => array(
 			'default'  => ember_default( 'ember_shop_map_embed_url' ),
 			'label'    => __( 'Google マップ埋め込み URL（iframe の src）', 'restaurant-ember' ),
+			'type'     => 'url',
+			'sanitize' => 'esc_url_raw',
+		),
+		'ember_shop_map_app_url'   => array(
+			'default'  => ember_default( 'ember_shop_map_app_url' ),
+			'label'    => __( '地図アプリ URL（空なら住所から自動生成）', 'restaurant-ember' ),
 			'type'     => 'url',
 			'sanitize' => 'esc_url_raw',
 		),
@@ -403,18 +518,156 @@ function ember_get_hero_image_attrs() {
 }
 
 /**
- * お店について画像属性。
+ * お店について画像属性（ギャラリー中央。未設定時はテーマ同梱）。
  *
  * @return array{url: string, alt: string}
  */
 function ember_get_about_image_attrs() {
-	$default_url = esc_url( get_theme_file_uri( '/images/about-default.webp' ) );
-	$default_alt = __( 'EMBER のお店について', 'restaurant-ember' );
-	return ember_get_image_attrs(
-		(int) get_theme_mod( 'ember_about_image', 0 ),
-		$default_url,
-		$default_alt
+	$gallery = ember_get_about_gallery_attrs();
+	return isset( $gallery[0] ) ? $gallery[0] : array(
+		'url' => esc_url( get_theme_file_uri( '/images/about_00.webp' ) ),
+		'alt' => __( 'EMBER のお店について', 'restaurant-ember' ),
 	);
+}
+
+/**
+ * お店についてギャラリー画像（5枚）。インデックスは UI 参照どおり
+ * 0=中央大 / 1=左上 / 2=左下 / 3=右上 / 4=右下。
+ *
+ * @return array<int, array{url: string, alt: string}>
+ */
+function ember_get_about_gallery_attrs() {
+	$defaults = array(
+		0 => '/images/about_00.webp',
+		1 => '/images/about_01.webp',
+		2 => '/images/about_02.webp',
+		3 => '/images/about_03.webp',
+		4 => '/images/about_04.webp',
+	);
+	$alt      = __( 'EMBER のお店について', 'restaurant-ember' );
+	$out      = array();
+
+	foreach ( $defaults as $index => $path ) {
+		$attachment_id = (int) get_theme_mod( 'ember_about_gallery_' . $index, 0 );
+		if ( 0 === $index && 0 === $attachment_id ) {
+			$attachment_id = (int) get_theme_mod( 'ember_about_image', 0 );
+		}
+		$out[ $index ] = ember_get_image_attrs(
+			$attachment_id,
+			esc_url( get_theme_file_uri( $path ) ),
+			$alt
+		);
+	}
+
+	return $out;
+}
+
+/**
+ * 歴史タイムラインをパースする（1行ごと「日付|できごと」）。
+ *
+ * @param string $raw 改行区切りテキスト。
+ * @return array<int, array{date: string, title: string}>
+ */
+function ember_parse_about_history( $raw ) {
+	$raw   = trim( (string) $raw );
+	$items = array();
+	if ( '' === $raw ) {
+		return $items;
+	}
+
+	$lines = preg_split( "/\r\n|\r|\n/", $raw ) ?: array();
+	foreach ( $lines as $line ) {
+		$line = trim( (string) $line );
+		if ( '' === $line ) {
+			continue;
+		}
+		$parts = array_map( 'trim', explode( '|', $line, 2 ) );
+		$date  = isset( $parts[0] ) ? $parts[0] : '';
+		$title = isset( $parts[1] ) ? $parts[1] : '';
+		if ( '' === $date && '' === $title ) {
+			continue;
+		}
+		$items[] = array(
+			'date'  => $date,
+			'title' => $title,
+		);
+	}
+
+	return $items;
+}
+
+/**
+ * 歴史タイムライン（theme_mod）。
+ *
+ * @return array<int, array{date: string, title: string}>
+ */
+function ember_get_about_history_items() {
+	return ember_parse_about_history( (string) ember_get_theme_mod( 'ember_about_history' ) );
+}
+
+/**
+ * CONCEPT 詳細カード一覧。
+ *
+ * @return array<int, array{id: string, title: string, body: string}>
+ */
+function ember_get_about_detail_cards() {
+	$defs = array(
+		array(
+			'id'    => 'business',
+			'title' => 'ember_about_detail_business_title',
+			'body'  => 'ember_about_detail_business_body',
+		),
+		array(
+			'id'    => 'seats',
+			'title' => 'ember_about_detail_seats_title',
+			'body'  => 'ember_about_detail_seats_body',
+		),
+		array(
+			'id'    => 'hours',
+			'title' => 'ember_about_detail_hours_title',
+			'body'  => 'ember_about_detail_hours_body',
+		),
+		array(
+			'id'    => 'facilities',
+			'title' => 'ember_about_detail_facilities_title',
+			'body'  => 'ember_about_detail_facilities_body',
+		),
+	);
+
+	$cards = array();
+	foreach ( $defs as $def ) {
+		$title = trim( (string) ember_get_theme_mod( $def['title'] ) );
+		$body  = trim( (string) ember_get_theme_mod( $def['body'] ) );
+		if ( '' === $title && '' === $body ) {
+			continue;
+		}
+		$cards[] = array(
+			'id'    => $def['id'],
+			'title' => $title,
+			'body'  => $body,
+		);
+	}
+
+	return $cards;
+}
+
+/**
+ * 地図アプリで開く URL。未設定時は住所から Google Maps 検索 URL を生成。
+ *
+ * @return string
+ */
+function ember_get_map_app_url() {
+	$url = trim( (string) ember_get_theme_mod( 'ember_shop_map_app_url' ) );
+	if ( '' !== $url ) {
+		return $url;
+	}
+
+	$address = trim( (string) ember_get_theme_mod( 'ember_shop_address' ) );
+	if ( '' === $address ) {
+		return '';
+	}
+
+	return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $address );
 }
 
 /**

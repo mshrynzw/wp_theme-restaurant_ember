@@ -72,9 +72,11 @@
 
 ### page-about.php（`1_about`）
 
-店舗・コンセプト本文
-→ STAFF グリッド（`ember_get_public_staff()`）
-→ 店舗情報ブロック（カスタマイザー）
+見出し → 非対称ギャラリー（5枚）
+→ オーナー / 歴史タイムライン
+→ CONCEPT 見出し + 詳細カード（業態・席数・営業時間・設備）
+→ アクセス（地図アプリ導線 + 埋め込み地図）
+→ 暖簾 → OUR PEOPLE → STAFF グリッド（`ember_get_public_staff()`）
 
 ### archive-menu_item.php（`2_menu`）
 
