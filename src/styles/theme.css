@@ -526,6 +526,13 @@
     transition: all 0.3s ease;
   }
 
+  .social-ico svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
   .social-ico:hover {
     border-color: var(--color-ember);
     color: var(--color-ember);

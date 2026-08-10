@@ -66,7 +66,14 @@ if ( ! is_string( $news_url ) || '' === $news_url ) {
 						<div class="flex items-center gap-3">
 							<?php foreach ( $sns_links as $sns ) : ?>
 								<a href="<?php echo esc_url( $sns['url'] ); ?>" class="social-ico" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( $sns['label'] ); ?>">
-									<span class="text-xs"><?php echo esc_html( mb_substr( $sns['label'], 0, 1 ) ); ?></span>
+									<?php
+									$icon = ember_get_sns_icon_html( $sns['network'] );
+									if ( '' !== $icon ) {
+										echo $icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses'd SVG.
+									} else {
+										echo '<span class="text-xs">' . esc_html( mb_substr( $sns['label'], 0, 1 ) ) . '</span>';
+									}
+									?>
 								</a>
 							<?php endforeach; ?>
 						</div>

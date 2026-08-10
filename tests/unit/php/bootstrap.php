@@ -193,6 +193,12 @@ if (! function_exists('add_filter')) {
 	}
 }
 
+if (! function_exists('wp_kses')) {
+	function wp_kses($string, $allowed_html, $allowed_protocols = array()) {
+		return (string) $string;
+	}
+}
+
 if (! function_exists('get_theme_file_uri')) {
 	function get_theme_file_uri($file = ''): string {
 		return 'https://example.test/theme' . (string) $file;

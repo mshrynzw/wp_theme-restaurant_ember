@@ -213,6 +213,81 @@ function ember_get_sns_links() {
 }
 
 /**
+ * SNS ネットワーク → テーマ同梱 SVG ファイル名。
+ *
+ * @return array<string, string>
+ */
+function ember_get_sns_icon_files() {
+	return array(
+		'facebook'  => 'facebook-brands-solid-full.svg',
+		'x'         => 'x-twitter-brands-solid-full.svg',
+		'instagram' => 'instagram-brands-solid-full.svg',
+		'youtube'   => 'youtube-brands-solid-full.svg',
+		'tiktok'    => 'tiktok-brands-solid-full.svg',
+	);
+}
+
+/**
+ * SNS アイコンのインライン SVG（currentColor で .social-ico の色に追従）。
+ *
+ * @param string $network facebook / x / instagram / youtube / tiktok。
+ * @param int    $size    表示サイズ（px）。
+ * @return string 安全化された SVG HTML。未対応・ファイルなしは空文字。
+ */
+function ember_get_sns_icon_html( $network, $size = 14 ) {
+	$files   = ember_get_sns_icon_files();
+	$network = (string) $network;
+	if ( ! isset( $files[ $network ] ) ) {
+		return '';
+	}
+
+	$path = get_theme_file_path( '/images/' . $files[ $network ] );
+	if ( ! is_readable( $path ) ) {
+		return '';
+	}
+
+	$svg = file_get_contents( $path );
+	if ( ! is_string( $svg ) || '' === trim( $svg ) ) {
+		return '';
+	}
+
+	$svg  = preg_replace( '/<!--.*?-->/s', '', $svg ) ?? $svg;
+	$size = max( 1, absint( $size ) );
+	$svg  = preg_replace(
+		'/<svg\b([^>]*)>/i',
+		sprintf(
+			'<svg$1 width="%1$d" height="%1$d" fill="currentColor" aria-hidden="true" focusable="false">',
+			$size
+		),
+		$svg,
+		1
+	);
+	if ( ! is_string( $svg ) ) {
+		return '';
+	}
+
+	$allowed = array(
+		'svg'  => array(
+			'xmlns'       => true,
+			'viewbox'     => true,
+			'width'       => true,
+			'height'      => true,
+			'fill'        => true,
+			'aria-hidden' => true,
+			'focusable'   => true,
+			'class'       => true,
+			'role'        => true,
+		),
+		'path' => array(
+			'd'    => true,
+			'fill' => true,
+		),
+	);
+
+	return wp_kses( $svg, $allowed );
+}
+
+/**
  * 空でない予約導線一覧。
  *
  * @return array<int, array{id: string, label: string, url: string, type: string}>

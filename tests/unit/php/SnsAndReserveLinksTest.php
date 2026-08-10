@@ -25,6 +25,30 @@ final class SnsAndReserveLinksTest extends TestCase {
 		self::assertSame('https://instagram.com/ember', $links[0]['url']);
 	}
 
+	public function test_sns_icon_files_cover_supported_networks(): void {
+		$files = ember_get_sns_icon_files();
+
+		self::assertSame('facebook-brands-solid-full.svg', $files['facebook']);
+		self::assertSame('x-twitter-brands-solid-full.svg', $files['x']);
+		self::assertSame('instagram-brands-solid-full.svg', $files['instagram']);
+		self::assertSame('youtube-brands-solid-full.svg', $files['youtube']);
+		self::assertSame('tiktok-brands-solid-full.svg', $files['tiktok']);
+	}
+
+	public function test_sns_icon_html_inlines_svg_with_current_color(): void {
+		$html = ember_get_sns_icon_html('facebook');
+
+		self::assertStringContainsString('<svg', $html);
+		self::assertStringContainsString('fill="currentColor"', $html);
+		self::assertStringContainsString('aria-hidden="true"', $html);
+		self::assertStringContainsString('<path', $html);
+		self::assertStringNotContainsString('Font Awesome', $html);
+	}
+
+	public function test_sns_icon_html_returns_empty_for_unknown_network(): void {
+		self::assertSame('', ember_get_sns_icon_html('unknown'));
+	}
+
 	public function test_reserve_links_include_tel_from_shop_phone_fallback(): void {
 		set_theme_mod('ember_reserve_hotpepper_url', 'https://hotpepper.example/ember');
 		set_theme_mod('ember_reserve_tel', '');
