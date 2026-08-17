@@ -1,7 +1,7 @@
 # 06. PHP 関数・フック仕様（単体テスト基準）
 
 > 命名はすべて `ember_` プレフィックス。
-> §6.1〜6.7 は実装済み（`functions.php` / `inc/{helpers,enqueue,customizer,menu,staff,setup-pages}.php`）。
+> §6.1〜6.8 は実装済み（`functions.php` / `inc/{helpers,nav-menus,enqueue,customizer,menu,staff,setup-pages}.php`）。
 
 ## 6.1 初期化・セットアップ（`functions.php`）
 
@@ -12,7 +12,7 @@
 | `ember_body_class( $classes )` | `body_class` | `is-menu-context` / `is-news-context` / `is-about-context` |
 | （検索拡張・未実装） | `pre_get_posts` | 検索で `post` + `menu_item`、フィルタ引数反映 |
 
-require 順: `helpers → enqueue → customizer → menu → staff → setup-pages`。
+require 順: `helpers → nav-menus → enqueue → customizer → menu → staff → setup-pages`。
 
 ## 6.2 アセット（`inc/enqueue.php`）
 
@@ -29,7 +29,8 @@ require 順: `helpers → enqueue → customizer → menu → staff → setup-pa
 |---|---|
 | `ember_default( $key )` | カスタマイザー既定値 |
 | `ember_get_theme_mod( $key )` | mod + default |
-| `ember_get_header_nav_items()` | ナビ配列 |
+| `ember_get_header_nav_items()` | フォールバック用ナビ配列 |
+| `ember_nav_item_is_current( $classes )` | 現在ページ判定 |
 | `ember_is_news_context()` | bool |
 | `ember_is_menu_context()` | bool |
 | `ember_is_about_context()` | bool |
@@ -40,7 +41,19 @@ require 順: `helpers → enqueue → customizer → menu → staff → setup-pa
 | `ember_get_reserve_links()` | 空でない予約リンク |
 | `ember_text_with_breaks( $raw )` | `nl2br( esc_html() )` |
 
-## 6.4 カスタマイザー（`inc/customizer.php`）
+## 6.4 ナビメニュー（`inc/nav-menus.php`）
+
+| 関数 | フック | 役割 |
+|---|---|---|
+| `ember_render_primary_nav()` | - | ヘッダー / モバイル。`primary` があれば `wp_nav_menu()`、なければ固定4項目 |
+| `ember_render_footer_nav()` | - | フッターサイトマップ。`footer` → `primary` → 固定4項目 |
+| `ember_resolve_nav_location( $preferred )` | - | 使う theme_location を決める |
+| `ember_ensure_nav_menu( $name )` | - | メニュー取得または作成 |
+| `ember_seed_default_nav_menu_items( $id )` | - | 空メニューに固定4項目を投入 |
+| `ember_setup_default_menus()` | `after_switch_theme`(20) | primary / footer へ割り当て |
+| `ember_maybe_bootstrap_nav_menus()` | `init`(20) | primary 未割り当て時のみ整備 |
+
+## 6.5 カスタマイザー（`inc/customizer.php`）
 
 | 関数 | 役割 |
 |---|---|
@@ -50,7 +63,7 @@ require 順: `helpers → enqueue → customizer → menu → staff → setup-pa
 
 詳細キーは `03_customizer.md`。
 
-## 6.5 MENU（`inc/menu.php`）
+## 6.6 MENU（`inc/menu.php`）
 
 | 関数 | フック | 役割 |
 |---|---|---|
@@ -64,7 +77,7 @@ require 順: `helpers → enqueue → customizer → menu → staff → setup-pa
 | `ember_get_recommended_menu_items( $n )` | - | トップおすすめ |
 | `ember_get_menu_archive_url()` | - | アーカイブ URL |
 
-## 6.6 STAFF（`inc/staff.php`）
+## 6.7 STAFF（`inc/staff.php`）
 
 | 関数 | フック | 役割 |
 |---|---|---|
@@ -76,7 +89,7 @@ require 順: `helpers → enqueue → customizer → menu → staff → setup-pa
 | `ember_get_public_staff()` | - | 公開スタッフ配列 |
 | `ember_format_staff( $user )` | - | 表示用配列（単体テスト対象） |
 
-## 6.7 セットアップ（`inc/setup-pages.php`）
+## 6.8 セットアップ（`inc/setup-pages.php`）
 
 | 関数 | フック | 役割 |
 |---|---|---|

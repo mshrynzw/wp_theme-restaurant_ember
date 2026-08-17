@@ -16,7 +16,6 @@ $hours      = (string) ember_get_theme_mod( 'ember_shop_hours' );
 $holiday    = (string) ember_get_theme_mod( 'ember_shop_holiday' );
 $map_url    = (string) ember_get_theme_mod( 'ember_shop_map_embed_url' );
 $sns_links  = ember_get_sns_links();
-$nav_items  = ember_get_header_nav_items();
 $tel_href   = ember_normalize_tel( $phone );
 ?>
 
@@ -44,17 +43,7 @@ $tel_href   = ember_normalize_tel( $phone );
 
 		<div>
 			<p class="f-display text-gold mb-4"><?php esc_html_e( 'サイトマップ', 'restaurant-ember' ); ?></p>
-			<ul class="space-y-3 text-sm">
-				<?php foreach ( $nav_items as $item ) : ?>
-					<li>
-						<a
-							href="<?php echo esc_url( $item['url'] ); ?>"
-							class="nav-link<?php echo ! empty( $item['active'] ) ? ' active' : ''; ?>"
-							<?php echo ! empty( $item['active'] ) ? ' aria-current="page"' : ''; ?>
-						><?php echo esc_html( $item['label'] ); ?></a>
-					</li>
-				<?php endforeach; ?>
-			</ul>
+			<?php ember_render_footer_nav(); ?>
 		</div>
 
 		<div>

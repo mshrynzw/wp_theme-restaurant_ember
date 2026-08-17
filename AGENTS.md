@@ -57,6 +57,7 @@ EMBER（居酒屋）デモサイト用の WordPress テーマ。
 ├── 404.php
 ├── inc/                       ← 機能別 PHP モジュール
 │   ├── helpers.php
+│   ├── nav-menus.php          ← 外観 > メニュー（primary / footer）
 │   ├── enqueue.php
 │   ├── customizer.php
 │   ├── menu.php               ← CPT: menu_item + tax: menu_category

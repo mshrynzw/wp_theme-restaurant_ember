@@ -60,4 +60,19 @@ final class NavContextTest extends TestCase {
 		self::assertSame('https://example.test/menu/', $items[2]['url']);
 		self::assertSame('https://example.test/news/', $items[3]['url']);
 	}
+
+	public function test_nav_item_is_current_for_menu_classes(): void {
+		self::assertTrue(
+			ember_nav_item_is_current(array('menu-item', 'current-menu-item'))
+		);
+		self::assertTrue(
+			ember_nav_item_is_current(array('menu-item', 'current-menu-ancestor'))
+		);
+		self::assertTrue(
+			ember_nav_item_is_current(array('menu-item', 'current-menu-parent'))
+		);
+		self::assertFalse(
+			ember_nav_item_is_current(array('menu-item', 'menu-item-type-custom'))
+		);
+	}
 }

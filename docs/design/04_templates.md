@@ -23,13 +23,15 @@
 
 - `<head>`: `wp_head()` のみ（`<script>` / `<link>` 直書きなし）
 - ロゴ: サイト名（`Cinzel` / `.f-logo`）
-- グローバルナビ: `ember_get_header_nav_items()` をループ
+- グローバルナビ: `ember_render_primary_nav()`（外観 > メニューの `primary`。未割り当て時は固定4項目）
 - ヘッダー検索フォーム: `role="search"`、`action` は `home_url( '/' )`、`name="s"`
 - ご予約ボタン: `data-open-reserve`
 - ハンバーガー: `#menuToggle` / `#mobileNav`
 - `#embers` canvas（共通）は `header.php` 直後または body 冒頭
 
-### ナビゲーション項目（`ember_get_header_nav_items`）
+### ナビゲーション項目（未割り当て時のフォールバック `ember_get_header_nav_items`）
+
+管理画面「外観 > メニュー」で `メインメニュー（ヘッダー）` / `フッターナビ` に割り当てた項目を表示する。未割り当てのときだけ次の固定4項目を使う。
 
 | ラベル | URL | active 判定 |
 |---|---|---|
@@ -40,7 +42,7 @@
 
 ### `footer.php`
 
-- 店舗情報・SNS・フッターナビ
+- 店舗情報・SNS・フッターナビ（`ember_render_footer_nav()`。`footer` 未割り当てなら `primary`）
 - 予約モーダル / NEWS 詳細モーダル / MENU 詳細モーダルを 1 回だけ読み込み
 - `wp_footer()`
 
@@ -48,7 +50,7 @@
 
 | パーツ | 主な `$args` | 出力概要 |
 |---|---|---|
-| `header-nav.php` | - | PC ナビリンク |
+| `header-nav.php` | - | `ember_render_primary_nav()` |
 | `hero.php` | - | トップヒーロー |
 | `about-teaser.php` | - | トップの ABOUT 抜粋 |
 | `card-menu.php` | `post: WP_Post` | メニューカード + モーダル用 data |

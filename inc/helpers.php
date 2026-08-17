@@ -57,6 +57,28 @@ function ember_get_header_nav_items() {
 }
 
 /**
+ * メニュー項目が現在ページかどうか（単体テスト対象の純粋ロジック）。
+ *
+ * @param array<int, string> $classes メニュー項目の CSS クラス。
+ * @return bool
+ */
+function ember_nav_item_is_current( array $classes ) {
+	$current_classes = array(
+		'current-menu-item',
+		'current-menu-ancestor',
+		'current-menu-parent',
+	);
+
+	foreach ( $current_classes as $class ) {
+		if ( in_array( $class, $classes, true ) ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/**
  * NEWS（投稿）系の表示中かを判定。
  *
  * @return bool
