@@ -170,7 +170,7 @@ register_post_meta(
 - 保存は `personal_options_update` / `edit_user_profile_update` で `update_user_meta`
 - 一覧取得は `get_users( array( 'meta_key' => 'ember_staff_is_public', 'meta_value' => '1' ) )`
 - 表示順は `ember_staff_order`（数値）でソート
-- 想定メタ: `ember_staff_position`（役職）、`ember_staff_message`、`ember_staff_instagram_url`、`ember_staff_x_url`、`ember_staff_photo_id`、`ember_staff_order`、`ember_staff_is_public`
+- 想定メタ: `ember_staff_position`（役職）、`ember_staff_message`、`ember_staff_facebook_url`、`ember_staff_x_url`、`ember_staff_instagram_url`、`ember_staff_youtube_url`、`ember_staff_tiktok_url`、`ember_staff_photo_id`、`ember_staff_order`、`ember_staff_is_public`
 - 表示場所は `page-about.php` 内のみ（STAFF 専用 URL は作らない）
 
 ```php

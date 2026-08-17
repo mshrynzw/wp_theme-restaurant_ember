@@ -14,6 +14,30 @@ final class SnsAndReserveLinksTest extends TestCase {
 		ember_test_reset_theme_mods();
 	}
 
+	public function test_sns_networks_follow_footer_order(): void {
+		self::assertSame(
+			array('facebook', 'x', 'instagram', 'youtube', 'tiktok'),
+			array_keys(ember_get_sns_networks())
+		);
+	}
+
+	public function test_collect_sns_links_skips_empty_urls(): void {
+		$links = ember_collect_sns_links(array(
+			'facebook' => 'https://facebook.com/ember',
+			'x' => '',
+			'instagram' => 'https://instagram.com/ember',
+			'youtube' => '   ',
+			'tiktok' => 'https://tiktok.com/@ember',
+		));
+
+		self::assertSame(
+			array('facebook', 'instagram', 'tiktok'),
+			array_column($links, 'network')
+		);
+		self::assertSame('Facebook', $links[0]['label']);
+		self::assertSame('https://tiktok.com/@ember', $links[2]['url']);
+	}
+
 	public function test_sns_links_skip_empty_urls(): void {
 		set_theme_mod('ember_sns_instagram_url', 'https://instagram.com/ember');
 		set_theme_mod('ember_sns_x_url', '');

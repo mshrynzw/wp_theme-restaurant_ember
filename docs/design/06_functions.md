@@ -34,7 +34,9 @@ require 順: `helpers → enqueue → customizer → menu → staff → setup-pa
 | `ember_is_menu_context()` | bool |
 | `ember_is_about_context()` | bool |
 | `ember_normalize_tel( $raw )` | `tel:` 用文字列 |
-| `ember_get_sns_links()` | 空でない SNS リンク |
+| `ember_get_sns_networks()` | Facebook / X / Instagram / YouTube / TikTok の表示順 |
+| `ember_collect_sns_links( $urls )` | network=>url から空でないリンク配列 |
+| `ember_get_sns_links()` | 空でない店舗 SNS リンク |
 | `ember_get_reserve_links()` | 空でない予約リンク |
 | `ember_text_with_breaks( $raw )` | `nl2br( esc_html() )` |
 
@@ -69,6 +71,8 @@ require 順: `helpers → enqueue → customizer → menu → staff → setup-pa
 | `ember_render_staff_fields( $user )` | show/edit_user_profile | 入力欄 |
 | `ember_save_staff_fields( $user_id )` | personal/edit_user_profile_update | 保存 |
 | `ember_admin_enqueue_staff_assets( $hook )` | admin_enqueue_scripts | メディア選択 |
+| `ember_staff_sns_meta_key( $network )` | - | `ember_staff_{network}_url` |
+| `ember_get_staff_sns_urls( $user )` | - | スタッフ SNS URL（空文字含む） |
 | `ember_get_public_staff()` | - | 公開スタッフ配列 |
 | `ember_format_staff( $user )` | - | 表示用配列（単体テスト対象） |
 

@@ -23,6 +23,9 @@ class StaffUserMetaTest extends WP_UnitTestCase {
 		$_POST['ember_staff_message']       = "炭火焼きひと筋\n火加減で味を決める";
 		$_POST['ember_staff_instagram_url'] = 'https://www.instagram.com/example/';
 		$_POST['ember_staff_x_url']         = 'https://x.com/example';
+		$_POST['ember_staff_facebook_url']  = 'https://www.facebook.com/example';
+		$_POST['ember_staff_youtube_url']   = 'https://www.youtube.com/@example';
+		$_POST['ember_staff_tiktok_url']    = 'https://www.tiktok.com/@example';
 		$_POST['ember_staff_photo_id']      = '123';
 
 		ember_save_staff_fields( $user_id );
@@ -31,8 +34,11 @@ class StaffUserMetaTest extends WP_UnitTestCase {
 		self::assertSame( '20', get_user_meta( $user_id, 'ember_staff_order', true ) );
 		self::assertSame( '料理長', get_user_meta( $user_id, 'ember_staff_position', true ) );
 		self::assertSame( "炭火焼きひと筋\n火加減で味を決める", get_user_meta( $user_id, 'ember_staff_message', true ) );
-		self::assertSame( 'https://www.instagram.com/example/', get_user_meta( $user_id, 'ember_staff_instagram_url', true ) );
+		self::assertSame( 'https://www.facebook.com/example', get_user_meta( $user_id, 'ember_staff_facebook_url', true ) );
 		self::assertSame( 'https://x.com/example', get_user_meta( $user_id, 'ember_staff_x_url', true ) );
+		self::assertSame( 'https://www.instagram.com/example/', get_user_meta( $user_id, 'ember_staff_instagram_url', true ) );
+		self::assertSame( 'https://www.youtube.com/@example', get_user_meta( $user_id, 'ember_staff_youtube_url', true ) );
+		self::assertSame( 'https://www.tiktok.com/@example', get_user_meta( $user_id, 'ember_staff_tiktok_url', true ) );
 		self::assertSame( '123', get_user_meta( $user_id, 'ember_staff_photo_id', true ) );
 	}
 

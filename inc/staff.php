@@ -16,10 +16,37 @@ const EMBER_STAFF_META_KEYS = array(
 	'ember_staff_order',
 	'ember_staff_position',
 	'ember_staff_message',
-	'ember_staff_instagram_url',
+	'ember_staff_facebook_url',
 	'ember_staff_x_url',
+	'ember_staff_instagram_url',
+	'ember_staff_youtube_url',
+	'ember_staff_tiktok_url',
 	'ember_staff_photo_id',
 );
+
+/**
+ * スタッフ SNS の user_meta キー。
+ *
+ * @param string $network facebook / x / instagram / youtube / tiktok。
+ * @return string
+ */
+function ember_staff_sns_meta_key( $network ) {
+	return 'ember_staff_' . (string) $network . '_url';
+}
+
+/**
+ * スタッフの SNS URL 一覧（空文字を含む。キーは network）。
+ *
+ * @param WP_User $user ユーザー。
+ * @return array<string, string>
+ */
+function ember_get_staff_sns_urls( $user ) {
+	$urls = array();
+	foreach ( array_keys( ember_get_sns_networks() ) as $network ) {
+		$urls[ $network ] = (string) get_user_meta( $user->ID, ember_staff_sns_meta_key( $network ), true );
+	}
+	return $urls;
+}
 
 /**
  * ユーザー編集画面に「スタッフ情報」セクションを追加。
@@ -33,14 +60,20 @@ function ember_render_staff_fields( $user ) {
 
 	wp_nonce_field( 'ember_staff_user_save', 'ember_staff_user_nonce' );
 
-	$is_public = (string) get_user_meta( $user->ID, 'ember_staff_is_public', true );
-	$order     = (int) get_user_meta( $user->ID, 'ember_staff_order', true );
-	$position  = (string) get_user_meta( $user->ID, 'ember_staff_position', true );
-	$message   = (string) get_user_meta( $user->ID, 'ember_staff_message', true );
-	$instagram = (string) get_user_meta( $user->ID, 'ember_staff_instagram_url', true );
-	$x_url     = (string) get_user_meta( $user->ID, 'ember_staff_x_url', true );
-	$photo_id  = (int) get_user_meta( $user->ID, 'ember_staff_photo_id', true );
-	$photo_url = $photo_id ? wp_get_attachment_image_url( $photo_id, 'medium' ) : '';
+	$is_public        = (string) get_user_meta( $user->ID, 'ember_staff_is_public', true );
+	$order            = (int) get_user_meta( $user->ID, 'ember_staff_order', true );
+	$position         = (string) get_user_meta( $user->ID, 'ember_staff_position', true );
+	$message          = (string) get_user_meta( $user->ID, 'ember_staff_message', true );
+	$sns_urls         = ember_get_staff_sns_urls( $user );
+	$photo_id         = (int) get_user_meta( $user->ID, 'ember_staff_photo_id', true );
+	$photo_url        = $photo_id ? wp_get_attachment_image_url( $photo_id, 'medium' ) : '';
+	$sns_placeholders = array(
+		'facebook'  => 'https://www.facebook.com/...',
+		'x'         => 'https://x.com/...',
+		'instagram' => 'https://www.instagram.com/...',
+		'youtube'   => 'https://www.youtube.com/...',
+		'tiktok'    => 'https://www.tiktok.com/...',
+	);
 	?>
 	<h2><?php esc_html_e( 'スタッフ情報（テーマ拡張）', 'restaurant-ember' ); ?></h2>
 	<p class="description">
@@ -80,19 +113,19 @@ function ember_render_staff_fields( $user ) {
 			</td>
 		</tr>
 
+		<?php foreach ( ember_get_sns_networks() as $network => $label ) : ?>
+			<?php
+			$meta_key    = ember_staff_sns_meta_key( $network );
+			$field_val   = isset( $sns_urls[ $network ] ) ? $sns_urls[ $network ] : '';
+			$placeholder = isset( $sns_placeholders[ $network ] ) ? $sns_placeholders[ $network ] : 'https://...';
+			?>
 		<tr>
-			<th scope="row"><label for="ember_staff_instagram_url">Instagram URL</label></th>
+			<th scope="row"><label for="<?php echo esc_attr( $meta_key ); ?>"><?php echo esc_html( $label . ' URL' ); ?></label></th>
 			<td>
-				<input type="url" id="ember_staff_instagram_url" name="ember_staff_instagram_url" value="<?php echo esc_attr( $instagram ); ?>" class="regular-text" placeholder="https://www.instagram.com/..." />
+				<input type="url" id="<?php echo esc_attr( $meta_key ); ?>" name="<?php echo esc_attr( $meta_key ); ?>" value="<?php echo esc_attr( $field_val ); ?>" class="regular-text" placeholder="<?php echo esc_attr( $placeholder ); ?>" />
 			</td>
 		</tr>
-
-		<tr>
-			<th scope="row"><label for="ember_staff_x_url">X URL</label></th>
-			<td>
-				<input type="url" id="ember_staff_x_url" name="ember_staff_x_url" value="<?php echo esc_attr( $x_url ); ?>" class="regular-text" placeholder="https://x.com/..." />
-			</td>
-		</tr>
+		<?php endforeach; ?>
 
 		<tr>
 			<th scope="row"><?php esc_html_e( 'スタッフ写真', 'restaurant-ember' ); ?></th>
@@ -210,8 +243,10 @@ function ember_save_staff_fields( $user_id ) {
 	update_user_meta( $user_id, 'ember_staff_order', isset( $_POST['ember_staff_order'] ) ? absint( $_POST['ember_staff_order'] ) : 0 );
 	update_user_meta( $user_id, 'ember_staff_position', isset( $_POST['ember_staff_position'] ) ? sanitize_text_field( wp_unslash( $_POST['ember_staff_position'] ) ) : '' );
 	update_user_meta( $user_id, 'ember_staff_message', isset( $_POST['ember_staff_message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['ember_staff_message'] ) ) : '' );
-	update_user_meta( $user_id, 'ember_staff_instagram_url', isset( $_POST['ember_staff_instagram_url'] ) ? esc_url_raw( wp_unslash( $_POST['ember_staff_instagram_url'] ) ) : '' );
-	update_user_meta( $user_id, 'ember_staff_x_url', isset( $_POST['ember_staff_x_url'] ) ? esc_url_raw( wp_unslash( $_POST['ember_staff_x_url'] ) ) : '' );
+	foreach ( array_keys( ember_get_sns_networks() ) as $network ) {
+		$meta_key = ember_staff_sns_meta_key( $network );
+		update_user_meta( $user_id, $meta_key, isset( $_POST[ $meta_key ] ) ? esc_url_raw( wp_unslash( $_POST[ $meta_key ] ) ) : '' );
+	}
 	update_user_meta( $user_id, 'ember_staff_photo_id', isset( $_POST['ember_staff_photo_id'] ) ? absint( $_POST['ember_staff_photo_id'] ) : 0 );
 }
 add_action( 'personal_options_update', 'ember_save_staff_fields' );
@@ -252,16 +287,17 @@ function ember_get_public_staff() {
  * @param WP_User $user ユーザー。
  * @return array{
  *   id:int, name:string, position:string, message:string,
- *   instagram:string, x_url:string, photo_url:string, photo_alt:string
+ *   facebook:string, instagram:string, x_url:string, youtube:string, tiktok:string,
+ *   sns_links: array<int, array{network:string, label:string, url:string}>,
+ *   photo_url:string, photo_alt:string
  * }
  */
 function ember_format_staff( $user ) {
 	$photo_id = (int) get_user_meta( $user->ID, 'ember_staff_photo_id', true );
 	$position = (string) get_user_meta( $user->ID, 'ember_staff_position', true );
 	$message  = (string) get_user_meta( $user->ID, 'ember_staff_message', true );
-	$instagram = (string) get_user_meta( $user->ID, 'ember_staff_instagram_url', true );
-	$x_url     = (string) get_user_meta( $user->ID, 'ember_staff_x_url', true );
-	$name      = (string) $user->display_name;
+	$sns_urls = ember_get_staff_sns_urls( $user );
+	$name     = (string) $user->display_name;
 
 	if ( '' === $position ) {
 		$position = __( 'スタッフ', 'restaurant-ember' );
@@ -275,8 +311,12 @@ function ember_format_staff( $user ) {
 		'name'      => $name,
 		'position'  => $position,
 		'message'   => $message,
-		'instagram' => $instagram,
-		'x_url'     => $x_url,
+		'facebook'  => $sns_urls['facebook'],
+		'x_url'     => $sns_urls['x'],
+		'instagram' => $sns_urls['instagram'],
+		'youtube'   => $sns_urls['youtube'],
+		'tiktok'    => $sns_urls['tiktok'],
+		'sns_links' => ember_collect_sns_links( $sns_urls ),
 		'photo_url' => (string) $img_attrs['url'],
 		'photo_alt' => (string) $img_attrs['alt'],
 	);

@@ -113,8 +113,11 @@ UI 参照の `data-cat` と slug を一致させる。
 | `ember_staff_order` | number | `absint` | 表示順（小さいほど上） |
 | `ember_staff_position` | text | `sanitize_text_field` | 役職（料理長 / 女将 など） |
 | `ember_staff_message` | textarea | `sanitize_textarea_field` | 紹介文 |
-| `ember_staff_instagram_url` | url | `esc_url_raw` | Instagram |
+| `ember_staff_facebook_url` | url | `esc_url_raw` | Facebook |
 | `ember_staff_x_url` | url | `esc_url_raw` | X |
+| `ember_staff_instagram_url` | url | `esc_url_raw` | Instagram |
+| `ember_staff_youtube_url` | url | `esc_url_raw` | YouTube |
+| `ember_staff_tiktok_url` | url | `esc_url_raw` | TikTok |
 | `ember_staff_photo_id` | メディア選択 | `absint` | 写真 attachment ID |
 
 - 表示名は `display_name`（必要なら将来 `ember_staff_name_ja` を追加）

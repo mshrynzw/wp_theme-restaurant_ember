@@ -116,7 +116,7 @@ EMBER（居酒屋）デモサイト用の WordPress テーマ。
 - 追加プロフィール項目（`user_meta`）:
   - `ember_staff_position` … 役職（例: 料理長 / 女将）
   - `ember_staff_message` … 紹介文
-  - `ember_staff_instagram_url` / `ember_staff_x_url`
+  - `ember_staff_facebook_url` / `ember_staff_x_url` / `ember_staff_instagram_url` / `ember_staff_youtube_url` / `ember_staff_tiktok_url`
   - `ember_staff_order` … 表示順（数値、小さいほど上）
   - `ember_staff_is_public` … 公開フラグ（`'1'` / `''`）
   - `ember_staff_photo_id` … 写真（attachment ID）

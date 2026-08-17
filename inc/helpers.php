@@ -169,47 +169,59 @@ function ember_get_theme_mod( $key ) {
 }
 
 /**
- * 空でない SNS リンク一覧。
+ * SNS ネットワークのラベル一覧（表示順: Facebook / X / Instagram / YouTube / TikTok）。
  *
+ * 店舗カスタマイザーとスタッフ user_meta で共通利用する。
+ *
+ * @return array<string, string> network => label
+ */
+function ember_get_sns_networks() {
+	return array(
+		'facebook'  => 'Facebook',
+		'x'         => 'X',
+		'instagram' => 'Instagram',
+		'youtube'   => 'YouTube',
+		'tiktok'    => 'TikTok',
+	);
+}
+
+/**
+ * network => url の連想配列から、空でない SNS リンク一覧を作る。
+ *
+ * @param array<string, string> $urls network => url。
  * @return array<int, array{network: string, label: string, url: string}>
  */
-function ember_get_sns_links() {
-	$map = array(
-		'facebook'  => array(
-			'key'   => 'ember_sns_facebook_url',
-			'label' => 'Facebook',
-		),
-		'x'         => array(
-			'key'   => 'ember_sns_x_url',
-			'label' => 'X',
-		),
-		'instagram' => array(
-			'key'   => 'ember_sns_instagram_url',
-			'label' => 'Instagram',
-		),
-		'youtube'   => array(
-			'key'   => 'ember_sns_youtube_url',
-			'label' => 'YouTube',
-		),
-		'tiktok'    => array(
-			'key'   => 'ember_sns_tiktok_url',
-			'label' => 'TikTok',
-		),
-	);
+function ember_collect_sns_links( $urls ) {
+	if ( ! is_array( $urls ) ) {
+		return array();
+	}
 
 	$links = array();
-	foreach ( $map as $network => $cfg ) {
-		$url = trim( (string) ember_get_theme_mod( $cfg['key'] ) );
+	foreach ( ember_get_sns_networks() as $network => $label ) {
+		$url = isset( $urls[ $network ] ) ? trim( (string) $urls[ $network ] ) : '';
 		if ( '' === $url ) {
 			continue;
 		}
 		$links[] = array(
 			'network' => $network,
-			'label'   => $cfg['label'],
+			'label'   => $label,
 			'url'     => $url,
 		);
 	}
 	return $links;
+}
+
+/**
+ * 空でない店舗 SNS リンク一覧。
+ *
+ * @return array<int, array{network: string, label: string, url: string}>
+ */
+function ember_get_sns_links() {
+	$urls = array();
+	foreach ( array_keys( ember_get_sns_networks() ) as $network ) {
+		$urls[ $network ] = (string) ember_get_theme_mod( 'ember_sns_' . $network . '_url' );
+	}
+	return ember_collect_sns_links( $urls );
 }
 
 /**

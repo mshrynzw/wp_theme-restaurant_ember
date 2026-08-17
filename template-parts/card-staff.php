@@ -25,8 +25,20 @@ $position  = (string) ( $staff['position'] ?? '' );
 $message   = (string) ( $staff['message'] ?? '' );
 $photo_url = (string) ( $staff['photo_url'] ?? '' );
 $photo_alt = (string) ( $staff['photo_alt'] ?? $name );
-$instagram = (string) ( $staff['instagram'] ?? '' );
-$x_url     = (string) ( $staff['x_url'] ?? '' );
+$sns_links = array();
+if ( isset( $staff['sns_links'] ) && is_array( $staff['sns_links'] ) ) {
+	$sns_links = $staff['sns_links'];
+} else {
+	$sns_links = ember_collect_sns_links(
+		array(
+			'facebook'  => (string) ( $staff['facebook'] ?? '' ),
+			'x'         => (string) ( $staff['x_url'] ?? '' ),
+			'instagram' => (string) ( $staff['instagram'] ?? '' ),
+			'youtube'   => (string) ( $staff['youtube'] ?? '' ),
+			'tiktok'    => (string) ( $staff['tiktok'] ?? '' ),
+		)
+	);
+}
 ?>
 <article class="staff-card reveal">
 	<?php if ( '' !== $photo_url ) : ?>
@@ -48,24 +60,29 @@ $x_url     = (string) ( $staff['x_url'] ?? '' );
 	<?php if ( '' !== $message ) : ?>
 		<p class="text-sm text-paper-dim leading-relaxed mt-4"><?php echo esc_html( $message ); ?></p>
 	<?php endif; ?>
-	<?php if ( '' !== $instagram || '' !== $x_url ) : ?>
+	<?php if ( ! empty( $sns_links ) ) : ?>
 		<div class="flex items-center justify-center gap-2.5 mt-5">
-			<?php if ( '' !== $instagram ) : ?>
-				<a href="<?php echo esc_url( $instagram ); ?>" class="social-ico" aria-label="Instagram" rel="noopener noreferrer" target="_blank">
-					<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-						<rect x="3" y="3" width="18" height="18" rx="5" />
-						<circle cx="12" cy="12" r="3.6" />
-						<circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none" />
-					</svg>
+			<?php foreach ( $sns_links as $sns ) : ?>
+				<?php
+				$sns_url     = isset( $sns['url'] ) ? (string) $sns['url'] : '';
+				$sns_label   = isset( $sns['label'] ) ? (string) $sns['label'] : '';
+				$sns_network = isset( $sns['network'] ) ? (string) $sns['network'] : '';
+				if ( '' === $sns_url ) {
+					continue;
+				}
+				?>
+				<a href="<?php echo esc_url( $sns_url ); ?>" class="social-ico" aria-label="<?php echo esc_attr( $sns_label ); ?>" rel="noopener noreferrer" target="_blank">
+					<?php
+					$icon = ember_get_sns_icon_html( $sns_network );
+					if ( '' !== $icon ) {
+						echo $icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses'd SVG.
+					} else {
+						echo '<span class="text-xs">' . esc_html( mb_substr( $sns_label, 0, 1 ) ) . '</span>';
+					}
+					?>
 				</a>
-			<?php endif; ?>
-			<?php if ( '' !== $x_url ) : ?>
-				<a href="<?php echo esc_url( $x_url ); ?>" class="social-ico" aria-label="X" rel="noopener noreferrer" target="_blank">
-					<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-						<path d="M18.2 2H21l-6.6 7.5L22.2 22h-6.6l-5.2-6.8L4.4 22H1.6l7.1-8.1L1 2h6.8l4.7 6.2L18.2 2z" />
-					</svg>
-				</a>
-			<?php endif; ?>
+			<?php endforeach; ?>
 		</div>
 	<?php endif; ?>
 </article>
+
