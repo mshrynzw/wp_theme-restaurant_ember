@@ -13,7 +13,9 @@ describe('initMenuDetailModal', () => {
         data-menu-img="/menu.webp"
         data-menu-tags="人気,炭火"
         data-menu-url="/menu/yakitori/"
-      >open</article>
+      >
+        <a href="/menu/yakitori/" class="block">open</a>
+      </article>
       <div data-menu-modal>
         <h3 data-menu-modal-name></h3>
         <p data-menu-modal-price></p>
@@ -33,6 +35,20 @@ describe('initMenuDetailModal', () => {
 
     const backdrop = document.querySelector('[data-menu-modal]');
     expect(backdrop?.classList.contains('open')).toBe(true);
+    expect(document.querySelector('[data-menu-modal-name]')?.textContent).toBe('炭火焼き鳥');
+    expect(document.querySelector('[data-menu-modal-price]')?.textContent).toBe('980円');
+    expect(document.querySelector('[data-menu-modal-cat]')?.textContent).toBe('おつまみ');
+    expect(document.querySelector('[data-menu-modal-desc]')?.textContent).toBe('説明文');
+    expect(document.querySelector<HTMLImageElement>('[data-menu-modal-img]')?.src).toContain('/menu.webp');
+    expect(document.querySelector<HTMLAnchorElement>('[data-menu-modal-link]')?.getAttribute('href')).toBe('/menu/yakitori/');
+    expect(document.querySelectorAll('[data-menu-modal-tags] .tag-pill')).toHaveLength(2);
+  });
+
+  it('fills modal from parent card when inner link is clicked', () => {
+    initMenuDetailModal();
+    document.querySelector<HTMLAnchorElement>('article a')?.click();
+
+    expect(document.querySelector('[data-menu-modal]')?.classList.contains('open')).toBe(true);
     expect(document.querySelector('[data-menu-modal-name]')?.textContent).toBe('炭火焼き鳥');
     expect(document.querySelector('[data-menu-modal-price]')?.textContent).toBe('980円');
     expect(document.querySelector('[data-menu-modal-cat]')?.textContent).toBe('おつまみ');

@@ -47,7 +47,7 @@ $permalink = get_permalink( $post_obj );
 	data-menu-tags="<?php echo esc_attr( implode( ',', $tag_names ) ); ?>"
 	data-menu-url="<?php echo esc_url( is_string( $permalink ) ? $permalink : '' ); ?>"
 >
-	<a href="<?php echo esc_url( is_string( $permalink ) ? $permalink : '#' ); ?>" class="block" data-menu-open>
+	<a href="<?php echo esc_url( is_string( $permalink ) ? $permalink : '#' ); ?>" class="block">
 		<div class="menu-thumb h-44 overflow-hidden">
 			<img
 				src="<?php echo esc_url( $thumb ); ?>"
