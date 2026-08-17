@@ -23,6 +23,8 @@ export function initHeader(): void {
     mobileNav.classList.toggle('open', open);
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     document.body.style.overflow = open ? 'hidden' : '';
+    // Tailwind の max-h-0（utilities）より強いインライン指定で開閉する。
+    mobileNav.style.maxHeight = open ? `${mobileNav.scrollHeight}px` : '0px';
   };
 
   toggle.addEventListener('click', () => {
