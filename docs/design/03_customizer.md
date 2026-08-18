@@ -15,8 +15,8 @@
 | セクション ID | タイトル | priority |
 |---|---|---|
 | （標準）`title_tagline` | サイトのタイトル=店名 / キャッチフレーズ | - |
-| `ember_hero` | フロント: ヒーロー | 35 |
-| `ember_about` | お店について | 36 |
+| `ember_hero` | はじめにページ | 35 |
+| `ember_about` | お店についてページ | 36 |
 | `ember_shop` | 店舗情報 | 37 |
 | `ember_sns` | SNS | 38 |
 | `ember_reserve` | 予約 | 39 |
@@ -34,6 +34,12 @@
 | `ember_hero_subtitle` | textarea | `sanitize_textarea_field` | 暖簾をくぐった先は… |
 | `ember_hero_cta_label` | text | `sanitize_text_field` | `ご予約` |
 | `ember_hero_image` | media | `absint` | `0`（未設定 → `images/hero-default.webp`） |
+| `ember_shop_noren_mark` | text | `sanitize_text_field` | `炭 火 酒 場`（先頭の暖簾） |
+| `ember_shop_noren_strip_duration` | number | `ember_sanitize_noren_duration_setting` | `4.5`（先頭・布、秒、0.5〜10） |
+| `ember_shop_noren_mark_duration` | number | `ember_sanitize_noren_duration_setting` | `3`（先頭・文字、秒、0.5〜10） |
+| `ember_shop_noren_mark_after_menu` | text | `sanitize_text_field` | `今 宵 も`（おすすめ下の暖簾） |
+| `ember_shop_noren_after_menu_strip_duration` | number | `ember_sanitize_noren_duration_setting` | `4.5`（おすすめ下・布） |
+| `ember_shop_noren_after_menu_mark_duration` | number | `ember_sanitize_noren_duration_setting` | `3`（おすすめ下・文字） |
 
 ### お店について（`ember_about`）
 
@@ -53,6 +59,9 @@
 | `ember_about_concept_eyebrow` | text | `sanitize_text_field` | `CONCEPT` |
 | `ember_about_concept_heading` | textarea | `sanitize_textarea_field` | CONCEPT 見出し |
 | `ember_about_detail_*_title/body` | text/textarea | sanitize_* | 業態・席数・営業時間・設備カード |
+| `ember_shop_noren_mark_about` | text | `sanitize_text_field` | `迎 え る 者` |
+| `ember_shop_noren_about_strip_duration` | number | `ember_sanitize_noren_duration_setting` | `4.5`（布、秒、0.5〜10） |
+| `ember_shop_noren_about_mark_duration` | number | `ember_sanitize_noren_duration_setting` | `3`（文字、秒、0.5〜10） |
 
 ギャラリー配置（UI 参照どおり）: `0`=中央大 / `1`=左上 / `2`=左下 / `3`=右上 / `4`=右下。
 
@@ -68,7 +77,6 @@
 | `ember_shop_access` | textarea | `sanitize_textarea_field` | `◯◯駅 東口より徒歩4分` |
 | `ember_shop_map_embed_url` | url | `esc_url_raw` | （空可） |
 | `ember_shop_map_app_url` | url | `esc_url_raw` | （空可・空なら住所から Google Maps 検索 URL） |
-| `ember_shop_noren_mark` | text | `sanitize_text_field` | `炭 火 酒 場` |
 
 ### SNS（`ember_sns`）
 
@@ -122,3 +130,5 @@ UI 参照の予約モーダルは複数導線（電話ボタンは出さず、�
 | `ember_get_sns_links()` | 空でない SNS のみの配列 |
 | `ember_get_reserve_links()` | 空でない予約導線の配列（アイコン・全幅フラグ付き） |
 | `ember_get_reserve_icon_url( $filename )` | 予約ボタン用ロゴ URL |
+| `ember_sanitize_noren_duration( $value, $fallback )` | 暖簾アニメ秒数を 0.5〜10 にクランプ |
+| `ember_get_noren_duration_style( $strip_key, $mark_key )` | 1 枚の暖簾用インライン CSS 変数 |

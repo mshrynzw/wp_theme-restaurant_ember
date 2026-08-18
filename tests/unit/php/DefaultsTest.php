@@ -18,6 +18,15 @@ final class DefaultsTest extends TestCase {
 		self::assertSame('鈴木一郎', ember_default('ember_about_owner_name'));
 		self::assertSame('業態', ember_default('ember_about_detail_business_title'));
 		self::assertStringContainsString('2013.06.01|オープン', ember_default('ember_about_history'));
+		self::assertSame('炭 火 酒 場', ember_default('ember_shop_noren_mark'));
+		self::assertSame('今 宵 も', ember_default('ember_shop_noren_mark_after_menu'));
+		self::assertSame('迎 え る 者', ember_default('ember_shop_noren_mark_about'));
+		self::assertSame('4.5', ember_default('ember_shop_noren_strip_duration'));
+		self::assertSame('3', ember_default('ember_shop_noren_mark_duration'));
+		self::assertSame('4.5', ember_default('ember_shop_noren_after_menu_strip_duration'));
+		self::assertSame('3', ember_default('ember_shop_noren_after_menu_mark_duration'));
+		self::assertSame('4.5', ember_default('ember_shop_noren_about_strip_duration'));
+		self::assertSame('3', ember_default('ember_shop_noren_about_mark_duration'));
 	}
 
 	public function test_returns_empty_string_for_unknown_key(): void {

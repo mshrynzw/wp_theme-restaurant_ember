@@ -237,7 +237,9 @@ $detail_icons = array(
 		'template-parts/noren',
 		null,
 		array(
-			'mark' => __( '迎 え る 者', 'restaurant-ember' ),
+			'mark'               => (string) ember_get_theme_mod( 'ember_shop_noren_mark_about' ),
+			'strip_duration_key' => 'ember_shop_noren_about_strip_duration',
+			'mark_duration_key'  => 'ember_shop_noren_about_mark_duration',
 		)
 	);
 	?>

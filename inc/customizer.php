@@ -14,13 +14,13 @@ defined( 'ABSPATH' ) || exit;
  */
 function ember_customize_register( $wp_customize ) {
 	/* -----------------------------------------------------------------
-	 * Section: ヒーロー
+	 * Section: はじめにページ
 	 * -----------------------------------------------------------------*/
 	$wp_customize->add_section(
 		'ember_hero',
 		array(
-			'title'       => __( 'フロント: ヒーロー', 'restaurant-ember' ),
-			'description' => __( 'トップページ上部のメインビジュアル・コピーを設定します。', 'restaurant-ember' ),
+			'title'       => __( 'はじめにページ', 'restaurant-ember' ),
+			'description' => __( 'はじめにページのメインビジュアル・コピーを設定します。', 'restaurant-ember' ),
 			'priority'    => 35,
 		)
 	);
@@ -74,14 +74,61 @@ function ember_customize_register( $wp_customize ) {
 		)
 	);
 
+	ember_customize_add(
+		$wp_customize,
+		'ember_hero',
+		'ember_shop_noren_mark',
+		array(
+			'default'  => ember_default( 'ember_shop_noren_mark' ),
+			'label'    => __( '先頭の暖簾文字', 'restaurant-ember' ),
+			'type'     => 'text',
+			'sanitize' => 'sanitize_text_field',
+		)
+	);
+	ember_customize_add_noren_duration(
+		$wp_customize,
+		'ember_hero',
+		'ember_shop_noren_strip_duration',
+		__( '先頭の暖簾・布が開く速さ（秒）デフォルト：4.5', 'restaurant-ember' )
+	);
+	ember_customize_add_noren_duration(
+		$wp_customize,
+		'ember_hero',
+		'ember_shop_noren_mark_duration',
+		__( '先頭の暖簾・文字が消える速さ（秒）デフォルト：3.0', 'restaurant-ember' )
+	);
+	ember_customize_add(
+		$wp_customize,
+		'ember_hero',
+		'ember_shop_noren_mark_after_menu',
+		array(
+			'default'  => ember_default( 'ember_shop_noren_mark_after_menu' ),
+			'label'    => __( 'おすすめ下の暖簾文字', 'restaurant-ember' ),
+			'type'     => 'text',
+			'sanitize' => 'sanitize_text_field',
+		)
+	);
+	ember_customize_add_noren_duration(
+		$wp_customize,
+		'ember_hero',
+		'ember_shop_noren_after_menu_strip_duration',
+		__( 'おすすめ下の暖簾・布が開く速さ（秒）デフォルト：4.5', 'restaurant-ember' )
+	);
+	ember_customize_add_noren_duration(
+		$wp_customize,
+		'ember_hero',
+		'ember_shop_noren_after_menu_mark_duration',
+		__( 'おすすめ下の暖簾・文字が消える速さ（秒）デフォルト：3.0', 'restaurant-ember' )
+	);
+
 	/* -----------------------------------------------------------------
-	 * Section: お店について
+	 * Section: お店についてページ
 	 * -----------------------------------------------------------------*/
 	$wp_customize->add_section(
 		'ember_about',
 		array(
-			'title'       => __( 'お店について', 'restaurant-ember' ),
-			'description' => __( 'トップの ABOUT 抜粋やお店についてページで使う文言。', 'restaurant-ember' ),
+			'title'       => __( 'お店についてページ', 'restaurant-ember' ),
+			'description' => __( 'お店についてページのメインビジュアル・コピーを設定します。', 'restaurant-ember' ),
 			'priority'    => 36,
 		)
 	);
@@ -206,6 +253,30 @@ function ember_customize_register( $wp_customize ) {
 		ember_customize_add( $wp_customize, 'ember_about', $id, $cfg );
 	}
 
+	ember_customize_add(
+		$wp_customize,
+		'ember_about',
+		'ember_shop_noren_mark_about',
+		array(
+			'default'  => ember_default( 'ember_shop_noren_mark_about' ),
+			'label'    => __( '暖簾文字', 'restaurant-ember' ),
+			'type'     => 'text',
+			'sanitize' => 'sanitize_text_field',
+		)
+	);
+	ember_customize_add_noren_duration(
+		$wp_customize,
+		'ember_about',
+		'ember_shop_noren_about_strip_duration',
+		__( '暖簾・布が開く速さ（秒）デフォルト：4.5', 'restaurant-ember' )
+	);
+	ember_customize_add_noren_duration(
+		$wp_customize,
+		'ember_about',
+		'ember_shop_noren_about_mark_duration',
+		__( '暖簾・文字が消える速さ（秒）デフォルト：3.0', 'restaurant-ember' )
+	);
+
 	/* 互換: 旧シングル画像（ギャラリー中央のフォールバック）。 */
 	$wp_customize->add_setting(
 		'ember_about_image',
@@ -304,12 +375,6 @@ function ember_customize_register( $wp_customize ) {
 			'label'    => __( '地図アプリ URL（空なら住所から自動生成）', 'restaurant-ember' ),
 			'type'     => 'url',
 			'sanitize' => 'esc_url_raw',
-		),
-		'ember_shop_noren_mark'    => array(
-			'default'  => ember_default( 'ember_shop_noren_mark' ),
-			'label'    => __( '暖簾中央の文字', 'restaurant-ember' ),
-			'type'     => 'text',
-			'sanitize' => 'sanitize_text_field',
 		),
 	);
 	foreach ( $shop_settings as $id => $cfg ) {
@@ -504,6 +569,38 @@ function ember_customize_add( $wp_customize, $section, $setting_id, $cfg ) {
 			'label'   => $label,
 			'section' => $section,
 			'type'    => $type,
+		)
+	);
+}
+
+/**
+ * 暖簾アニメ秒数の number コントロールを登録する。
+ *
+ * @param WP_Customize_Manager $wp_customize Manager。
+ * @param string               $section      Section ID。
+ * @param string               $setting_id   Setting ID。
+ * @param string               $label        ラベル。
+ */
+function ember_customize_add_noren_duration( $wp_customize, $section, $setting_id, $label ) {
+	$wp_customize->add_setting(
+		$setting_id,
+		array(
+			'default'           => (float) ember_default( $setting_id ),
+			'sanitize_callback' => 'ember_sanitize_noren_duration_setting',
+		)
+	);
+	$wp_customize->add_control(
+		$setting_id,
+		array(
+			'label'       => $label,
+			'description' => __( '大きいほどゆっくりです。0.5〜10。', 'restaurant-ember' ),
+			'section'     => $section,
+			'type'        => 'number',
+			'input_attrs' => array(
+				'min'  => 0.5,
+				'max'  => 10,
+				'step' => 0.1,
+			),
 		)
 	);
 }

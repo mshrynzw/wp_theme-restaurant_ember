@@ -9,6 +9,8 @@ class CustomizerTest extends WP_UnitTestCase {
 	public function tear_down(): void {
 		remove_theme_mod( 'ember_shop_phone' );
 		remove_theme_mod( 'ember_sns_instagram_url' );
+		remove_theme_mod( 'ember_shop_noren_mark_after_menu' );
+		remove_theme_mod( 'ember_shop_noren_mark_about' );
 		parent::tear_down();
 	}
 
@@ -85,5 +87,63 @@ class CustomizerTest extends WP_UnitTestCase {
 		self::assertSame( 'esc_url_raw', $ikkyu->sanitize_callback );
 
 		self::assertNull( $wp_customize->get_setting( 'ember_reserve_tel' ) );
+	}
+
+	public function test_customizer_registers_noren_settings_on_page_sections(): void {
+		require_once ABSPATH . WPINC . '/class-wp-customize-manager.php';
+		$wp_customize = new WP_Customize_Manager();
+		$wp_customize->wp_loaded();
+
+		$hero_texts = array(
+			'ember_shop_noren_mark',
+			'ember_shop_noren_mark_after_menu',
+		);
+		foreach ( $hero_texts as $id ) {
+			$setting = $wp_customize->get_setting( $id );
+			self::assertNotNull( $setting, $id );
+			self::assertSame( ember_default( $id ), $setting->default );
+			self::assertSame( 'sanitize_text_field', $setting->sanitize_callback );
+
+			$control = $wp_customize->get_control( $id );
+			self::assertNotNull( $control, $id . ' control' );
+			self::assertSame( 'ember_hero', $control->section );
+			self::assertSame( 'text', $control->type );
+		}
+
+		$about_mark = $wp_customize->get_setting( 'ember_shop_noren_mark_about' );
+		self::assertNotNull( $about_mark );
+		self::assertSame( ember_default( 'ember_shop_noren_mark_about' ), $about_mark->default );
+		self::assertSame( 'sanitize_text_field', $about_mark->sanitize_callback );
+		$about_mark_control = $wp_customize->get_control( 'ember_shop_noren_mark_about' );
+		self::assertNotNull( $about_mark_control );
+		self::assertSame( 'ember_about', $about_mark_control->section );
+
+		$durations = array(
+			'ember_shop_noren_strip_duration'            => 'ember_hero',
+			'ember_shop_noren_mark_duration'             => 'ember_hero',
+			'ember_shop_noren_after_menu_strip_duration' => 'ember_hero',
+			'ember_shop_noren_after_menu_mark_duration'  => 'ember_hero',
+			'ember_shop_noren_about_strip_duration'      => 'ember_about',
+			'ember_shop_noren_about_mark_duration'       => 'ember_about',
+		);
+		foreach ( $durations as $id => $section ) {
+			$setting = $wp_customize->get_setting( $id );
+			self::assertNotNull( $setting, $id );
+			self::assertSame( (float) ember_default( $id ), (float) $setting->default );
+			self::assertSame( 'ember_sanitize_noren_duration_setting', $setting->sanitize_callback );
+
+			$control = $wp_customize->get_control( $id );
+			self::assertNotNull( $control, $id . ' control' );
+			self::assertSame( $section, $control->section );
+			self::assertSame( 'number', $control->type );
+		}
+	}
+
+	public function test_theme_mod_overrides_noren_mark_after_menu_and_about(): void {
+		set_theme_mod( 'ember_shop_noren_mark_after_menu', '今 夜 も' );
+		set_theme_mod( 'ember_shop_noren_mark_about', '迎 え 火' );
+
+		self::assertSame( '今 夜 も', ember_get_theme_mod( 'ember_shop_noren_mark_after_menu' ) );
+		self::assertSame( '迎 え 火', ember_get_theme_mod( 'ember_shop_noren_mark_about' ) );
 	}
 }

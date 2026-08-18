@@ -23,7 +23,9 @@ if ( ! is_string( $menu_url ) || '' === $menu_url ) {
 		'template-parts/noren',
 		null,
 		array(
-			'mark' => (string) ember_get_theme_mod( 'ember_shop_noren_mark' ),
+			'mark'               => (string) ember_get_theme_mod( 'ember_shop_noren_mark' ),
+			'strip_duration_key' => 'ember_shop_noren_strip_duration',
+			'mark_duration_key'  => 'ember_shop_noren_mark_duration',
 		)
 	);
 	?>
@@ -64,8 +66,10 @@ if ( ! is_string( $menu_url ) || '' === $menu_url ) {
 		'template-parts/noren',
 		null,
 		array(
-			'mark'  => __( '今 宵 も', 'restaurant-ember' ),
-			'class' => 'mt-4',
+			'mark'               => (string) ember_get_theme_mod( 'ember_shop_noren_mark_after_menu' ),
+			'class'              => 'mt-4',
+			'strip_duration_key' => 'ember_shop_noren_after_menu_strip_duration',
+			'mark_duration_key'  => 'ember_shop_noren_after_menu_mark_duration',
 		)
 	);
 	?>

@@ -191,6 +191,93 @@ function ember_get_theme_mod( $key ) {
 }
 
 /**
+ * 暖簾アニメーション秒数を 0.5〜10 に収める。
+ *
+ * @param mixed $value    入力値。
+ * @param float $fallback 非数値のときの値。
+ * @return float
+ */
+function ember_sanitize_noren_duration( $value, $fallback = 0.5 ) {
+	if ( ! is_numeric( $value ) ) {
+		$value = $fallback;
+	}
+
+	$seconds = (float) $value;
+	if ( $seconds < 0.5 ) {
+		return 0.5;
+	}
+	if ( $seconds > 10 ) {
+		return 10.0;
+	}
+
+	return round( $seconds, 1 );
+}
+
+/**
+ * カスタマイザー用: 設定キーのデフォルトをフォールバックにして秒数をサニタイズ。
+ *
+ * @param mixed       $value   入力値。
+ * @param object|null $setting WP_Customize_Setting（id プロパティを参照）。
+ * @return float
+ */
+function ember_sanitize_noren_duration_setting( $value, $setting = null ) {
+	$fallback = 0.5;
+	if ( is_object( $setting ) && isset( $setting->id ) ) {
+		$default = ember_default( (string) $setting->id );
+		if ( is_numeric( $default ) ) {
+			$fallback = (float) $default;
+		}
+	}
+
+	return ember_sanitize_noren_duration( $value, $fallback );
+}
+
+/**
+ * 秒数を CSS の time 値にする（例: 4.5 → 4.5s、3 → 3s）。
+ *
+ * @param float $seconds 秒。
+ * @return string
+ */
+function ember_format_css_seconds( $seconds ) {
+	$formatted = number_format( (float) $seconds, 1, '.', '' );
+	$formatted = rtrim( rtrim( $formatted, '0' ), '.' );
+	if ( '' === $formatted ) {
+		$formatted = '0';
+	}
+
+	return $formatted . 's';
+}
+
+/**
+ * 暖簾アニメ秒数を設定キーから取得してサニタイズする。
+ *
+ * @param string $key 設定 ID。
+ * @return float
+ */
+function ember_get_noren_duration_seconds( $key ) {
+	$key = (string) $key;
+	return ember_sanitize_noren_duration(
+		ember_get_theme_mod( $key ),
+		(float) ember_default( $key )
+	);
+}
+
+/**
+ * 1 枚の暖簾用インライン style（CSS カスタムプロパティ）。
+ *
+ * @param string $strip_key 布の秒数設定 ID。
+ * @param string $mark_key  文字の秒数設定 ID。
+ * @return string
+ */
+function ember_get_noren_duration_style( $strip_key, $mark_key ) {
+	return sprintf(
+		'--noren-strip-duration:%s;--noren-mark-duration:%s;',
+		ember_format_css_seconds( ember_get_noren_duration_seconds( $strip_key ) ),
+		ember_format_css_seconds( ember_get_noren_duration_seconds( $mark_key ) )
+	);
+}
+
+/**
  * SNS ネットワークのラベル一覧（表示順: Facebook / X / Instagram / YouTube / TikTok）。
  *
  * 店舗カスタマイザーとスタッフ user_meta で共通利用する。
@@ -490,7 +577,15 @@ function ember_default( $key ) {
 			'ember_shop_access'             => '◯◯駅 東口より徒歩4分',
 			'ember_shop_map_embed_url'      => '',
 			'ember_shop_map_app_url'        => '',
-			'ember_shop_noren_mark'         => '炭 火 酒 場',
+			'ember_shop_noren_mark'                     => '炭 火 酒 場',
+			'ember_shop_noren_strip_duration'            => '4.5',
+			'ember_shop_noren_mark_duration'             => '3',
+			'ember_shop_noren_mark_after_menu'          => '今 宵 も',
+			'ember_shop_noren_after_menu_strip_duration' => '4.5',
+			'ember_shop_noren_after_menu_mark_duration'  => '3',
+			'ember_shop_noren_mark_about'               => '迎 え る 者',
+			'ember_shop_noren_about_strip_duration'     => '4.5',
+			'ember_shop_noren_about_mark_duration'      => '3',
 			// SNS.
 			'ember_sns_facebook_url'        => '',
 			'ember_sns_x_url'               => '',
