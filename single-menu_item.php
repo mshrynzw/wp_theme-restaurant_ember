@@ -52,7 +52,7 @@ if ( ! is_string( $menu_url ) || '' === $menu_url ) {
 								continue;
 							}
 							?>
-							<span class="tag-pill"><?php echo esc_html( $tag->name ); ?></span>
+							<span class="tag-pill">#<?php echo esc_html( $tag->name ); ?></span>
 							<?php
 						endforeach;
 					endif;

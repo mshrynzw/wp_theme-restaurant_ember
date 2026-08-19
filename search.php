@@ -131,7 +131,7 @@ $search_query = new WP_Query( $query_args );
 									<?php if ( ! $term instanceof WP_Term ) { continue; } ?>
 									<label class="filter-chip<?php echo $tag === $term->slug ? ' selected' : ''; ?>">
 										<input type="radio" name="tag" value="<?php echo esc_attr( $term->slug ); ?>" <?php checked( $tag, $term->slug ); ?> class="sr-only" />
-										<?php echo esc_html( $term->name ); ?>
+										#<?php echo esc_html( $term->name ); ?>
 									</label>
 								<?php endforeach; ?>
 							<?php endif; ?>

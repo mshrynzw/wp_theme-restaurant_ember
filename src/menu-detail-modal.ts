@@ -32,7 +32,7 @@ function fillMenuModal(backdrop: HTMLElement, source: HTMLElement): void {
     tags.forEach((tag) => {
       const span = document.createElement('span');
       span.className = 'tag-pill';
-      span.textContent = tag;
+      span.textContent = `#${tag}`;
       tagsRoot.appendChild(span);
     });
   }

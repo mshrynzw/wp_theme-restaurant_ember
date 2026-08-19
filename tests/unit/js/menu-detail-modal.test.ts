@@ -41,7 +41,8 @@ describe('initMenuDetailModal', () => {
     expect(document.querySelector('[data-menu-modal-desc]')?.textContent).toBe('説明文');
     expect(document.querySelector<HTMLImageElement>('[data-menu-modal-img]')?.src).toContain('/menu.webp');
     expect(document.querySelector<HTMLAnchorElement>('[data-menu-modal-link]')?.getAttribute('href')).toBe('/menu/yakitori/');
-    expect(document.querySelectorAll('[data-menu-modal-tags] .tag-pill')).toHaveLength(2);
+    const tagPills = Array.from(document.querySelectorAll('[data-menu-modal-tags] .tag-pill'));
+    expect(tagPills.map((el) => el.textContent)).toEqual(['#人気', '#炭火']);
   });
 
   it('fills modal from parent card when inner link is clicked', () => {
@@ -55,7 +56,8 @@ describe('initMenuDetailModal', () => {
     expect(document.querySelector('[data-menu-modal-desc]')?.textContent).toBe('説明文');
     expect(document.querySelector<HTMLImageElement>('[data-menu-modal-img]')?.src).toContain('/menu.webp');
     expect(document.querySelector<HTMLAnchorElement>('[data-menu-modal-link]')?.getAttribute('href')).toBe('/menu/yakitori/');
-    expect(document.querySelectorAll('[data-menu-modal-tags] .tag-pill')).toHaveLength(2);
+    const tagPills = Array.from(document.querySelectorAll('[data-menu-modal-tags] .tag-pill'));
+    expect(tagPills.map((el) => el.textContent)).toEqual(['#人気', '#炭火']);
   });
 
   it('closes on close button', () => {
