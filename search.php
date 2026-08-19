@@ -16,8 +16,8 @@ $tag     = isset( $_GET['tag'] ) ? sanitize_title( wp_unslash( (string) $_GET['t
 
 $types = array(
 	''     => __( 'すべて', 'restaurant-ember' ),
-	'post' => __( 'お知らせ', 'restaurant-ember' ),
 	'menu' => __( 'お品書き', 'restaurant-ember' ),
+	'post' => __( 'お知らせ', 'restaurant-ember' ),
 );
 
 $menu_cats = ember_get_menu_categories_sorted();
