@@ -11,12 +11,16 @@ type NewsFilterState = {
   page: number;
 };
 
-function matchesCard(card: HTMLElement, state: NewsFilterState): boolean {
-  const catSlug = (card.dataset.newsCatSlug ?? '').trim();
-  const tags = (card.dataset.newsTags ?? '')
+function splitCsv(value: string): string[] {
+  return value
     .split(',')
-    .map((t) => t.trim())
+    .map((item) => item.trim())
     .filter(Boolean);
+}
+
+function matchesCard(card: HTMLElement, state: NewsFilterState): boolean {
+  const catSlugs = splitCsv(card.dataset.newsCatSlug ?? '');
+  const tags = splitCsv(card.dataset.newsTags ?? '');
   const haystack = [
     card.dataset.newsTitle ?? '',
     card.dataset.newsDesc ?? '',
@@ -26,7 +30,7 @@ function matchesCard(card: HTMLElement, state: NewsFilterState): boolean {
     .join(' ')
     .toLowerCase();
 
-  if (state.cats.size > 0 && !state.cats.has(catSlug)) {
+  if (state.cats.size > 0 && !catSlugs.some((slug) => state.cats.has(slug))) {
     return false;
   }
   if (state.tags.size > 0 && !tags.some((t) => state.tags.has(t))) {

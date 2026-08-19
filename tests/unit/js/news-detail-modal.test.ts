@@ -1,0 +1,63 @@
+import { beforeEach, describe, expect, it } from 'vitest';
+import { initNewsDetailModal } from '../../../src/news-detail-modal';
+
+describe('initNewsDetailModal', () => {
+  beforeEach(() => {
+    document.body.innerHTML = `
+      <article
+        data-news-open
+        data-news-title="7月の休業日"
+        data-news-cat="お知らせ,イベント,お品書き"
+        data-news-cat-class="cat-news,cat-event,cat-menu"
+        data-news-desc="休業のお知らせです。"
+        data-news-img="/news.webp"
+        data-news-tags="休業日,日程"
+        data-news-created="2026年08月10日 13:13"
+        data-news-updated="2026年08月19日 11:13"
+        data-news-author="高橋 隼人"
+        data-news-url="/july-holiday/"
+      ></article>
+      <div data-news-modal>
+        <h3 data-news-modal-title></h3>
+        <span data-news-modal-created></span>
+        <span data-news-modal-updated></span>
+        <span data-news-modal-author></span>
+        <span data-news-modal-cats></span>
+        <span data-news-modal-tags></span>
+        <p data-news-modal-desc></p>
+        <img data-news-modal-img alt="" />
+        <a data-news-modal-link href="#"></a>
+        <button type="button" data-news-close>close</button>
+      </div>
+    `;
+  });
+
+  it('fills modal fields including every category pill', () => {
+    initNewsDetailModal();
+    document.querySelector<HTMLElement>('[data-news-open]')?.click();
+
+    const backdrop = document.querySelector('[data-news-modal]');
+    expect(backdrop?.classList.contains('open')).toBe(true);
+    expect(document.querySelector('[data-news-modal-title]')?.textContent).toBe('7月の休業日');
+    expect(document.querySelector('[data-news-modal-desc]')?.textContent).toBe('休業のお知らせです。');
+    expect(document.querySelector('[data-news-modal-created]')?.textContent).toBe('2026年08月10日 13:13');
+    expect(document.querySelector('[data-news-modal-author]')?.textContent).toBe('高橋 隼人');
+
+    const catPills = Array.from(document.querySelectorAll('[data-news-modal-cats] .cat-pill'));
+    expect(catPills.map((el) => el.textContent)).toEqual(['お知らせ', 'イベント', 'お品書き']);
+    expect(catPills[0]?.className).toContain('cat-news');
+    expect(catPills[1]?.className).toContain('cat-event');
+    expect(catPills[2]?.className).toContain('cat-menu');
+    expect(document.querySelectorAll('[data-news-modal-tags] .hash-pill')).toHaveLength(2);
+    expect(document.querySelector<HTMLAnchorElement>('[data-news-modal-link]')?.getAttribute('href')).toBe(
+      '/july-holiday/'
+    );
+  });
+
+  it('closes on close button', () => {
+    initNewsDetailModal();
+    document.querySelector<HTMLElement>('[data-news-open]')?.click();
+    document.querySelector<HTMLElement>('[data-news-close]')?.click();
+    expect(document.querySelector('[data-news-modal]')?.classList.contains('open')).toBe(false);
+  });
+});

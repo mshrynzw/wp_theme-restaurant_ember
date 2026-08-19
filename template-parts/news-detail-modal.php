@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 			</div>
 		</div>
 		<div class="flex flex-wrap items-center gap-2 mb-5">
-			<span class="cat-pill cat-news" data-news-modal-cat></span>
+			<span class="flex flex-wrap gap-2" data-news-modal-cats></span>
 			<span class="flex flex-wrap gap-2" data-news-modal-tags></span>
 		</div>
 		<div class="grid sm:grid-cols-[220px_1fr] gap-6">

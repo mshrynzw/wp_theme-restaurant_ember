@@ -28,15 +28,18 @@ if ( ! is_string( $news_url ) || '' === $news_url ) {
 	<?php
 	while ( have_posts() ) :
 		the_post();
-		$cats = get_the_category();
-		$cat  = ( ! empty( $cats ) && $cats[0] instanceof WP_Term ) ? $cats[0]->name : __( 'お知らせ', 'restaurant-ember' );
+		$pills = ember_get_news_category_pills( (int) get_the_ID() );
 		$thumb = get_the_post_thumbnail_url( get_the_ID(), 'large' );
 		?>
 		<article <?php post_class( 'px-5 md:px-8 pt-8 pb-20 md:pb-28' ); ?>>
 			<div class="max-w-3xl mx-auto">
 				<p class="text-xs text-paper-dim mb-3"><?php echo esc_html( get_the_date( 'Y.m.d' ) ); ?></p>
 				<h1 class="f-display text-3xl md:text-4xl text-paper mb-4"><?php the_title(); ?></h1>
-				<span class="cat-pill cat-news mb-8 inline-block"><?php echo esc_html( $cat ); ?></span>
+				<div class="flex flex-wrap gap-1.5 mb-8">
+					<?php foreach ( $pills as $pill ) : ?>
+						<span class="cat-pill <?php echo esc_attr( $pill['class'] ); ?>"><?php echo esc_html( $pill['name'] ); ?></span>
+					<?php endforeach; ?>
+				</div>
 
 				<?php if ( is_string( $thumb ) && '' !== $thumb ) : ?>
 					<div class="item-thumb rounded-2xl overflow-hidden mb-8 aspect-video">

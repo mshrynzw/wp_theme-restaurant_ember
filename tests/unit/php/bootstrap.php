@@ -43,8 +43,9 @@ if (! class_exists('WP_Term')) {
 	}
 }
 
-$GLOBALS['ember_test_user_meta']  = array();
-$GLOBALS['ember_test_theme_mods'] = array();
+$GLOBALS['ember_test_user_meta']    = array();
+$GLOBALS['ember_test_theme_mods']   = array();
+$GLOBALS['ember_test_categories']   = array();
 $GLOBALS['ember_test_flags']      = array(
 	'is_front_page' => false,
 	'is_home'       => false,
@@ -75,6 +76,14 @@ function ember_test_reset_user_meta(): void {
 
 function ember_test_reset_theme_mods(): void {
 	$GLOBALS['ember_test_theme_mods'] = array();
+}
+
+function ember_test_set_categories(int $post_id, array $terms): void {
+	$GLOBALS['ember_test_categories'][$post_id] = $terms;
+}
+
+function ember_test_reset_categories(): void {
+	$GLOBALS['ember_test_categories'] = array();
 }
 
 function ember_test_reset_flags(): void {
@@ -265,6 +274,12 @@ if (! function_exists('get_permalink')) {
 			return 'https://example.test/news/';
 		}
 		return 'https://example.test/?p=' . (int) $post;
+	}
+}
+
+if (! function_exists('get_the_category')) {
+	function get_the_category($post_id = 0) {
+		return $GLOBALS['ember_test_categories'][(int) $post_id] ?? array();
 	}
 }
 

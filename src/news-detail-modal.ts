@@ -8,6 +8,13 @@ function setText(root: ParentNode, selector: string, value: string): void {
   }
 }
 
+function splitCsv(value: string): string[] {
+  return value
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
 function fillNewsModal(backdrop: HTMLElement, source: HTMLElement): void {
   setText(backdrop, '[data-news-modal-title]', source.dataset.newsTitle ?? '');
   setText(backdrop, '[data-news-modal-desc]', source.dataset.newsDesc ?? '');
@@ -15,11 +22,17 @@ function fillNewsModal(backdrop: HTMLElement, source: HTMLElement): void {
   setText(backdrop, '[data-news-modal-updated]', source.dataset.newsUpdated ?? '');
   setText(backdrop, '[data-news-modal-author]', source.dataset.newsAuthor ?? '');
 
-  const cat = backdrop.querySelector<HTMLElement>('[data-news-modal-cat]');
-  if (cat) {
-    const catClass = source.dataset.newsCatClass || 'cat-news';
-    cat.className = `cat-pill ${catClass}`;
-    cat.textContent = source.dataset.newsCat ?? '';
+  const catsRoot = backdrop.querySelector<HTMLElement>('[data-news-modal-cats]');
+  if (catsRoot) {
+    catsRoot.innerHTML = '';
+    const names = splitCsv(source.dataset.newsCat ?? '');
+    const classes = splitCsv(source.dataset.newsCatClass ?? '');
+    names.forEach((name, index) => {
+      const span = document.createElement('span');
+      span.className = `cat-pill ${classes[index] || 'cat-news'}`;
+      span.textContent = name;
+      catsRoot.appendChild(span);
+    });
   }
 
   const img = backdrop.querySelector<HTMLImageElement>('[data-news-modal-img]');
@@ -36,8 +49,7 @@ function fillNewsModal(backdrop: HTMLElement, source: HTMLElement): void {
   const tagsRoot = backdrop.querySelector<HTMLElement>('[data-news-modal-tags]');
   if (tagsRoot) {
     tagsRoot.innerHTML = '';
-    const tags = (source.dataset.newsTags ?? '').split(',').map((t) => t.trim()).filter(Boolean);
-    tags.forEach((tag) => {
+    splitCsv(source.dataset.newsTags ?? '').forEach((tag) => {
       const span = document.createElement('span');
       span.className = 'hash-pill';
       span.textContent = `#${tag}`;

@@ -88,8 +88,7 @@ if ( ! is_string( $news_url ) || '' === $news_url ) {
 					if ( ! is_string( $thumb ) || '' === $thumb ) {
 						$thumb = get_theme_file_uri( '/images/news-default.webp' );
 					}
-					$cats = get_the_category( $latest_post->ID );
-					$tag  = ( ! empty( $cats ) && $cats[0] instanceof WP_Term ) ? $cats[0]->name : __( 'お知らせ', 'restaurant-ember' );
+					$pills = ember_get_news_category_pills( (int) $latest_post->ID );
 					?>
 					<div class="notice-card rounded-2xl p-6 md:p-7">
 						<p class="f-display text-lg text-gold mb-5"><?php esc_html_e( '新着のお知らせ', 'restaurant-ember' ); ?></p>
@@ -100,7 +99,11 @@ if ( ! is_string( $news_url ) || '' === $news_url ) {
 						<p class="f-display text-xl text-paper mb-3">
 							<a href="<?php echo esc_url( get_permalink( $latest_post ) ); ?>"><?php echo esc_html( get_the_title( $latest_post ) ); ?></a>
 						</p>
-						<span class="tag-pill"><?php echo esc_html( $tag ); ?></span>
+						<div class="flex flex-wrap gap-1.5">
+							<?php foreach ( $pills as $pill ) : ?>
+								<span class="cat-pill <?php echo esc_attr( $pill['class'] ); ?>"><?php echo esc_html( $pill['name'] ); ?></span>
+							<?php endforeach; ?>
+						</div>
 						<a href="<?php echo esc_url( $news_url ); ?>" class="btn-outline w-full mt-6 !py-3"><?php esc_html_e( 'お知らせ一覧', 'restaurant-ember' ); ?></a>
 					</div>
 				<?php endif; ?>

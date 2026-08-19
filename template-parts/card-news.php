@@ -19,11 +19,10 @@ if ( ! is_string( $thumb ) || '' === $thumb ) {
 	$thumb = get_theme_file_uri( '/images/news-default.webp' );
 }
 
-$cats     = get_the_category( $post_obj->ID );
-$cat_term = ( ! empty( $cats ) && $cats[0] instanceof WP_Term ) ? $cats[0] : null;
-$cat_name = $cat_term ? $cat_term->name : __( 'お知らせ', 'restaurant-ember' );
-$cat_slug = $cat_term ? $cat_term->slug : 'news';
-$cat_class = ember_get_news_cat_pill_class( $cat_term, $cat_name );
+$pills       = ember_get_news_category_pills( $post_obj->ID );
+$cat_names   = array_column( $pills, 'name' );
+$cat_slugs   = array_column( $pills, 'slug' );
+$cat_classes = array_column( $pills, 'class' );
 
 $tags      = get_the_tags( $post_obj->ID );
 $tag_names = array();
@@ -47,9 +46,9 @@ $title     = get_the_title( $post_obj );
 	data-news-open
 	data-news-id="<?php echo esc_attr( (string) $post_obj->ID ); ?>"
 	data-news-title="<?php echo esc_attr( $title ); ?>"
-	data-news-cat="<?php echo esc_attr( $cat_name ); ?>"
-	data-news-cat-slug="<?php echo esc_attr( $cat_slug ); ?>"
-	data-news-cat-class="<?php echo esc_attr( $cat_class ); ?>"
+	data-news-cat="<?php echo esc_attr( implode( ',', $cat_names ) ); ?>"
+	data-news-cat-slug="<?php echo esc_attr( implode( ',', $cat_slugs ) ); ?>"
+	data-news-cat-class="<?php echo esc_attr( implode( ',', $cat_classes ) ); ?>"
 	data-news-desc="<?php echo esc_attr( $excerpt ); ?>"
 	data-news-img="<?php echo esc_url( $thumb ); ?>"
 	data-news-tags="<?php echo esc_attr( implode( ',', $tag_names ) ); ?>"
@@ -63,7 +62,11 @@ $title     = get_the_title( $post_obj );
 	</div>
 	<div class="p-5 flex flex-col flex-1">
 		<p class="news-title mb-3"><?php echo esc_html( $title ); ?></p>
-		<span class="cat-pill <?php echo esc_attr( $cat_class ); ?> mb-2 w-fit"><?php echo esc_html( $cat_name ); ?></span>
+		<div class="flex flex-wrap gap-1.5 mb-2">
+			<?php foreach ( $pills as $pill ) : ?>
+				<span class="cat-pill <?php echo esc_attr( $pill['class'] ); ?> w-fit"><?php echo esc_html( $pill['name'] ); ?></span>
+			<?php endforeach; ?>
+		</div>
 		<?php if ( ! empty( $tag_names ) ) : ?>
 			<div class="flex flex-wrap gap-1.5 mb-4">
 				<?php foreach ( $tag_names as $tag_name ) : ?>

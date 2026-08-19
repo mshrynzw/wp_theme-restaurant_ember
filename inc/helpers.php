@@ -518,6 +518,46 @@ function ember_get_news_cat_pill_class( $term = null, $fallback_name = '' ) {
 }
 
 /**
+ * お知らせ投稿に紐づくカテゴリ pill 一覧。未設定時は「お知らせ」1件。
+ *
+ * @param int $post_id 投稿 ID。
+ * @return array<int, array{name: string, slug: string, class: string}>
+ */
+function ember_get_news_category_pills( $post_id ) {
+	$post_id = absint( $post_id );
+	$cats    = get_the_category( $post_id );
+	$pills   = array();
+
+	if ( is_array( $cats ) ) {
+		foreach ( $cats as $cat ) {
+			if ( ! $cat instanceof WP_Term ) {
+				continue;
+			}
+			$name = (string) $cat->name;
+			if ( '' === $name ) {
+				continue;
+			}
+			$pills[] = array(
+				'name'  => $name,
+				'slug'  => (string) $cat->slug,
+				'class' => ember_get_news_cat_pill_class( $cat, $name ),
+			);
+		}
+	}
+
+	if ( array() === $pills ) {
+		$fallback_name = __( 'お知らせ', 'restaurant-ember' );
+		$pills[]       = array(
+			'name'  => $fallback_name,
+			'slug'  => 'news',
+			'class' => ember_get_news_cat_pill_class( null, $fallback_name ),
+		);
+	}
+
+	return $pills;
+}
+
+/**
  * お知らせカード用の日時表示（例: 2026年08月10日 13:00）。
  *
  * @param int    $post_id 投稿 ID。
