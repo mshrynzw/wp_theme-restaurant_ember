@@ -99,13 +99,14 @@ require 順: `helpers → nav-menus → enqueue → customizer → menu → staf
 
 | 関数 | フック | 役割 |
 |---|---|---|
-| `ember_setup_pages_on_switch()` | `after_switch_theme` | Home / News / About 固定ページ作成、表示設定、テンプレ割当、rewrite flush |
+| `ember_setup_pages_on_switch()` | `after_switch_theme` | Home / お知らせ / お店について 固定ページ作成、表示設定、テンプレ割当、rewrite flush |
+| `ember_maybe_relocalize_setup_page_titles()` | `init` | 既存の英語タイトル（About / News）を日本語へ一度だけ差し替え |
 | `ember_ensure_about_template()` | - | `about` に `page-about.php` を割当 |
 
-作成する固定ページ（案）:
+作成する固定ページ:
 
 | タイトル | スラッグ | 用途 |
 |---|---|---|
 | Home | `home` | フロントページ |
-| News | `news` | 投稿ページ |
-| About | `about` | お店について（`page-about.php`） |
+| お知らせ | `news` | 投稿ページ（旧タイトル `News` は自動差し替え） |
+| お店について | `about` | お店について（`page-about.php`。旧タイトル `About` は自動差し替え） |
