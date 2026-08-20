@@ -6,11 +6,6 @@
  */
 
 defined( 'ABSPATH' ) || exit;
-
-$site_name = (string) get_bloginfo( 'name', 'display' );
-if ( '' === $site_name ) {
-	$site_name = 'EMBER';
-}
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -26,9 +21,7 @@ if ( '' === $site_name ) {
 
 <header class="site-header" id="siteHeader" role="banner">
 	<div class="site-header__inner max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between h-site-header">
-		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="f-logo text-2xl tracking-[0.18em] text-paper">
-			<?php echo esc_html( $site_name ); ?>
-		</a>
+		<?php ember_render_site_logo( array( 'variant' => 'header' ) ); ?>
 
 		<nav class="hidden lg:flex items-center gap-10" aria-label="<?php esc_attr_e( 'メインメニュー', 'restaurant-ember' ); ?>">
 			<?php get_template_part( 'template-parts/header-nav' ); ?>

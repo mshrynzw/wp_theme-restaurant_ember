@@ -159,6 +159,132 @@ function ember_get_image_attrs( $attachment_id, $default_url, $default_alt ) {
 }
 
 /**
+ * カスタムロゴの推奨サイズ（カスタマイザー表示・add_theme_support で共用）。
+ *
+ * @return array{width: int, height: int}
+ */
+function ember_get_custom_logo_recommended_size() {
+	return array(
+		'width'  => 100,
+		'height' => 32,
+	);
+}
+
+/**
+ * カスタマイザー「ロゴ」コントロールのラベル文言。
+ *
+ * @return string
+ */
+function ember_get_custom_logo_label() {
+	$size = ember_get_custom_logo_recommended_size();
+
+	return sprintf(
+		/* translators: 1: recommended width in px, 2: recommended height in px */
+		__( 'ロゴ（サイズ：%1$dpx × %2$dpx 推奨）', 'restaurant-ember' ),
+		$size['width'],
+		$size['height']
+	);
+}
+
+/**
+ * カスタマイザー「ロゴ」コントロールの説明文。
+ *
+ * @return string
+ */
+function ember_get_custom_logo_description() {
+	return __( '背景透明の WebP または PNG を推奨します。ロゴを設定した場合、ヘッダーとフッターのサイト名は画像に置き換わります。', 'restaurant-ember' );
+}
+
+/**
+ * サイトロゴの HTML を組み立てる（テスト可能な純粋ロジック）。
+ *
+ * @param array{site_name?: string, home_url?: string, image_html?: string} $context 表示コンテキスト。
+ * @param array{variant?: string, link?: bool, wrapper_class?: string}      $args    表示オプション。
+ * @return string
+ */
+function ember_build_site_logo_html( array $context, array $args = array() ) {
+	$site_name  = (string) ( $context['site_name'] ?? '' );
+	$home_url   = (string) ( $context['home_url'] ?? '/' );
+	$image_html = (string) ( $context['image_html'] ?? '' );
+
+	if ( '' === $site_name ) {
+		$site_name = 'EMBER';
+	}
+
+	$variant       = isset( $args['variant'] ) ? (string) $args['variant'] : 'header';
+	$wrapper_class = isset( $args['wrapper_class'] ) && '' !== (string) $args['wrapper_class']
+		? (string) $args['wrapper_class']
+		: ( 'footer' === $variant
+			? 'f-logo text-2xl tracking-[0.18em] text-paper mb-4'
+			: 'f-logo text-2xl tracking-[0.18em] text-paper' );
+	$link = array_key_exists( 'link', $args )
+		? (bool) $args['link']
+		: ( 'header' === $variant );
+
+	$inner_html = '' !== trim( $image_html ) ? $image_html : esc_html( $site_name );
+
+	if ( $link ) {
+		$aria_label = sprintf(
+			/* translators: %s: site name */
+			__( '%s トップへ', 'restaurant-ember' ),
+			$site_name
+		);
+
+		return sprintf(
+			'<a href="%1$s" class="%2$s" aria-label="%3$s">%4$s</a>',
+			esc_url( $home_url ),
+			esc_attr( $wrapper_class ),
+			esc_attr( $aria_label ),
+			$inner_html
+		);
+	}
+
+	return sprintf(
+		'<p class="%1$s">%2$s</p>',
+		esc_attr( $wrapper_class ),
+		$inner_html
+	);
+}
+
+/**
+ * ヘッダー / フッター向けにサイトロゴを出力する。
+ *
+ * @param array{variant?: string, link?: bool, wrapper_class?: string, image_class?: string} $args 表示オプション。
+ */
+function ember_render_site_logo( array $args = array() ) {
+	$site_name   = (string) get_bloginfo( 'name', 'display' );
+	$image_html  = '';
+	$image_class = isset( $args['image_class'] ) && '' !== (string) $args['image_class']
+		? (string) $args['image_class']
+		: 'site-logo-image';
+	$image_alt = '' === $site_name ? 'EMBER' : $site_name;
+
+	if ( function_exists( 'has_custom_logo' ) && has_custom_logo() ) {
+		$logo_id = (int) get_theme_mod( 'custom_logo' );
+		if ( $logo_id > 0 ) {
+			$image_html = wp_get_attachment_image(
+				$logo_id,
+				'full',
+				false,
+				array(
+					'class' => $image_class,
+					'alt'   => $image_alt,
+				)
+			);
+		}
+	}
+
+	$context = array(
+		'site_name'  => $site_name,
+		'home_url'   => (string) home_url( '/' ),
+		'image_html' => is_string( $image_html ) ? $image_html : '',
+	);
+
+	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- ember_build_site_logo_html() escapes.
+	echo ember_build_site_logo_html( $context, $args );
+}
+
+/**
  * 電話番号を tel: リンク用に正規化（数字と + のみ残す）。
  *
  * @param string $raw 元の電話番号。

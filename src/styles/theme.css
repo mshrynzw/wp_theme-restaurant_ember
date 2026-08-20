@@ -43,6 +43,13 @@
     font-family: var(--font-logo);
   }
 
+  .f-logo .site-logo-image {
+    display: block;
+    width: 100px;
+    height: 32px;
+    object-fit: contain;
+  }
+
   .sr-only {
     position: absolute;
     width: 1px;

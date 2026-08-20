@@ -22,7 +22,7 @@
 ### `header.php`
 
 - `<head>`: `wp_head()` のみ（`<script>` / `<link>` 直書きなし）
-- ロゴ: サイト名（`Cinzel` / `.f-logo`）
+- ロゴ: 未設定時はサイト名（`Cinzel` / `.f-logo`）。`custom_logo` 設定時は画像（幅 100px × 高さ 32px 推奨、`.site-logo-image`）に差し替え。`ember_render_site_logo( array( 'variant' => 'header' ) )`
 - グローバルナビ: `ember_render_primary_nav()`（外観 > メニューの `primary`。未割り当て時は固定4項目）
 - ヘッダー検索フォーム: `role="search"`、`action` は `home_url( '/' )`、`name="s"`
 - ご予約ボタン: `data-open-reserve`
@@ -42,6 +42,7 @@
 
 ### `footer.php`
 
+- ロゴ: ヘッダーと同じ `ember_render_site_logo( array( 'variant' => 'footer' ) )`（リンクなしの `<p>`）
 - 店舗情報・SNS・フッターナビ（`ember_render_footer_nav()`。`footer` 未割り当てなら `primary`）
 - 予約モーダル / NEWS 詳細モーダル / MENU 詳細モーダルを 1 回だけ読み込み
 - `wp_footer()`

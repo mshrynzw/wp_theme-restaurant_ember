@@ -41,6 +41,10 @@ require 順: `helpers → nav-menus → enqueue → customizer → menu → staf
 | `ember_get_reserve_links()` | 空でない予約リンク |
 | `ember_text_with_breaks( $raw )` | `nl2br( esc_html() )` |
 | `ember_get_search_query_args( $keyword, $type, $cat, $tag, $paged )` | 検索 `WP_Query` 引数。該当が空でも cat は `menu_category` と `category` を OR |
+| `ember_get_custom_logo_recommended_size()` | `{ width: 100, height: 32 }` |
+| `ember_get_custom_logo_label()` / `ember_get_custom_logo_description()` | カスタマイザー「ロゴ」文言 |
+| `ember_build_site_logo_html( $context, $args )` | ロゴ HTML（画像があればサイト名テキストを置換） |
+| `ember_render_site_logo( $args )` | `has_custom_logo()` なら画像、なければサイト名 |
 
 ## 6.4 ナビメニュー（`inc/nav-menus.php`）
 
@@ -59,6 +63,7 @@ require 順: `helpers → nav-menus → enqueue → customizer → menu → staf
 | 関数 | 役割 |
 |---|---|
 | `ember_customize_register( $wp_customize )` | セクション・設定登録 |
+| `ember_customize_site_identity_logo( $wp_customize )` | 標準ロゴコントロールのラベル・説明 |
 | `ember_customize_add( ... )` | setting+control 一括登録ヘルパー |
 | `ember_get_hero_image_attrs()` | hero 画像 |
 

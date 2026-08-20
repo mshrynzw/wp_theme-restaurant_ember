@@ -91,6 +91,7 @@ ready(() => {
 
 - `--line: rgba(242, 231, 216, 0.1)` は通常の CSS 変数として残す。
 - `.btn-ember` / `.menu-card` / `.reveal` / `.site-header` 等は `@layer components` に UI 参照から移植。
+- `.f-logo .site-logo-image` は幅 100px × 高さ 32px（`object-fit: contain`）。ロゴ未設定時はサイト名テキスト。
 
 ## 5.5 Google Fonts
 

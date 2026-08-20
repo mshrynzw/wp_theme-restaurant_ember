@@ -14,7 +14,7 @@
 
 | セクション ID | タイトル | priority |
 |---|---|---|
-| （標準）`title_tagline` | サイトのタイトル=店名 / キャッチフレーズ | - |
+| （標準）`title_tagline` | サイトのタイトル=店名 / キャッチフレーズ / ロゴ | - |
 | `ember_hero` | はじめにページ | 35 |
 | `ember_about` | お店についてページ | 36 |
 | `ember_shop` | 店舗情報 | 37 |
@@ -24,6 +24,18 @@
 | `ember_menu_archive` | お品書きページ見出し（任意） | 41 |
 
 ## 3.3 設定一覧
+
+### サイト基本情報（標準 `title_tagline`）
+
+WordPress 標準のサイトタイトル（店名）・キャッチフレーズに加え、`custom-logo` テーマサポートでロゴ画像を扱う。
+
+| 設定キー | type | sanitize | デフォルト（要約） |
+|---|---|---|---|
+| `custom_logo` | cropped image（WP 標準） | コア | 未設定。推奨は背景透明・幅 100px × 高さ 32px の WebP または PNG |
+
+- 未設定時はヘッダー・フッターにサイト名テキスト（`Cinzel` / `.f-logo`）を表示する。
+- 設定時はサイト名テキストの代わりに画像（`.site-logo-image`）を表示する。
+- カスタマイザーのラベル・説明は `ember_customize_site_identity_logo()` で上書きする。
 
 ### ヒーロー（`ember_hero`）
 
@@ -130,5 +142,10 @@ UI 参照の予約モーダルは複数導線（電話ボタンは出さず、�
 | `ember_get_sns_links()` | 空でない SNS のみの配列 |
 | `ember_get_reserve_links()` | 空でない予約導線の配列（アイコン・全幅フラグ付き） |
 | `ember_get_reserve_icon_url( $filename )` | 予約ボタン用ロゴ URL |
+| `ember_get_custom_logo_recommended_size()` | ロゴ推奨サイズ（100×32） |
+| `ember_get_custom_logo_label()` | カスタマイザー「ロゴ」ラベル |
+| `ember_get_custom_logo_description()` | カスタマイザー「ロゴ」説明 |
+| `ember_build_site_logo_html( $context, $args )` | ヘッダー / フッターのロゴ HTML |
+| `ember_render_site_logo( $args )` | ロゴ（未設定時はサイト名）を出力 |
 | `ember_sanitize_noren_duration( $value, $fallback )` | 暖簾アニメ秒数を 0.5〜10 にクランプ |
 | `ember_get_noren_duration_style( $strip_key, $mark_key )` | 1 枚の暖簾用インライン CSS 変数 |

@@ -22,11 +22,12 @@ function ember_setup() {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'automatic-feed-links' );
+	$logo_size = ember_get_custom_logo_recommended_size();
 	add_theme_support(
 		'custom-logo',
 		array(
-			'height'      => 48,
-			'width'       => 200,
+			'height'      => $logo_size['height'],
+			'width'       => $logo_size['width'],
 			'flex-height' => true,
 			'flex-width'  => true,
 		)

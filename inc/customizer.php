@@ -553,6 +553,22 @@ function ember_customize_register( $wp_customize ) {
 add_action( 'customize_register', 'ember_customize_register' );
 
 /**
+ * サイト基本情報のカスタムロゴコントロール文言を調整する。
+ *
+ * @param WP_Customize_Manager $wp_customize Manager。
+ */
+function ember_customize_site_identity_logo( $wp_customize ) {
+	$control = $wp_customize->get_control( 'custom_logo' );
+	if ( ! $control ) {
+		return;
+	}
+
+	$control->label       = ember_get_custom_logo_label();
+	$control->description = ember_get_custom_logo_description();
+}
+add_action( 'customize_register', 'ember_customize_site_identity_logo', 20 );
+
+/**
  * 設定 + コントロールを一括登録するヘルパー。
  *
  * @param WP_Customize_Manager $wp_customize Manager。

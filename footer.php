@@ -7,7 +7,6 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$site_name  = (string) get_bloginfo( 'name', 'display' );
 $copyright  = (string) ember_get_theme_mod( 'ember_footer_copyright' );
 $address    = (string) ember_get_theme_mod( 'ember_shop_address' );
 $phone      = (string) ember_get_theme_mod( 'ember_shop_phone' );
@@ -22,7 +21,7 @@ $tel_href   = ember_normalize_tel( $phone );
 <footer class="site-footer px-5 md:px-8 py-16 md:py-20 border-t border-[color:var(--line)]" aria-label="<?php esc_attr_e( 'フッター', 'restaurant-ember' ); ?>">
 	<div class="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
 		<div>
-			<p class="f-logo text-2xl tracking-[0.18em] text-paper mb-4"><?php echo esc_html( $site_name ? $site_name : 'EMBER' ); ?></p>
+			<?php ember_render_site_logo( array( 'variant' => 'footer' ) ); ?>
 			<?php if ( ! empty( $sns_links ) ) : ?>
 				<div class="flex items-center gap-2.5 mt-5">
 					<?php foreach ( $sns_links as $sns ) : ?>
