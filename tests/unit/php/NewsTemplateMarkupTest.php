@@ -45,4 +45,14 @@ final class NewsTemplateMarkupTest extends TestCase {
 		self::assertStringContainsString( 'data-news-url', $contents );
 		self::assertDoesNotMatchRegularExpression( '/class="btn-outline[^"]*"[^>]*data-news-open/', $contents );
 	}
+
+	public function test_single_loops_post_tags_as_pills(): void {
+		$path     = dirname( __DIR__, 3 ) . '/single.php';
+		$contents = file_get_contents( $path );
+
+		self::assertNotFalse( $contents );
+		self::assertStringContainsString( 'get_the_tags()', $contents );
+		self::assertStringContainsString( 'foreach ( $tags as $tag )', $contents );
+		self::assertStringContainsString( '<span class="hash-pill">#<?php echo esc_html( $tag->name ); ?></span>', $contents );
+	}
 }

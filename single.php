@@ -30,15 +30,28 @@ if ( ! is_string( $news_url ) || '' === $news_url ) {
 		the_post();
 		$pills = ember_get_news_category_pills( (int) get_the_ID() );
 		$thumb = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+		$tags  = get_the_tags();
 		?>
 		<article <?php post_class( 'px-5 md:px-8 pt-8 pb-20 md:pb-28' ); ?>>
 			<div class="max-w-3xl mx-auto">
 				<p class="text-xs text-paper-dim mb-3"><?php echo esc_html( get_the_date( 'Y.m.d' ) ); ?></p>
 				<h1 class="f-display text-3xl md:text-4xl text-paper mb-4"><?php the_title(); ?></h1>
-				<div class="flex flex-wrap gap-1.5 mb-8">
+				<div class="flex flex-wrap items-center gap-2 mb-8">
 					<?php foreach ( $pills as $pill ) : ?>
 						<span class="cat-pill <?php echo esc_attr( $pill['class'] ); ?>"><?php echo esc_html( $pill['name'] ); ?></span>
 					<?php endforeach; ?>
+					<?php
+					if ( is_array( $tags ) ) :
+						foreach ( $tags as $tag ) :
+							if ( ! $tag instanceof WP_Term ) {
+								continue;
+							}
+							?>
+							<span class="hash-pill">#<?php echo esc_html( $tag->name ); ?></span>
+							<?php
+						endforeach;
+					endif;
+					?>
 				</div>
 
 				<?php if ( is_string( $thumb ) && '' !== $thumb ) : ?>
