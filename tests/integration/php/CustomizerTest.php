@@ -43,6 +43,34 @@ class CustomizerTest extends WP_UnitTestCase {
 		self::assertSame( 'ember_hero', $control->section );
 	}
 
+	public function test_about_teaser_lead_and_body_controls_live_on_hero_section(): void {
+		require_once ABSPATH . WPINC . '/class-wp-customize-manager.php';
+		$wp_customize = new WP_Customize_Manager();
+		$wp_customize->wp_loaded();
+
+		$lead = $wp_customize->get_setting( 'ember_about_lead' );
+		self::assertNotNull( $lead );
+		self::assertSame( ember_default( 'ember_about_lead' ), $lead->default );
+		self::assertSame( 'sanitize_textarea_field', $lead->sanitize_callback );
+		$lead_control = $wp_customize->get_control( 'ember_about_lead' );
+		self::assertNotNull( $lead_control );
+		self::assertSame( 'ember_hero', $lead_control->section );
+		self::assertSame( 'textarea', $lead_control->type );
+
+		$body = $wp_customize->get_setting( 'ember_about_body' );
+		self::assertNotNull( $body );
+		self::assertSame( ember_default( 'ember_about_body' ), $body->default );
+		self::assertSame( 'sanitize_textarea_field', $body->sanitize_callback );
+		$body_control = $wp_customize->get_control( 'ember_about_body' );
+		self::assertNotNull( $body_control );
+		self::assertSame( 'ember_hero', $body_control->section );
+		self::assertSame( 'textarea', $body_control->type );
+
+		$title_control = $wp_customize->get_control( 'ember_about_title' );
+		self::assertNotNull( $title_control );
+		self::assertSame( 'ember_about', $title_control->section );
+	}
+
 	public function test_customizer_registers_about_gallery_owner_history_and_concept(): void {
 		require_once ABSPATH . WPINC . '/class-wp-customize-manager.php';
 		$wp_customize = new WP_Customize_Manager();

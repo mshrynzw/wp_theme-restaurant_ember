@@ -120,6 +120,28 @@ function ember_customize_register( $wp_customize ) {
 		'ember_shop_noren_after_menu_mark_duration',
 		__( 'おすすめ下の暖簾・文字が消える速さ（秒）デフォルト：3.0', 'restaurant-ember' )
 	);
+	ember_customize_add(
+		$wp_customize,
+		'ember_hero',
+		'ember_about_lead',
+		array(
+			'default'  => ember_default( 'ember_about_lead' ),
+			'label'    => __( '「お店について」のリード文', 'restaurant-ember' ),
+			'type'     => 'textarea',
+			'sanitize' => 'sanitize_textarea_field',
+		)
+	);
+	ember_customize_add(
+		$wp_customize,
+		'ember_hero',
+		'ember_about_body',
+		array(
+			'default'  => ember_default( 'ember_about_body' ),
+			'label'    => __( '「お店について」の本文（改行可・空行で段落）', 'restaurant-ember' ),
+			'type'     => 'textarea',
+			'sanitize' => 'sanitize_textarea_field',
+		)
+	);
 
 	/* -----------------------------------------------------------------
 	 * Section: お店についてページ
@@ -145,18 +167,6 @@ function ember_customize_register( $wp_customize ) {
 			'label'    => __( '見出し', 'restaurant-ember' ),
 			'type'     => 'text',
 			'sanitize' => 'sanitize_text_field',
-		),
-		'ember_about_lead'                    => array(
-			'default'  => ember_default( 'ember_about_lead' ),
-			'label'    => __( 'リード文（トップ抜粋用）', 'restaurant-ember' ),
-			'type'     => 'textarea',
-			'sanitize' => 'sanitize_textarea_field',
-		),
-		'ember_about_body'                    => array(
-			'default'  => ember_default( 'ember_about_body' ),
-			'label'    => __( '本文（トップ抜粋・改行可・空行で段落）', 'restaurant-ember' ),
-			'type'     => 'textarea',
-			'sanitize' => 'sanitize_textarea_field',
 		),
 		'ember_about_owner_label'             => array(
 			'default'  => ember_default( 'ember_about_owner_label' ),

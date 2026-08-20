@@ -40,6 +40,8 @@
 | `ember_shop_noren_mark_after_menu` | text | `sanitize_text_field` | `今 宵 も`（おすすめ下の暖簾） |
 | `ember_shop_noren_after_menu_strip_duration` | number | `ember_sanitize_noren_duration_setting` | `4.5`（おすすめ下・布） |
 | `ember_shop_noren_after_menu_mark_duration` | number | `ember_sanitize_noren_duration_setting` | `3`（おすすめ下・文字） |
+| `ember_about_lead` | textarea | `sanitize_textarea_field` | 「お店について」のリード文（キーは互換のため `ember_about_*`） |
+| `ember_about_body` | textarea | `sanitize_textarea_field` | 「お店について」の本文（改行可・空行で段落） |
 
 ### お店について（`ember_about`）
 
@@ -47,8 +49,6 @@
 |---|---|---|---|
 | `ember_about_eyebrow` | text | `sanitize_text_field` | `ABOUT` |
 | `ember_about_title` | text | `sanitize_text_field` | `お店について` |
-| `ember_about_lead` | textarea | `sanitize_textarea_field` | リード文（トップ抜粋） |
-| `ember_about_body` | textarea | `sanitize_textarea_field` | 本文（トップ抜粋） |
 | `ember_about_gallery_0`〜`4` | media | `absint` | `0`（未設定 → `images/about_0N.webp`） |
 | `ember_about_image` | media | `absint` | `0`（互換・ギャラリー中央のフォールバック） |
 | `ember_about_owner_label` | text | `sanitize_text_field` | `オーナー` |

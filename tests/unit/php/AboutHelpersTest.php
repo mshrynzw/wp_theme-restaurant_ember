@@ -83,4 +83,12 @@ final class AboutHelpersTest extends TestCase {
 		self::assertStringStartsWith('https://www.google.com/maps/search/?api=1&query=', $url);
 		self::assertStringContainsString(rawurlencode('東京都新宿区◯◯町3丁目8-1'), $url);
 	}
+
+	public function test_about_teaser_lead_and_body_keep_theme_mod_keys(): void {
+		set_theme_mod('ember_about_lead', 'FRONT LEAD');
+		set_theme_mod('ember_about_body', "para1\n\npara2");
+
+		self::assertSame('FRONT LEAD', ember_get_theme_mod('ember_about_lead'));
+		self::assertSame("para1\n\npara2", ember_get_theme_mod('ember_about_body'));
+	}
 }
