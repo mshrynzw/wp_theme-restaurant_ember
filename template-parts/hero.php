@@ -88,7 +88,25 @@ if ( ! is_string( $news_url ) || '' === $news_url ) {
 					if ( ! is_string( $thumb ) || '' === $thumb ) {
 						$thumb = get_theme_file_uri( '/images/news-default.webp' );
 					}
-					$pills = ember_get_news_category_pills( (int) $latest_post->ID );
+					$pills       = ember_get_news_category_pills( (int) $latest_post->ID );
+					$cat_names   = array_column( $pills, 'name' );
+					$cat_classes = array_column( $pills, 'class' );
+					$tags        = get_the_tags( $latest_post->ID );
+					$tag_names   = array();
+					if ( is_array( $tags ) ) {
+						foreach ( $tags as $tag ) {
+							if ( $tag instanceof WP_Term ) {
+								$tag_names[] = $tag->name;
+							}
+						}
+					}
+					$excerpt   = has_excerpt( $latest_post ) ? get_the_excerpt( $latest_post ) : wp_trim_words( wp_strip_all_tags( $latest_post->post_content ), 50, '…' );
+					$permalink = get_permalink( $latest_post );
+					$permalink = is_string( $permalink ) ? $permalink : '';
+					$title     = get_the_title( $latest_post );
+					$author    = get_the_author_meta( 'display_name', (int) $latest_post->post_author );
+					$created   = ember_format_news_datetime( (int) $latest_post->ID, 'created' );
+					$updated   = ember_format_news_datetime( (int) $latest_post->ID, 'modified' );
 					?>
 					<div class="notice-card rounded-2xl p-6 md:p-7">
 						<p class="f-display text-lg text-gold mb-5"><?php esc_html_e( '新着のお知らせ', 'restaurant-ember' ); ?></p>
@@ -97,7 +115,20 @@ if ( ! is_string( $news_url ) || '' === $news_url ) {
 						</div>
 						<p class="text-xs text-paper-dim tracking-wide mb-2"><?php echo esc_html( get_the_date( 'Y.m.d（D）H:i', $latest_post ) ); ?></p>
 						<p class="f-display text-xl text-paper mb-3">
-							<a href="<?php echo esc_url( get_permalink( $latest_post ) ); ?>"><?php echo esc_html( get_the_title( $latest_post ) ); ?></a>
+							<a
+								href="<?php echo esc_url( $permalink ); ?>"
+								data-news-open
+								data-news-title="<?php echo esc_attr( $title ); ?>"
+								data-news-cat="<?php echo esc_attr( implode( ',', $cat_names ) ); ?>"
+								data-news-cat-class="<?php echo esc_attr( implode( ',', $cat_classes ) ); ?>"
+								data-news-desc="<?php echo esc_attr( $excerpt ); ?>"
+								data-news-img="<?php echo esc_url( $thumb ); ?>"
+								data-news-tags="<?php echo esc_attr( implode( ',', $tag_names ) ); ?>"
+								data-news-created="<?php echo esc_attr( $created ); ?>"
+								data-news-updated="<?php echo esc_attr( $updated ); ?>"
+								data-news-author="<?php echo esc_attr( $author ); ?>"
+								data-news-url="<?php echo esc_url( $permalink ); ?>"
+							><?php echo esc_html( $title ); ?></a>
 						</p>
 						<div class="flex flex-wrap gap-1.5">
 							<?php foreach ( $pills as $pill ) : ?>

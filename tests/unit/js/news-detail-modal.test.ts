@@ -60,4 +60,52 @@ describe('initNewsDetailModal', () => {
     document.querySelector<HTMLElement>('[data-news-close]')?.click();
     expect(document.querySelector('[data-news-modal]')?.classList.contains('open')).toBe(false);
   });
+
+  it('opens from a title anchor and ignores the news list link', () => {
+    document.body.innerHTML = `
+      <a
+        href="/july-holiday/"
+        data-news-open
+        data-news-title="7月の休業日"
+        data-news-cat="お知らせ"
+        data-news-cat-class="cat-news"
+        data-news-desc="休業のお知らせです。"
+        data-news-img="/news.webp"
+        data-news-tags="休業日"
+        data-news-created="2026年08月10日 13:13"
+        data-news-updated="2026年08月19日 11:13"
+        data-news-author="高橋 隼人"
+        data-news-url="/july-holiday/"
+      >7月の休業日</a>
+      <a href="#news-list" class="btn-outline">お知らせ一覧</a>
+      <div data-news-modal>
+        <h3 data-news-modal-title></h3>
+        <span data-news-modal-created></span>
+        <span data-news-modal-updated></span>
+        <span data-news-modal-author></span>
+        <span data-news-modal-cats></span>
+        <span data-news-modal-tags></span>
+        <p data-news-modal-desc></p>
+        <img data-news-modal-img alt="" />
+        <a data-news-modal-link href="#"></a>
+        <button type="button" data-news-close>close</button>
+      </div>
+    `;
+
+    initNewsDetailModal();
+    const titleLink = document.querySelector<HTMLAnchorElement>('[data-news-open]');
+    const titleClick = new MouseEvent('click', { bubbles: true, cancelable: true });
+    titleLink?.dispatchEvent(titleClick);
+    expect(titleClick.defaultPrevented).toBe(true);
+    expect(document.querySelector('[data-news-modal]')?.classList.contains('open')).toBe(true);
+    expect(document.querySelector('[data-news-modal-title]')?.textContent).toBe('7月の休業日');
+
+    document.querySelector<HTMLElement>('[data-news-close]')?.click();
+    expect(document.querySelector('[data-news-modal]')?.classList.contains('open')).toBe(false);
+
+    const listClick = new MouseEvent('click', { bubbles: true, cancelable: true });
+    document.querySelector<HTMLAnchorElement>('.btn-outline')?.dispatchEvent(listClick);
+    expect(listClick.defaultPrevented).toBe(false);
+    expect(document.querySelector('[data-news-modal]')?.classList.contains('open')).toBe(false);
+  });
 });

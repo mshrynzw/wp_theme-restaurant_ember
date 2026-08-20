@@ -33,4 +33,16 @@ final class NewsTemplateMarkupTest extends TestCase {
 		self::assertStringContainsString( 'foreach ( $pills as $pill )', $contents );
 		self::assertStringNotContainsString( '$cats[0]', $contents );
 	}
+
+	public function test_hero_latest_title_opens_news_modal(): void {
+		$path     = dirname( __DIR__, 3 ) . '/template-parts/hero.php';
+		$contents = file_get_contents( $path );
+
+		self::assertNotFalse( $contents );
+		self::assertStringContainsString( 'data-news-open', $contents );
+		self::assertStringContainsString( 'data-news-title', $contents );
+		self::assertStringContainsString( 'data-news-desc', $contents );
+		self::assertStringContainsString( 'data-news-url', $contents );
+		self::assertDoesNotMatchRegularExpression( '/class="btn-outline[^"]*"[^>]*data-news-open/', $contents );
+	}
 }
