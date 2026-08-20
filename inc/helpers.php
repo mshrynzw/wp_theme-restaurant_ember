@@ -490,6 +490,70 @@ function ember_get_reserve_icon_url( $filename ) {
 }
 
 /**
+ * 検索結果用 WP_Query 引数を組み立てる。
+ *
+ * 該当（type）が空のときもカテゴリーを効かせる。お品書きは menu_category、
+ * お知らせは category。両方を対象にするときは OR で見る。
+ *
+ * @param string $keyword 検索キーワード。
+ * @param string $type    投稿タイプフィルタ（'' / menu / post）。
+ * @param string $cat     カテゴリスラッグ。
+ * @param string $tag     タグスラッグ。
+ * @param int    $paged   ページ番号。
+ * @return array<string, mixed>
+ */
+function ember_get_search_query_args( $keyword, $type = '', $cat = '', $tag = '', $paged = 1 ) {
+	$keyword = (string) $keyword;
+	$type    = (string) $type;
+	$cat     = (string) $cat;
+	$tag     = (string) $tag;
+	$paged   = max( 1, (int) $paged );
+
+	$query_args = array(
+		'post_status'    => 'publish',
+		's'              => $keyword,
+		'posts_per_page' => 10,
+		'paged'          => $paged,
+	);
+
+	if ( 'menu' === $type ) {
+		$query_args['post_type'] = 'menu_item';
+		$cat_taxonomies          = array( 'menu_category' );
+	} elseif ( 'post' === $type ) {
+		$query_args['post_type'] = 'post';
+		$cat_taxonomies          = array( 'category' );
+	} else {
+		$query_args['post_type'] = array( 'post', 'menu_item' );
+		$cat_taxonomies          = array( 'menu_category', 'category' );
+	}
+
+	if ( '' !== $cat ) {
+		$clauses = array();
+		foreach ( $cat_taxonomies as $taxonomy ) {
+			$clauses[] = array(
+				'taxonomy' => $taxonomy,
+				'field'    => 'slug',
+				'terms'    => $cat,
+			);
+		}
+		if ( count( $clauses ) > 1 ) {
+			$query_args['tax_query'] = array_merge( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+				array( 'relation' => 'OR' ),
+				$clauses
+			);
+		} else {
+			$query_args['tax_query'] = $clauses; // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+		}
+	}
+
+	if ( '' !== $tag ) {
+		$query_args['tag'] = $tag;
+	}
+
+	return $query_args;
+}
+
+/**
  * お知らせカテゴリの pill クラス（UI 参照の cat-news / cat-menu / cat-blog / cat-event）。
  *
  * @param WP_Term|null $term          カテゴリ。

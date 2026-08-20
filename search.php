@@ -24,38 +24,15 @@ $menu_cats = ember_get_menu_categories_sorted();
 $post_cats = get_categories( array( 'hide_empty' => true ) );
 $all_tags  = get_tags( array( 'hide_empty' => true ) );
 
-$query_args = array(
-	'post_status'    => 'publish',
-	's'              => $keyword,
-	'posts_per_page' => 10,
-	'paged'          => max( 1, (int) get_query_var( 'paged' ) ),
+$search_query = new WP_Query(
+	ember_get_search_query_args(
+		$keyword,
+		$type,
+		$cat,
+		$tag,
+		max( 1, (int) get_query_var( 'paged' ) )
+	)
 );
-
-if ( 'menu' === $type ) {
-	$query_args['post_type'] = 'menu_item';
-	if ( '' !== $cat ) {
-		$query_args['tax_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
-			array(
-				'taxonomy' => 'menu_category',
-				'field'    => 'slug',
-				'terms'    => $cat,
-			),
-		);
-	}
-} elseif ( 'post' === $type ) {
-	$query_args['post_type'] = 'post';
-	if ( '' !== $cat ) {
-		$query_args['category_name'] = $cat;
-	}
-} else {
-	$query_args['post_type'] = array( 'post', 'menu_item' );
-}
-
-if ( '' !== $tag ) {
-	$query_args['tag'] = $tag;
-}
-
-$search_query = new WP_Query( $query_args );
 ?>
 <main id="main" class="site-main">
 	<div class="breadcrumb px-5 md:px-8">

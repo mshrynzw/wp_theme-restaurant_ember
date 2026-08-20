@@ -39,5 +39,6 @@ final class TagHashPrefixMarkupTest extends TestCase {
 		self::assertSame( 1, preg_match( '/id="catChips">(.*?)<\/div>/s', $contents, $cat_block ) );
 		self::assertStringNotContainsString( '#<?php echo esc_html( $term->name ); ?>', $cat_block[1] );
 		self::assertStringContainsString( '<?php echo esc_html( $term->name ); ?>', $cat_block[1] );
+		self::assertStringContainsString( 'ember_get_search_query_args(', $contents );
 	}
 }

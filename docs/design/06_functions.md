@@ -40,6 +40,7 @@ require 順: `helpers → nav-menus → enqueue → customizer → menu → staf
 | `ember_get_sns_links()` | 空でない店舗 SNS リンク |
 | `ember_get_reserve_links()` | 空でない予約リンク |
 | `ember_text_with_breaks( $raw )` | `nl2br( esc_html() )` |
+| `ember_get_search_query_args( $keyword, $type, $cat, $tag, $paged )` | 検索 `WP_Query` 引数。該当が空でも cat は `menu_category` と `category` を OR |
 
 ## 6.4 ナビメニュー（`inc/nav-menus.php`）
 
