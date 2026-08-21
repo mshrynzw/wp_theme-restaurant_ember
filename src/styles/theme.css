@@ -18,7 +18,7 @@
 }
 
 :root {
-  --line: rgba(242, 231, 216, 0.1);
+  --line: color-mix(in srgb, var(--color-paper) 10%, transparent);
   --noren-strip-duration: 4.5s;
   --noren-mark-duration: 3s;
 }
@@ -71,12 +71,12 @@
     background-image:
       radial-gradient(
         circle at 50% 0%,
-        rgba(226, 87, 31, 0.07),
+        color-mix(in srgb, var(--color-ember) 7%, transparent),
         transparent 55%
       ),
       radial-gradient(
         circle at 85% 90%,
-        rgba(199, 154, 63, 0.06),
+        color-mix(in srgb, var(--color-gold) 6%, transparent),
         transparent 45%
       );
   }
@@ -102,7 +102,7 @@
   }
 
   .site-header.scrolled {
-    background-color: rgba(18, 14, 12, 0.88);
+    background-color: color-mix(in srgb, var(--color-bg-void) 88%, transparent);
     backdrop-filter: blur(10px);
     border-color: var(--line);
   }
@@ -157,7 +157,7 @@
     padding: 0 0.25rem 0 0.85rem;
     border: 1px solid var(--line);
     border-radius: 999px;
-    background: rgba(18, 14, 12, 0.4);
+    background: color-mix(in srgb, var(--color-bg-void) 40%, transparent);
     transition: border-color 0.3s ease;
   }
 
@@ -223,14 +223,14 @@
       var(--color-ember),
       var(--color-ember-deep)
     );
-    color: #fff6ec;
+    color: var(--color-paper);
     font-size: 0.9rem;
     letter-spacing: 0.06em;
     padding: 0.85rem 1.9rem;
     border-radius: 999px;
     box-shadow:
-      0 8px 24px -6px rgba(226, 87, 31, 0.55),
-      0 0 0 1px rgba(255, 180, 120, 0.15) inset;
+      0 8px 24px -6px color-mix(in srgb, var(--color-ember) 55%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--color-paper) 15%, transparent) inset;
     transition:
       transform 0.35s ease,
       box-shadow 0.35s ease;
@@ -239,8 +239,8 @@
   .btn-ember:hover {
     transform: translateY(-2px);
     box-shadow:
-      0 12px 32px -6px rgba(226, 87, 31, 0.75),
-      0 0 0 1px rgba(255, 180, 120, 0.25) inset;
+      0 12px 32px -6px color-mix(in srgb, var(--color-ember) 75%, transparent),
+      0 0 0 1px color-mix(in srgb, var(--color-paper) 25%, transparent) inset;
   }
 
   .btn-outline {
@@ -248,7 +248,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border: 1px solid rgba(242, 231, 216, 0.28);
+    border: 1px solid color-mix(in srgb, var(--color-paper) 28%, transparent);
     color: var(--color-paper);
     font-size: 0.85rem;
     letter-spacing: 0.05em;
@@ -261,7 +261,7 @@
 
   .btn-outline:hover {
     border-color: var(--color-gold);
-    background-color: rgba(199, 154, 63, 0.08);
+    background-color: color-mix(in srgb, var(--color-gold) 8%, transparent);
   }
 
   .eyebrow {
@@ -300,28 +300,28 @@
     background:
       linear-gradient(
         180deg,
-        rgba(18, 14, 12, 0.72) 0%,
-        rgba(18, 14, 12, 0.55) 45%,
-        rgba(18, 14, 12, 0.88) 100%
+        color-mix(in srgb, var(--color-bg-void) 72%, transparent) 0%,
+        color-mix(in srgb, var(--color-bg-void) 55%, transparent) 45%,
+        color-mix(in srgb, var(--color-bg-void) 88%, transparent) 100%
       ),
-      linear-gradient(90deg, rgba(18, 14, 12, 0.55) 0%, transparent 55%);
+      linear-gradient(90deg, color-mix(in srgb, var(--color-bg-void) 55%, transparent) 0%, transparent 55%);
   }
 
   .notice-card {
     background: linear-gradient(
       155deg,
-      rgba(36, 26, 21, 0.9),
-      rgba(20, 15, 13, 0.9)
+      color-mix(in srgb, var(--color-bg-panel-2) 90%, transparent),
+      color-mix(in srgb, var(--color-bg-void) 90%, transparent)
     );
-    border: 1px solid rgba(199, 154, 63, 0.25);
-    box-shadow: 0 0 40px -14px rgba(226, 87, 31, 0.35);
+    border: 1px solid color-mix(in srgb, var(--color-gold) 25%, transparent);
+    box-shadow: 0 0 40px -14px color-mix(in srgb, var(--color-ember) 35%, transparent);
   }
 
   .tag-pill {
     font-size: 0.68rem;
     letter-spacing: 0.05em;
     color: var(--color-gold);
-    border: 1px solid rgba(199, 154, 63, 0.4);
+    border: 1px solid color-mix(in srgb, var(--color-gold) 40%, transparent);
     border-radius: 999px;
     padding: 0.2rem 0.7rem;
   }
@@ -340,7 +340,7 @@
     background: linear-gradient(
       180deg,
       var(--color-ember-deep) 0%,
-      #6e2c11 65%,
+      color-mix(in srgb, var(--color-ember-deep) 70%, black) 65%,
       var(--color-bg-void) 100%
     );
     border-left: 1px solid rgba(0, 0, 0, 0.35);
@@ -376,8 +376,8 @@
   .noren-strip:nth-child(odd) {
     background: linear-gradient(
       180deg,
-      #b9481c 0%,
-      #6e2c11 65%,
+      color-mix(in srgb, var(--color-ember) 85%, black) 0%,
+      color-mix(in srgb, var(--color-ember-deep) 70%, black) 65%,
       var(--color-bg-void) 100%
     );
   }
@@ -392,7 +392,7 @@
     left: 50%;
     top: 38%;
     transform: translate(-50%, -50%);
-    color: rgba(242, 231, 216, 0.9);
+    color: color-mix(in srgb, var(--color-paper) 90%, transparent);
     font-family: var(--font-display);
     font-size: 1.6rem;
     letter-spacing: 0.3em;
@@ -416,8 +416,8 @@
 
   .menu-card:hover {
     transform: translateY(-6px);
-    border-color: rgba(226, 87, 31, 0.5);
-    box-shadow: 0 20px 40px -18px rgba(226, 87, 31, 0.4);
+    border-color: color-mix(in srgb, var(--color-ember) 50%, transparent);
+    box-shadow: 0 20px 40px -18px color-mix(in srgb, var(--color-ember) 40%, transparent);
   }
 
   .menu-thumb,
@@ -444,8 +444,8 @@
 
   .news-card:hover {
     transform: translateY(-5px);
-    border-color: rgba(226, 87, 31, 0.45);
-    box-shadow: 0 18px 36px -18px rgba(226, 87, 31, 0.4);
+    border-color: color-mix(in srgb, var(--color-ember) 45%, transparent);
+    box-shadow: 0 18px 36px -18px color-mix(in srgb, var(--color-ember) 40%, transparent);
   }
 
   .news-thumb {
@@ -497,7 +497,7 @@
     height: 9px;
     border-radius: 50%;
     background: var(--color-ember);
-    box-shadow: 0 0 0 4px rgba(226, 87, 31, 0.18);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-ember) 18%, transparent);
   }
 
   .detail-card {
@@ -511,7 +511,7 @@
   }
 
   .detail-card:hover {
-    border-color: rgba(226, 87, 31, 0.4);
+    border-color: color-mix(in srgb, var(--color-ember) 40%, transparent);
     transform: translateY(-3px);
   }
 
@@ -519,7 +519,7 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: rgba(226, 87, 31, 0.14);
+    background: color-mix(in srgb, var(--color-ember) 14%, transparent);
     color: var(--color-ember);
     display: flex;
     align-items: center;
@@ -554,8 +554,8 @@
 
   .staff-card:hover {
     transform: translateY(-6px);
-    border-color: rgba(226, 87, 31, 0.5);
-    box-shadow: 0 20px 40px -18px rgba(226, 87, 31, 0.4);
+    border-color: color-mix(in srgb, var(--color-ember) 50%, transparent);
+    box-shadow: 0 20px 40px -18px color-mix(in srgb, var(--color-ember) 40%, transparent);
   }
 
   .staff-photo {
@@ -580,7 +580,7 @@
     font-size: 0.7rem;
     letter-spacing: 0.1em;
     color: var(--color-gold);
-    border: 1px solid rgba(199, 154, 63, 0.35);
+    border: 1px solid color-mix(in srgb, var(--color-gold) 35%, transparent);
     border-radius: 999px;
     padding: 0.22rem 0.8rem;
     margin-top: 0.35rem;
@@ -590,7 +590,7 @@
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    border: 1px solid rgba(242, 231, 216, 0.2);
+    border: 1px solid color-mix(in srgb, var(--color-paper) 20%, transparent);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -615,15 +615,15 @@
     background:
       repeating-linear-gradient(
         0deg,
-        rgba(242, 231, 216, 0.05) 0 1px,
+        color-mix(in srgb, var(--color-paper) 5%, transparent) 0 1px,
         transparent 1px 34px
       ),
       repeating-linear-gradient(
         90deg,
-        rgba(242, 231, 216, 0.05) 0 1px,
+        color-mix(in srgb, var(--color-paper) 5%, transparent) 0 1px,
         transparent 1px 34px
       ),
-      linear-gradient(160deg, #241a15, #150f0d);
+      linear-gradient(160deg, var(--color-bg-panel-2), var(--color-bg-void));
     border: 1px solid var(--line);
   }
 
@@ -738,7 +738,7 @@
     align-items: center;
     gap: 0.75rem;
     padding: 1.6rem 0.25rem;
-    border-bottom: 1px dashed rgba(242, 231, 216, 0.16);
+    border-bottom: 1px dashed color-mix(in srgb, var(--color-paper) 16%, transparent);
     cursor: pointer;
     transition:
       padding-left 0.3s ease,
@@ -747,7 +747,7 @@
 
   .menu-row:hover {
     padding-left: 0.6rem;
-    background-color: rgba(226, 87, 31, 0.05);
+    background-color: color-mix(in srgb, var(--color-ember) 5%, transparent);
   }
 
   .menu-row:last-child {
@@ -772,7 +772,7 @@
     height: 1px;
     background-image: radial-gradient(
       circle,
-      rgba(242, 231, 216, 0.1) 0.6px,
+      color-mix(in srgb, var(--color-paper) 10%, transparent) 0.6px,
       transparent 0.7px
     );
     background-size: 8px 1px;
@@ -816,35 +816,35 @@
     padding: 0.2rem 0.75rem;
     border: 1px solid;
     color: var(--color-gold);
-    border-color: rgba(199, 154, 63, 0.45);
-    background: rgba(199, 154, 63, 0.08);
+    border-color: color-mix(in srgb, var(--color-gold) 45%, transparent);
+    background: color-mix(in srgb, var(--color-gold) 8%, transparent);
   }
 
   .cat-pill.cat-news {
     color: var(--color-ember);
-    border-color: rgba(226, 87, 31, 0.5);
-    background: rgba(226, 87, 31, 0.08);
+    border-color: color-mix(in srgb, var(--color-ember) 50%, transparent);
+    background: color-mix(in srgb, var(--color-ember) 8%, transparent);
   }
 
   .cat-pill.cat-menu {
     color: var(--color-gold);
-    border-color: rgba(199, 154, 63, 0.5);
-    background: rgba(199, 154, 63, 0.08);
+    border-color: color-mix(in srgb, var(--color-gold) 50%, transparent);
+    background: color-mix(in srgb, var(--color-gold) 8%, transparent);
   }
 
   .cat-pill.cat-blog {
     color: var(--color-paper-dim);
-    border-color: rgba(242, 231, 216, 0.28);
-    background: rgba(242, 231, 216, 0.04);
+    border-color: color-mix(in srgb, var(--color-paper) 28%, transparent);
+    background: color-mix(in srgb, var(--color-paper) 4%, transparent);
   }
 
   .cat-pill.cat-event {
-    color: #f2e7d8;
-    border-color: rgba(226, 87, 31, 0.6);
+    color: var(--color-paper);
+    border-color: color-mix(in srgb, var(--color-ember) 60%, transparent);
     background: linear-gradient(
       135deg,
-      rgba(226, 87, 31, 0.35),
-      rgba(166, 58, 21, 0.35)
+      color-mix(in srgb, var(--color-ember) 35%, transparent),
+      color-mix(in srgb, var(--color-ember-deep) 35%, transparent)
     );
   }
 
@@ -883,7 +883,7 @@
       var(--color-ember-deep)
     );
     border-color: transparent;
-    color: #fff6ec;
+    color: var(--color-paper);
   }
 
   .page-btn:disabled {
@@ -908,7 +908,7 @@
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(9, 7, 6, 0.78);
+    background: color-mix(in srgb, var(--color-bg-void) 78%, black);
     backdrop-filter: blur(4px);
     z-index: 100;
     display: flex;
@@ -926,11 +926,11 @@
   }
 
   .modal-box {
-    background: linear-gradient(160deg, #221813, #150f0d);
-    border: 1px solid rgba(199, 154, 63, 0.25);
+    background: linear-gradient(160deg, var(--color-bg-panel-2), var(--color-bg-void));
+    border: 1px solid color-mix(in srgb, var(--color-gold) 25%, transparent);
     box-shadow:
       0 40px 90px -20px rgba(0, 0, 0, 0.7),
-      0 0 60px -20px rgba(226, 87, 31, 0.3);
+      0 0 60px -20px color-mix(in srgb, var(--color-ember) 30%, transparent);
     max-width: 640px;
     width: 100%;
     max-height: 90vh;
@@ -981,7 +981,7 @@
     align-items: center;
     gap: 0.85rem;
     border: 1px solid var(--line);
-    background: rgba(242, 231, 216, 0.03);
+    background: color-mix(in srgb, var(--color-paper) 3%, transparent);
     border-radius: 0.9rem;
     padding: 0.9rem 1.1rem;
     transition:
@@ -992,7 +992,7 @@
 
   .reserve-btn:hover {
     border-color: var(--color-gold);
-    background-color: rgba(199, 154, 63, 0.08);
+    background-color: color-mix(in srgb, var(--color-gold) 8%, transparent);
     transform: translateY(-2px);
   }
 
@@ -1004,7 +1004,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(242, 231, 216, 0.08);
+    background: color-mix(in srgb, var(--color-paper) 8%, transparent);
     overflow: hidden;
   }
 
@@ -1047,8 +1047,8 @@
   .filter-chip.selected,
   .filter-chip:has(input:checked) {
     color: var(--color-paper);
-    border-color: rgba(226, 87, 31, 0.55);
-    background: rgba(226, 87, 31, 0.12);
+    border-color: color-mix(in srgb, var(--color-ember) 55%, transparent);
+    background: color-mix(in srgb, var(--color-ember) 12%, transparent);
   }
 
   .keyword-input {
@@ -1056,7 +1056,7 @@
     height: 2.75rem;
     border-radius: 999px;
     border: 1px solid var(--line);
-    background: rgba(18, 14, 12, 0.45);
+    background: color-mix(in srgb, var(--color-bg-void) 45%, transparent);
     color: var(--color-paper);
     padding: 0 1.1rem;
     outline: none;
@@ -1092,8 +1092,8 @@
   .ember-pagination .current,
   .page-numbers.current {
     color: var(--color-paper);
-    border-color: rgba(226, 87, 31, 0.55);
-    background: rgba(226, 87, 31, 0.12);
+    border-color: color-mix(in srgb, var(--color-ember) 55%, transparent);
+    background: color-mix(in srgb, var(--color-ember) 12%, transparent);
   }
 
   @media (prefers-reduced-motion: reduce) {

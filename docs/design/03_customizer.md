@@ -15,6 +15,7 @@
 | セクション ID | タイトル | priority |
 |---|---|---|
 | （標準）`title_tagline` | サイトのタイトル=店名 / キャッチフレーズ / ロゴ | - |
+| `ember_colors` | カラー | 32 |
 | `ember_hero` | はじめにページ | 35 |
 | `ember_about` | お店についてページ | 36 |
 | `ember_shop` | 店舗情報 | 37 |
@@ -36,6 +37,28 @@ WordPress 標準のサイトタイトル（店名）・キャッチフレーズ�
 - 未設定時はヘッダー・フッターにサイト名テキスト（`Cinzel` / `.f-logo`）を表示する。
 - 設定時はサイト名テキストの代わりに画像（`.site-logo-image`）を表示する。
 - カスタマイザーのラベル・説明は `ember_customize_site_identity_logo()` で上書きする。
+
+### カラー（`ember_colors`）
+
+背景・文字・アクセントの 8 ロールを `theme_mod` で上書きし、`:root` の CSS 変数へ反映する。
+実装は `inc/colors.php`。プリセット UI は `inc/customize/class-ember-customize-color-presets-control.php`。
+
+| 設定キー | ロール | CSS 変数 | sanitize | デフォルト |
+|---|---|---|---|---|
+| `ember_color_void` | ページ背景 | `--color-bg-void` | hex | `#120e0c` |
+| `ember_color_panel` | カード・パネル背景 | `--color-bg-panel` | hex | `#1c1512` |
+| `ember_color_panel_2` | サブパネル背景 | `--color-bg-panel-2` | hex | `#241a15` |
+| `ember_color_ember` | アクセント（CTA・火花） | `--color-ember` | hex | `#e2571f` |
+| `ember_color_ember_deep` | アクセント（濃い） | `--color-ember-deep` | hex | `#a63a15` |
+| `ember_color_gold` | ゴールド（枠・飾り） | `--color-gold` | hex | `#c79a3f` |
+| `ember_color_paper` | 文字色（メイン） | `--color-paper` | hex | `#f2e7d8` |
+| `ember_color_paper_dim` | 文字色（サブ） | `--color-paper-dim` | hex | `#a9998a` |
+| `ember_color_presets` | 保存済みプリセット一覧 | — | `ember_sanitize_color_presets` | `[]`（最大 12 件） |
+
+- 各色は `WP_Customize_Color_Control`、`transport` は `postMessage`。
+- 組み込みプリセット: デフォルト / 炭火 / 夜 / ハイコントラスト。
+- デフォルトと同一のときはインライン CSS を出さない。変更時のみ `wp_add_inline_style( 'ember-app', … )`。
+- `--line` など半透明は CSS 側で `color-mix(in srgb, var(--color-paper) …)` として派生させる。
 
 ### ヒーロー（`ember_hero`）
 

@@ -102,6 +102,7 @@ function ember_enqueue_assets() {
 
 想定セクション（最低限）:
 
+- `ember_colors` … 背景・文字・アクセント（8 ロール + プリセット）
 - `ember_hero` … ヒーロー（画像、Eyebrow、見出し、サブ、CTA）
 - `ember_about` … お店について / キャッチコピー
 - `ember_shop` … 住所、電話、メール、営業時間、定休日、地図

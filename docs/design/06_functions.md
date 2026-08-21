@@ -1,7 +1,7 @@
 # 06. PHP 関数・フック仕様（単体テスト基準）
 
 > 命名はすべて `ember_` プレフィックス。
-> §6.1〜6.8 は実装済み（`functions.php` / `inc/{helpers,nav-menus,enqueue,customizer,menu,staff,setup-pages}.php`）。
+> §6.1〜6.9 は実装済み（`functions.php` / `inc/{helpers,colors,nav-menus,enqueue,customizer,menu,staff,setup-pages}.php`）。
 
 ## 6.1 初期化・セットアップ（`functions.php`）
 
@@ -12,7 +12,7 @@
 | `ember_body_class( $classes )` | `body_class` | `is-menu-context` / `is-news-context` / `is-about-context` |
 | （検索拡張・未実装） | `pre_get_posts` | 検索で `post` + `menu_item`、フィルタ引数反映 |
 
-require 順: `helpers → nav-menus → enqueue → customizer → menu → staff → setup-pages`。
+require 順: `helpers → colors → nav-menus → enqueue → customizer → menu → staff → setup-pages`。
 
 ## 6.2 アセット（`inc/enqueue.php`）
 
@@ -20,7 +20,7 @@ require 順: `helpers → nav-menus → enqueue → customizer → menu → staf
 |---|---|---|
 | `ember_register_google_fonts()` | `wp_enqueue_scripts`(5) | Cinzel / Shippori Mincho / Noto Sans JP |
 | `ember_resource_hints()` | `wp_resource_hints` | fonts.googleapis / gstatic preconnect |
-| `ember_enqueue_assets()` | `wp_enqueue_scripts`(20) | `dist/css/app.css` / `dist/js/theme.js`（存在時） |
+| `ember_enqueue_assets()` | `wp_enqueue_scripts`(20) | `dist/css/app.css` / `dist/js/theme.js`（存在時）。カラー上書きは `ember_get_color_palette_css()` をインライン |
 | `ember_script_loader_tag()` | `script_loader_tag` | `ember-main` に `type="module"` |
 
 ## 6.3 ヘルパー（`inc/helpers.php`）
@@ -69,7 +69,20 @@ require 順: `helpers → nav-menus → enqueue → customizer → menu → staf
 
 詳細キーは `03_customizer.md`。
 
-## 6.6 MENU（`inc/menu.php`）
+## 6.6 カラー（`inc/colors.php`）
+
+| 関数 | フック | 役割 |
+|---|---|---|
+| `ember_get_color_role_definitions()` | - | 8 ロールのラベル / CSS 変数 / デフォルト |
+| `ember_sanitize_hex_color_value()` / `ember_normalize_hex_color()` | - | `#rrggbb` 正規化 |
+| `ember_sanitize_color_palette()` / `ember_sanitize_color_presets()` | setting | パレット・保存プリセット |
+| `ember_get_color_palette()` / `ember_get_color_palette_css()` | - | theme_mod → `:root` CSS |
+| `ember_get_builtin_color_presets()` | - | デフォルト / 炭火 / 夜 / ハイコントラスト |
+| `ember_colors_customize_register()` | `customize_register` | セクション「カラー」 |
+| `ember_colors_customize_controls_enqueue()` | `customize_controls_enqueue_scripts` | プリセット UI |
+| `ember_colors_customize_preview_localize()` | `customize_preview_init` | プレビューのライブ反映 |
+
+## 6.7 MENU（`inc/menu.php`）
 
 | 関数 | フック | 役割 |
 |---|---|---|
@@ -83,7 +96,7 @@ require 順: `helpers → nav-menus → enqueue → customizer → menu → staf
 | `ember_get_recommended_menu_items( $n )` | - | トップおすすめ |
 | `ember_get_menu_archive_url()` | - | アーカイブ URL |
 
-## 6.7 STAFF（`inc/staff.php`）
+## 6.8 STAFF（`inc/staff.php`）
 
 | 関数 | フック | 役割 |
 |---|---|---|
@@ -95,7 +108,7 @@ require 順: `helpers → nav-menus → enqueue → customizer → menu → staf
 | `ember_get_public_staff()` | - | 公開スタッフ配列 |
 | `ember_format_staff( $user )` | - | 表示用配列（単体テスト対象） |
 
-## 6.8 セットアップ（`inc/setup-pages.php`）
+## 6.9 セットアップ（`inc/setup-pages.php`）
 
 | 関数 | フック | 役割 |
 |---|---|---|

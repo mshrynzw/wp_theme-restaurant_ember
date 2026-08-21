@@ -1,7 +1,61 @@
 /**
  * #embers canvas の簡易パーティクル。
- * 本格描画は UI 参照のスクリプトを移植して拡充する。
+ * 色は CSS 変数 `--color-ember` を参照する。
  */
+
+export type EmberRgb = { r: number; g: number; b: number };
+
+export const EMBER_PARTICLE_RGB_FALLBACK: EmberRgb = { r: 226, g: 87, b: 31 };
+
+/**
+ * CSS の hex / rgb() を RGB に変換する。失敗時は null。
+ */
+export function parseCssColorToRgb(value: string): EmberRgb | null {
+  const trimmed = value.trim();
+  const short = /^#([0-9a-fA-F]{3})$/.exec(trimmed);
+  if (short) {
+    const hex = short[1];
+    return {
+      r: parseInt(hex[0] + hex[0], 16),
+      g: parseInt(hex[1] + hex[1], 16),
+      b: parseInt(hex[2] + hex[2], 16),
+    };
+  }
+
+  const long = /^#([0-9a-fA-F]{6})$/.exec(trimmed);
+  if (long) {
+    const hex = long[1];
+    return {
+      r: parseInt(hex.slice(0, 2), 16),
+      g: parseInt(hex.slice(2, 4), 16),
+      b: parseInt(hex.slice(4, 6), 16),
+    };
+  }
+
+  const rgb = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/.exec(trimmed);
+  if (rgb) {
+    return {
+      r: Number(rgb[1]),
+      g: Number(rgb[2]),
+      b: Number(rgb[3]),
+    };
+  }
+
+  return null;
+}
+
+/**
+ * `--color-ember` から火花色を取得する。未設定時は既定のオレンジ。
+ */
+export function getEmberParticleRgb(): EmberRgb {
+  if (typeof window === 'undefined' || typeof window.getComputedStyle !== 'function') {
+    return { ...EMBER_PARTICLE_RGB_FALLBACK };
+  }
+
+  const raw = window.getComputedStyle(document.documentElement).getPropertyValue('--color-ember');
+  return parseCssColorToRgb(raw) ?? { ...EMBER_PARTICLE_RGB_FALLBACK };
+}
+
 export function initEmbers(): void {
   const canvas = document.querySelector<HTMLCanvasElement>('#embers');
   if (!canvas) {
@@ -37,6 +91,7 @@ export function initEmbers(): void {
     if (!running) {
       return;
     }
+    const rgb = getEmberParticleRgb();
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (const p of particles) {
       p.y += p.vy;
@@ -45,7 +100,7 @@ export function initEmbers(): void {
         p.x = Math.random() * canvas.width;
       }
       ctx.beginPath();
-      ctx.fillStyle = `rgba(226, 87, 31, ${p.a})`;
+      ctx.fillStyle = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${p.a})`;
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fill();
     }

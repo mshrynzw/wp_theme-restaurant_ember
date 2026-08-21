@@ -70,6 +70,13 @@ function ember_enqueue_assets() {
 		wp_enqueue_style( 'ember-google-fonts' );
 	}
 
+	if ( wp_style_is( 'ember-app', 'enqueued' ) && function_exists( 'ember_get_color_palette_css' ) ) {
+		$color_css = ember_get_color_palette_css();
+		if ( '' !== $color_css ) {
+			wp_add_inline_style( 'ember-app', $color_css );
+		}
+	}
+
 	$js_path = get_theme_file_path( '/dist/js/theme.js' );
 	if ( file_exists( $js_path ) ) {
 		wp_enqueue_script(

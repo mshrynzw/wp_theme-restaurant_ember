@@ -57,9 +57,11 @@ EMBER（居酒屋）デモサイト用の WordPress テーマ。
 ├── 404.php
 ├── inc/                       ← 機能別 PHP モジュール
 │   ├── helpers.php
+│   ├── colors.php             ← サイトカラー・プリセット
 │   ├── nav-menus.php          ← 外観 > メニュー（primary / footer）
 │   ├── enqueue.php
 │   ├── customizer.php
+│   ├── customize/             ← カスタマイザー用コントロール
 │   ├── menu.php               ← CPT: menu_item + tax: menu_category
 │   ├── staff.php              ← WP ユーザー拡張（CPT は作らない）
 │   └── setup-pages.php        ← 有効化時の固定ページ自動構成
@@ -73,6 +75,7 @@ EMBER（居酒屋）デモサイト用の WordPress テーマ。
 │   ├── news-detail-modal.php
 │   └── menu-detail-modal.php
 ├── images/                    ← テーマ同梱の固定画像
+├── assets/                    ← カスタマイザー用 JS / CSS
 ├── src/                       ← Vite ソース
 │   ├── main.ts
 │   ├── styles/theme.css
@@ -133,6 +136,7 @@ EMBER（居酒屋）デモサイト用の WordPress テーマ。
 ### セクション設計（最低限）
 
 - **サイト基本情報**（WordPress 標準を流用）… サイトのタイトル＝店名、キャッチフレーズ、サイトアイコン
+- **`ember_colors`** … 背景・文字・アクセント（8 ロール + プリセット）
 - **`ember_hero`** … ヒーロー（画像、Eyebrow、見出し、サブ、CTA ラベル）とトップの ABOUT 抜粋（`ember_about_lead` / `ember_about_body`）
 - **`ember_about`** … お店についてページ（見出し・ギャラリー・オーナー・歴史・CONCEPT）
 - **`ember_shop`** … 住所、電話、メール、営業時間、定休日、地図埋め込み URL
@@ -146,7 +150,7 @@ EMBER（居酒屋）デモサイト用の WordPress テーマ。
 - `add_setting` には **必ず `sanitize_callback`** を渡す
 - テンプレートでは `get_theme_mod( 'ember_xxx', 'デフォルト' )` で取得し、第2引数のデフォルトを必ず指定
 - 画像は `WP_Customize_Media_Control` + `absint`、表示時は `wp_get_attachment_image_url( $id, 'full' )`
-- ヘルパー関数は `inc/customizer.php` か `inc/helpers.php` に集約（デフォルト値の唯一の定義元を持つ）
+- ヘルパー関数は `inc/customizer.php` / `inc/helpers.php` / `inc/colors.php` に集約（デフォルト値の唯一の定義元を持つ）
 
 ---
 

@@ -54,7 +54,7 @@ ready(() => {
 | `header.ts` | `#siteHeader` / `#menuToggle` / `#mobileNav` | `scrolled`、モバイルナビ開閉、body スクロールロック |
 | `reserve-modal.ts` | `[data-open-reserve]` + 予約モーダル | 開閉・Esc・フォーカス復帰 |
 | `reveal.ts` | `.reveal` | IntersectionObserver で `.in` 付与 |
-| `embers.ts` | `#embers` | canvas パーティクル。タブ非表示時は停止を検討 |
+| `embers.ts` | `#embers` | canvas パーティクル。色は `--color-ember`。タブ非表示時は停止を検討 |
 | `menu-tabs.ts` | `.cat-tab[data-cat]` | お品書きカテゴリ切替 |
 | `news-detail-modal.ts` | NEWS カード + モーダル枠 | JSON / data-* から内容表示 |
 | `menu-detail-modal.ts` | MENU カード + モーダル枠 | 同上 |
@@ -89,7 +89,9 @@ ready(() => {
 }
 ```
 
-- `--line: rgba(242, 231, 216, 0.1)` は通常の CSS 変数として残す。
+- `--line` は `color-mix(in srgb, var(--color-paper) 10%, transparent)` として派生させ、文字色の変更に追従する。
+- 半透明の影・ボーダー・オーバーレイも `color-mix` + 上記トークンで表現し、hex / rgba の直書きを避ける。
+- カスタマイザー「カラー」で 8 ロールを上書きすると `:root` の CSS 変数が差し替わる（`inc/colors.php`）。
 - `.btn-ember` / `.menu-card` / `.reveal` / `.site-header` 等は `@layer components` に UI 参照から移植。
 - `.f-logo .site-logo-image` は幅 100px × 高さ 32px（`object-fit: contain`）。ロゴ未設定時はサイト名テキスト。
 

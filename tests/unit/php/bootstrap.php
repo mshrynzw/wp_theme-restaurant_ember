@@ -141,6 +141,23 @@ if (! function_exists('remove_theme_mod')) {
 	}
 }
 
+if (! function_exists('sanitize_hex_color')) {
+	function sanitize_hex_color($color) {
+		$color = trim((string) $color);
+		if (preg_match('/^#([A-Fa-f0-9]{3}|[A-Fa-f0-9]{6})$/', $color)) {
+			return $color;
+		}
+		return null;
+	}
+}
+
+if (! function_exists('sanitize_key')) {
+	function sanitize_key($key): string {
+		$key = strtolower((string) $key);
+		return preg_replace('/[^a-z0-9_\-]/', '', $key) ?? '';
+	}
+}
+
 if (! function_exists('sanitize_text_field')) {
 	function sanitize_text_field($str): string {
 		$str = strip_tags((string) $str);
@@ -410,6 +427,7 @@ if (! defined('OBJECT')) {
 }
 
 require_once dirname(__DIR__, 3) . '/inc/helpers.php';
+require_once dirname(__DIR__, 3) . '/inc/colors.php';
 require_once dirname(__DIR__, 3) . '/inc/customizer.php';
 require_once dirname(__DIR__, 3) . '/inc/enqueue.php';
 require_once dirname(__DIR__, 3) . '/inc/staff.php';

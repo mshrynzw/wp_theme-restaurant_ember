@@ -1,0 +1,31 @@
+.ember-color-presets {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.ember-color-presets__apply-row,
+.ember-color-presets__save-row,
+.ember-color-presets__actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ember-color-presets__select,
+.ember-color-presets__name {
+  flex: 1 1 10rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.ember-color-presets__actions-row .button {
+  flex: 1 1 auto;
+}
+
+.ember-color-presets__hint {
+  display: block;
+  margin: 0;
+}
