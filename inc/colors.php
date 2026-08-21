@@ -382,18 +382,245 @@ function ember_color_palette_has_css_overrides( $palette, $defaults ) {
 }
 
 /**
+ * 煙背景の有効フラグ設定 ID。
+ *
+ * @return string
+ */
+function ember_get_smoke_enabled_setting_id() {
+	return 'ember_smoke_enabled';
+}
+
+/**
+ * 煙背景の有効フラグをサニタイズする。
+ *
+ * @param mixed $value 入力値。
+ * @return bool
+ */
+function ember_sanitize_smoke_enabled( $value ) {
+	if ( is_bool( $value ) ) {
+		return $value;
+	}
+	if ( is_string( $value ) ) {
+		$normalized = strtolower( trim( $value ) );
+		if ( in_array( $normalized, array( '0', 'false', 'off', 'no', '' ), true ) ) {
+			return false;
+		}
+		if ( in_array( $normalized, array( '1', 'true', 'on', 'yes' ), true ) ) {
+			return true;
+		}
+	}
+	if ( is_int( $value ) || is_float( $value ) ) {
+		return (bool) $value;
+	}
+	return (bool) $value;
+}
+
+/**
+ * 煙背景が有効か。デフォルトは ON。
+ *
+ * @return bool
+ */
+function ember_is_smoke_background_enabled() {
+	$raw = get_theme_mod( ember_get_smoke_enabled_setting_id(), true );
+	return ember_sanitize_smoke_enabled( $raw );
+}
+
+/**
+ * カスタマイザー用: 煙パラメータコントロールの表示可否。
+ * 未保存のプレビュー値も manager 経由で参照する。
+ *
+ * @param WP_Customize_Control|null $control コントロール。
+ * @return bool
+ */
+function ember_customize_is_smoke_background_enabled( $control = null ) {
+	if ( is_object( $control ) && isset( $control->manager ) && is_object( $control->manager ) ) {
+		$setting = $control->manager->get_setting( ember_get_smoke_enabled_setting_id() );
+		if ( $setting ) {
+			return ember_sanitize_smoke_enabled( $setting->value() );
+		}
+	}
+	return ember_is_smoke_background_enabled();
+}
+
+/**
+ * 煙パラメータ定義（カスタマイザー / localize の唯一の定義元）。
+ *
+ * @return array<string, array{setting: string, label: string, default: float, min: float, max: float, step: float}>
+ */
+function ember_get_smoke_param_definitions() {
+	return array(
+		'density'     => array(
+			'setting' => 'ember_smoke_density',
+			'label'   => __( '密度', 'restaurant-ember' ),
+			'default' => 0.55,
+			'min'     => 0.2,
+			'max'     => 3.0,
+			'step'    => 0.01,
+		),
+		'opacity'     => array(
+			'setting' => 'ember_smoke_opacity',
+			'label'   => __( '濃さ（不透明度）', 'restaurant-ember' ),
+			'default' => 0.5,
+			'min'     => 0.0,
+			'max'     => 1.0,
+			'step'    => 0.01,
+		),
+		'riseSpeed'   => array(
+			'setting' => 'ember_smoke_rise_speed',
+			'label'   => __( '上昇速度', 'restaurant-ember' ),
+			'default' => 0.17,
+			'min'     => 0.05,
+			'max'     => 1.0,
+			'step'    => 0.01,
+		),
+		'sway'        => array(
+			'setting' => 'ember_smoke_sway',
+			'label'   => __( '揺れ', 'restaurant-ember' ),
+			'default' => 0.1,
+			'min'     => 0.0,
+			'max'     => 0.8,
+			'step'    => 0.01,
+		),
+		'fadeHeight'  => array(
+			'setting' => 'ember_smoke_fade_height',
+			'label'   => __( '上部フェード', 'restaurant-ember' ),
+			'default' => 0.25,
+			'min'     => 0.2,
+			'max'     => 0.95,
+			'step'    => 0.01,
+		),
+		'baseWidth'   => array(
+			'setting' => 'ember_smoke_base_width',
+			'label'   => __( '下の幅', 'restaurant-ember' ),
+			'default' => 0.0005,
+			'min'     => 0.00001,
+			'max'     => 0.6,
+			'step'    => 0.00001,
+		),
+		'topWidth'    => array(
+			'setting' => 'ember_smoke_top_width',
+			'label'   => __( '上の幅', 'restaurant-ember' ),
+			'default' => 1.8,
+			'min'     => 0.4,
+			'max'     => 2.0,
+			'step'    => 0.01,
+		),
+		'spreadPower' => array(
+			'setting' => 'ember_smoke_spread_power',
+			'label'   => __( '広がり曲線', 'restaurant-ember' ),
+			'default' => 0.2,
+			'min'     => 0.2,
+			'max'     => 2.5,
+			'step'    => 0.01,
+		),
+	);
+}
+
+/**
+ * 煙パラメータの theme_mod 設定 ID。
+ *
+ * @param string $key パラメータキー（density など）。
+ * @return string
+ */
+function ember_get_smoke_param_setting_id( $key ) {
+	$defs = ember_get_smoke_param_definitions();
+	if ( isset( $defs[ $key ]['setting'] ) ) {
+		return $defs[ $key ]['setting'];
+	}
+	return 'ember_smoke_' . sanitize_key( (string) $key );
+}
+
+/**
+ * 煙パラメータ値を範囲内の float にサニタイズする。
+ *
+ * @param mixed  $value 入力値。
+ * @param string $key   パラメータキー。
+ * @return float
+ */
+function ember_sanitize_smoke_param_value( $value, $key ) {
+	$defs = ember_get_smoke_param_definitions();
+	if ( ! isset( $defs[ $key ] ) ) {
+		return 0.0;
+	}
+
+	$meta    = $defs[ $key ];
+	$default = (float) $meta['default'];
+	if ( ! is_numeric( $value ) ) {
+		return $default;
+	}
+
+	$number = (float) $value;
+	$min    = (float) $meta['min'];
+	$max    = (float) $meta['max'];
+	if ( $number < $min ) {
+		return $min;
+	}
+	if ( $number > $max ) {
+		return $max;
+	}
+	return $number;
+}
+
+/**
+ * 現在の煙パラメータを取得する。
+ *
+ * @return array<string, float>
+ */
+function ember_get_smoke_params() {
+	$out = array();
+	foreach ( ember_get_smoke_param_definitions() as $key => $meta ) {
+		$raw         = get_theme_mod( $meta['setting'], $meta['default'] );
+		$out[ $key ] = ember_sanitize_smoke_param_value( $raw, $key );
+	}
+	return $out;
+}
+
+/**
+ * 煙パラメータを JS 向けの十進文字列にする（指数表記を避ける）。
+ *
+ * @param float $value 値。
+ * @return string
+ */
+function ember_format_smoke_param_for_js( $value ) {
+	$formatted = rtrim( rtrim( sprintf( '%.6F', (float) $value ), '0' ), '.' );
+	return '' === $formatted || '-' === $formatted ? '0' : $formatted;
+}
+
+/**
+ * フロント JS（WebGL 背景）向けの有効フラグと煙パラメータ。
+ *
+ * enabled は '1' / '0'（文字列）。wp_localize_script が bool を
+ * "1" / "" に潰すため、明示的に '0' を渡して OFF を判別できるようにする。
+ *
+ * @return array<string, string>
+ */
+function ember_get_theme_colors_for_js() {
+	$payload = array(
+		'enabled' => ember_is_smoke_background_enabled() ? '1' : '0',
+	);
+
+	foreach ( ember_get_smoke_params() as $key => $value ) {
+		$payload[ $key ] = ember_format_smoke_param_for_js( $value );
+	}
+
+	return $payload;
+}
+
+/**
  * カスタマイザーにカラーセクションを登録。
  *
  * @param WP_Customize_Manager $wp_customize Manager。
  */
 function ember_colors_customize_register( $wp_customize ) {
 	require_once get_theme_file_path( '/inc/customize/class-ember-customize-color-presets-control.php' );
+	require_once get_theme_file_path( '/inc/customize/class-ember-customize-checkbox-control.php' );
+	require_once get_theme_file_path( '/inc/customize/class-ember-customize-smoke-reset-control.php' );
 
 	$wp_customize->add_section(
 		'ember_colors',
 		array(
 			'title'       => __( 'カラー', 'restaurant-ember' ),
-			'description' => __( '背景色・文字色・アクセントを調整し、気に入った組み合わせをプリセットとして保存できます。', 'restaurant-ember' ),
+			'description' => __( '背景色・文字色・アクセントを調整し、気に入った組み合わせをプリセットとして保存できます。煙背景の ON/OFF もここで切り替えられます。', 'restaurant-ember' ),
 			'priority'    => 32,
 		)
 	);
@@ -446,6 +673,80 @@ function ember_colors_customize_register( $wp_customize ) {
 		);
 		$priority += 10;
 	}
+
+	$smoke_enabled_id = ember_get_smoke_enabled_setting_id();
+	$wp_customize->add_setting(
+		$smoke_enabled_id,
+		array(
+			'default'           => true,
+			'type'              => 'theme_mod',
+			'capability'        => 'edit_theme_options',
+			'sanitize_callback' => 'ember_sanitize_smoke_enabled',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		new Ember_Customize_Checkbox_Control(
+			$wp_customize,
+			$smoke_enabled_id,
+			array(
+				'label'       => __( '煙背景', 'restaurant-ember' ),
+				'description' => __( 'OFF にすると3Dの煙の代わりに「ページ背景」だけが表示されます。', 'restaurant-ember' ),
+				'section'     => 'ember_colors',
+				'priority'    => 85,
+			)
+		)
+	);
+
+	$smoke_settings_map = array();
+	$param_priority     = 86;
+	foreach ( ember_get_smoke_param_definitions() as $key => $meta ) {
+		$setting_id                 = $meta['setting'];
+		$smoke_settings_map[ $key ] = $setting_id;
+		$wp_customize->add_setting(
+			$setting_id,
+			array(
+				'default'           => $meta['default'],
+				'type'              => 'theme_mod',
+				'capability'        => 'edit_theme_options',
+				'sanitize_callback' => static function ( $value ) use ( $key ) {
+					return ember_sanitize_smoke_param_value( $value, $key );
+				},
+				'transport'         => 'postMessage',
+			)
+		);
+		$wp_customize->add_control(
+			$setting_id,
+			array(
+				'type'            => 'number',
+				'label'           => $meta['label'],
+				'section'         => 'ember_colors',
+				'priority'        => $param_priority,
+				'input_attrs'     => array(
+					'min'  => $meta['min'],
+					'max'  => $meta['max'],
+					'step' => $meta['step'],
+				),
+				'active_callback' => 'ember_customize_is_smoke_background_enabled',
+			)
+		);
+		++$param_priority;
+	}
+
+	$wp_customize->add_control(
+		new Ember_Customize_Smoke_Reset_Control(
+			$wp_customize,
+			'ember_smoke_params_reset',
+			array(
+				'label'           => __( '煙の見た目', 'restaurant-ember' ),
+				'description'     => __( '密度などの数値を初期値に戻します。', 'restaurant-ember' ),
+				'section'         => 'ember_colors',
+				'priority'        => $param_priority,
+				'settings'        => $smoke_settings_map,
+				'active_callback' => 'ember_customize_is_smoke_background_enabled',
+			)
+		)
+	);
 }
 add_action( 'customize_register', 'ember_colors_customize_register' );
 
@@ -485,6 +786,14 @@ function ember_colors_customize_controls_enqueue() {
 		);
 	}
 
+	$smoke_params = array();
+	foreach ( ember_get_smoke_param_definitions() as $key => $meta ) {
+		$smoke_params[ $key ] = array(
+			'setting' => $meta['setting'],
+			'default' => $meta['default'],
+		);
+	}
+
 	wp_localize_script(
 		'ember-customize-controls',
 		'emberColorCustomize',
@@ -493,6 +802,7 @@ function ember_colors_customize_controls_enqueue() {
 			'builtins'       => ember_get_builtin_color_presets(),
 			'maxPresets'     => ember_get_color_presets_max(),
 			'presetsSetting' => 'ember_color_presets',
+			'smokeParams'    => $smoke_params,
 			'i18n'           => array(
 				'apply'           => __( '適用', 'restaurant-ember' ),
 				'save'            => __( '現在の組み合わせを保存', 'restaurant-ember' ),
@@ -540,11 +850,20 @@ function ember_colors_customize_preview_localize() {
 		);
 	}
 
+	$smoke_params = array();
+	foreach ( ember_get_smoke_param_definitions() as $key => $meta ) {
+		$smoke_params[ $key ] = array(
+			'setting' => $meta['setting'],
+			'default' => $meta['default'],
+		);
+	}
+
 	wp_localize_script(
 		'ember-customize-preview',
 		'emberColorPreview',
 		array(
-			'roles' => $roles,
+			'roles'       => $roles,
+			'smokeParams' => $smoke_params,
 		)
 	);
 }

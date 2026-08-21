@@ -20,7 +20,7 @@ require 順: `helpers → colors → nav-menus → enqueue → customizer → me
 |---|---|---|
 | `ember_register_google_fonts()` | `wp_enqueue_scripts`(5) | Cinzel / Shippori Mincho / Noto Sans JP |
 | `ember_resource_hints()` | `wp_resource_hints` | fonts.googleapis / gstatic preconnect |
-| `ember_enqueue_assets()` | `wp_enqueue_scripts`(20) | `dist/css/app.css` / `dist/js/theme.js`（存在時）。カラー上書きは `ember_get_color_palette_css()` をインライン |
+| `ember_enqueue_assets()` | `wp_enqueue_scripts`(20) | `dist/css/app.css` / `dist/js/theme.js`（存在時）。カラー上書きは `ember_get_color_palette_css()` をインライン。煙 ON/OFF は `emberThemeColors` を localize |
 | `ember_script_loader_tag()` | `script_loader_tag` | `ember-main` に `type="module"` |
 
 ## 6.3 ヘルパー（`inc/helpers.php`）
@@ -78,7 +78,12 @@ require 順: `helpers → colors → nav-menus → enqueue → customizer → me
 | `ember_sanitize_color_palette()` / `ember_sanitize_color_presets()` | setting | パレット・保存プリセット |
 | `ember_get_color_palette()` / `ember_get_color_palette_css()` | - | theme_mod → `:root` CSS |
 | `ember_get_builtin_color_presets()` | - | デフォルト / 炭火 / 夜 / ハイコントラスト |
-| `ember_colors_customize_register()` | `customize_register` | セクション「カラー」 |
+| `ember_sanitize_smoke_enabled()` / `ember_is_smoke_background_enabled()` | - | WebGL 煙の ON/OFF（既定 ON） |
+| `ember_get_smoke_param_definitions()` / `ember_sanitize_smoke_param_value()` | - | 煙の見た目 8 項目（密度・濃さなど） |
+| `ember_get_smoke_params()` / `ember_format_smoke_param_for_js()` | - | theme_mod → JS 向け数値 |
+| `ember_customize_is_smoke_background_enabled()` | active_callback | 煙 ON のときだけ数値コントロールを表示 |
+| `ember_get_theme_colors_for_js()` | - | `{ enabled, density, … }`（`wp_localize_script` 用） |
+| `ember_colors_customize_register()` | `customize_register` | セクション「カラー」＋煙チェック＋数値＋リセット |
 | `ember_colors_customize_controls_enqueue()` | `customize_controls_enqueue_scripts` | プリセット UI |
 | `ember_colors_customize_preview_localize()` | `customize_preview_init` | プレビューのライブ反映 |
 

@@ -86,6 +86,13 @@ function ember_enqueue_assets() {
 			(string) filemtime( $js_path ),
 			true
 		);
+		if ( function_exists( 'ember_get_theme_colors_for_js' ) ) {
+			wp_localize_script(
+				'ember-main',
+				'emberThemeColors',
+				ember_get_theme_colors_for_js()
+			);
+		}
 	}
 }
 add_action( 'wp_enqueue_scripts', 'ember_enqueue_assets', 20 );

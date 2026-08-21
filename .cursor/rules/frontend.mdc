@@ -46,6 +46,7 @@ ready(() => {
 - `reserve-modal.ts` … ご予約モーダル（`openModal` レガシーを置換）
 - `reveal.ts` … `.reveal` に交差時 `in` を付与
 - `embers.ts` … `#embers` canvas のパーティクル
+- `smoke-theme-config.ts` / `smoke-background.ts` … void 背景直上の WebGL 煙（dynamic import）
 - `menu-tabs.ts` … お品書きの `.cat-tab` / `data-cat` 切替（該当ページのみ）
 - `news-detail-modal.ts` / `menu-detail-modal.ts` … 一覧モーダル（single ページも別途用意）
 - `search-filters.ts` … 検索の type/cat/tag UI
@@ -171,7 +172,8 @@ document.addEventListener('click', (event) => {
 - 画像は `loading="lazy"` / `decoding="async"`（hero のみ `loading="eager"` + `fetchpriority="high"`）
 - `IntersectionObserver` で `.reveal` に `in` を付ける（jQuery 非依存）
 - `#embers` canvas は `requestAnimationFrame` で回し、タブ非表示時は停止を検討する
-- 不要な npm 依存を入れない（GSAP、Three などは居酒屋デモサイトでは不要）
+- 煙背景は `src/smoke-background.ts` を dynamic import。OFF / `prefers-reduced-motion` では Three.js を読まない
+- GSAP は使わない
 
 ## ファイル末尾
 

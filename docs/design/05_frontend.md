@@ -30,8 +30,14 @@ import { initNewsDetailModal } from './news-detail-modal';
 import { initMenuDetailModal } from './menu-detail-modal';
 import { initSearchFilters } from './search-filters';
 import { initNewsFilters } from './news-filters';
+import { isSmokeBackgroundEnabledFromTheme } from './smoke-theme-config';
 
 ready(() => {
+  if (isSmokeBackgroundEnabledFromTheme()) {
+    void import('./smoke-background').then(({ initSmokeBackground }) => {
+      initSmokeBackground();
+    });
+  }
   initHeader();
   initReserveModal();
   initReveal();
@@ -55,6 +61,8 @@ ready(() => {
 | `reserve-modal.ts` | `[data-open-reserve]` + 予約モーダル | 開閉・Esc・フォーカス復帰 |
 | `reveal.ts` | `.reveal` | IntersectionObserver で `.in` 付与 |
 | `embers.ts` | `#embers` | canvas パーティクル。色は `--color-ember`。タブ非表示時は停止を検討 |
+| `smoke-theme-config.ts` | `window.emberThemeColors` | カスタマイザーの煙 ON/OFF。Three.js 非依存 |
+| `smoke-background.ts` | `#smoke-bg` | Three.js 煙（void 背景の直上、`.grain` / `#embers` の下）。`?smoke-gui=1` で lil-gui |
 | `menu-tabs.ts` | `.cat-tab[data-cat]` | お品書きカテゴリ切替 |
 | `news-detail-modal.ts` | NEWS カード + モーダル枠 | JSON / data-* から内容表示 |
 | `menu-detail-modal.ts` | MENU カード + モーダル枠 | 同上 |
@@ -94,6 +102,7 @@ ready(() => {
 - カスタマイザー「カラー」で 8 ロールを上書きすると `:root` の CSS 変数が差し替わる（`inc/colors.php`）。
 - `.btn-ember` / `.menu-card` / `.reveal` / `.site-header` 等は `@layer components` に UI 参照から移植。
 - `.f-logo .site-logo-image` は幅 100px × 高さ 32px（`object-fit: contain`）。ロゴ未設定時はサイト名テキスト。
+- `.smoke-bg-canvas` は `position: fixed; z-index: 1`（`body` の `--color-bg-void` の直上、`.grain` が 2、`#embers` が 3）。
 
 ## 5.5 Google Fonts
 
@@ -109,4 +118,5 @@ CDN Tailwind（`cdn.tailwindcss.com`）は本番で使わない。
 
 - `aria-label` / `aria-modal` / `role="search"` を UI 参照どおり維持
 - 画像は `loading="lazy"`（hero のみ eager + `fetchpriority="high"`）
-- 不要な npm 依存を入れない（Three.js / GSAP は不要）
+- Three.js 煙は `smoke-background` を dynamic import し、OFF / `prefers-reduced-motion` では読み込まない
+- GSAP は使わない

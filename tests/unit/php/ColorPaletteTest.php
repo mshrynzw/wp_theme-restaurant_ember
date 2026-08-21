@@ -102,6 +102,89 @@ final class ColorPaletteTest extends TestCase {
 		self::assertStringStartsWith(':root {', $css);
 	}
 
+	public function test_theme_colors_for_js_returns_enabled_flag(): void {
+		$colors = ember_get_theme_colors_for_js();
+
+		self::assertSame('1', $colors['enabled']);
+		self::assertSame('0.55', $colors['density']);
+		self::assertSame('0.5', $colors['opacity']);
+		self::assertSame('0.17', $colors['riseSpeed']);
+		self::assertSame('0.1', $colors['sway']);
+		self::assertSame('0.25', $colors['fadeHeight']);
+		self::assertSame('0.0005', $colors['baseWidth']);
+		self::assertSame('1.8', $colors['topWidth']);
+		self::assertSame('0.2', $colors['spreadPower']);
+	}
+
+	public function test_smoke_param_definitions_match_expected_defaults(): void {
+		$defs = ember_get_smoke_param_definitions();
+
+		self::assertSame('ember_smoke_density', $defs['density']['setting']);
+		self::assertSame('ember_smoke_opacity', $defs['opacity']['setting']);
+		self::assertSame(0.55, $defs['density']['default']);
+		self::assertSame(0.5, $defs['opacity']['default']);
+		self::assertSame(0.0, $defs['opacity']['min']);
+		self::assertSame(1.0, $defs['opacity']['max']);
+		self::assertSame(0.17, $defs['riseSpeed']['default']);
+		self::assertSame(0.1, $defs['sway']['default']);
+		self::assertSame(0.25, $defs['fadeHeight']['default']);
+		self::assertSame(0.0005, $defs['baseWidth']['default']);
+		self::assertSame(1.8, $defs['topWidth']['default']);
+		self::assertSame(0.2, $defs['spreadPower']['default']);
+		self::assertCount(8, $defs);
+	}
+
+	public function test_format_smoke_param_for_js_avoids_scientific_notation(): void {
+		self::assertSame('0.0005', ember_format_smoke_param_for_js(0.0005));
+		self::assertSame('0.55', ember_format_smoke_param_for_js(0.55));
+		self::assertSame('1.8', ember_format_smoke_param_for_js(1.8));
+	}
+
+	public function test_sanitize_smoke_param_clamps_and_falls_back(): void {
+		self::assertSame(0.7, ember_sanitize_smoke_param_value('0.7', 'density'));
+		self::assertSame(0.2, ember_sanitize_smoke_param_value(-1, 'density'));
+		self::assertSame(3.0, ember_sanitize_smoke_param_value(99, 'density'));
+		self::assertSame(0.55, ember_sanitize_smoke_param_value('nope', 'density'));
+		self::assertSame(0.4, ember_sanitize_smoke_param_value('0.4', 'opacity'));
+		self::assertSame(0.0, ember_sanitize_smoke_param_value(-1, 'opacity'));
+		self::assertSame(1.0, ember_sanitize_smoke_param_value(99, 'opacity'));
+		self::assertSame(0.0, ember_sanitize_smoke_param_value(1, 'unknown'));
+	}
+
+	public function test_smoke_param_theme_mod_reaches_js_payload(): void {
+		set_theme_mod(ember_get_smoke_param_setting_id('density'), 0.8);
+		set_theme_mod(ember_get_smoke_param_setting_id('opacity'), 0.4);
+
+		$params = ember_get_smoke_params();
+		self::assertSame(0.8, $params['density']);
+		self::assertSame(0.4, $params['opacity']);
+		self::assertSame('0.8', ember_get_theme_colors_for_js()['density']);
+		self::assertSame('0.4', ember_get_theme_colors_for_js()['opacity']);
+	}
+
+	public function test_sanitize_smoke_enabled(): void {
+		self::assertTrue(ember_sanitize_smoke_enabled(true));
+		self::assertTrue(ember_sanitize_smoke_enabled('1'));
+		self::assertTrue(ember_sanitize_smoke_enabled('true'));
+		self::assertTrue(ember_sanitize_smoke_enabled('on'));
+		self::assertFalse(ember_sanitize_smoke_enabled(false));
+		self::assertFalse(ember_sanitize_smoke_enabled('0'));
+		self::assertFalse(ember_sanitize_smoke_enabled('false'));
+		self::assertFalse(ember_sanitize_smoke_enabled('off'));
+		self::assertFalse(ember_sanitize_smoke_enabled(''));
+	}
+
+	public function test_smoke_enabled_theme_mod_reaches_js_payload(): void {
+		set_theme_mod(ember_get_smoke_enabled_setting_id(), false);
+
+		self::assertFalse(ember_is_smoke_background_enabled());
+		$colors = ember_get_theme_colors_for_js();
+		self::assertSame('0', $colors['enabled']);
+
+		remove_theme_mod(ember_get_smoke_enabled_setting_id());
+		self::assertTrue(ember_is_smoke_background_enabled());
+	}
+
 	public function test_theme_mod_is_read_by_palette_helper(): void {
 		set_theme_mod('ember_color_ember', '#224466');
 

@@ -220,7 +220,31 @@
 		} );
 	}
 
+	function bindSmokeParamReset() {
+		wp.customize.control.each( function ( control ) {
+			if ( ! control || ! control.container || 'ember_smoke_reset' !== control.params.type ) {
+				return;
+			}
+
+			control.container.on( 'click', '.ember-smoke-reset__button', function ( event ) {
+				event.preventDefault();
+				var config = getColorConfig();
+				if ( ! config || ! config.smokeParams ) {
+					return;
+				}
+				Object.keys( config.smokeParams ).forEach( function ( key ) {
+					var meta = config.smokeParams[ key ];
+					var setting = wp.customize( meta.setting );
+					if ( setting ) {
+						setting.set( meta.default );
+					}
+				} );
+			} );
+		} );
+	}
+
 	wp.customize.bind( 'ready', function () {
 		bindColorPresets();
+		bindSmokeParamReset();
 	} );
 } )( jQuery );

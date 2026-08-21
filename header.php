@@ -16,6 +16,9 @@ defined( 'ABSPATH' ) || exit;
 <body <?php body_class( 'antialiased' ); ?>>
 <?php wp_body_open(); ?>
 
+<?php if ( ember_is_smoke_background_enabled() ) : ?>
+<canvas id="smoke-bg" class="smoke-bg-canvas" aria-hidden="true"></canvas>
+<?php endif; ?>
 <div class="grain" aria-hidden="true"></div>
 <canvas id="embers" aria-hidden="true"></canvas>
 

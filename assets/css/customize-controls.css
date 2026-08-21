@@ -29,3 +29,8 @@
   display: block;
   margin: 0;
 }
+
+.ember-smoke-reset__button {
+  margin-top: 0.25rem;
+}
+

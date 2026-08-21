@@ -54,8 +54,20 @@ WordPress 標準のサイトタイトル（店名）・キャッチフレーズ�
 | `ember_color_paper` | 文字色（メイン） | `--color-paper` | hex | `#f2e7d8` |
 | `ember_color_paper_dim` | 文字色（サブ） | `--color-paper-dim` | hex | `#a9998a` |
 | `ember_color_presets` | 保存済みプリセット一覧 | — | `ember_sanitize_color_presets` | `[]`（最大 12 件） |
+| `ember_smoke_enabled` | WebGL 煙背景 | — | `ember_sanitize_smoke_enabled` | `true` |
+| `ember_smoke_density` | 密度 | — | `ember_sanitize_smoke_param_value` | `0.55`（0.2–3） |
+| `ember_smoke_opacity` | 濃さ（不透明度） | — | 同上 | `0.5`（0–1） |
+| `ember_smoke_rise_speed` | 上昇速度 | — | 同上 | `0.17`（0.05–1） |
+| `ember_smoke_sway` | 揺れ | — | 同上 | `0.1`（0–0.8） |
+| `ember_smoke_fade_height` | 上部フェード | — | 同上 | `0.25`（0.2–0.95） |
+| `ember_smoke_base_width` | 下の幅 | — | 同上 | `0.0005`（0.00001–0.6） |
+| `ember_smoke_top_width` | 上の幅 | — | 同上 | `1.8`（0.4–2） |
+| `ember_smoke_spread_power` | 広がり曲線 | — | 同上 | `0.2`（0.2–2.5） |
 
 - 各色は `WP_Customize_Color_Control`、`transport` は `postMessage`。
+- 煙背景は `Ember_Customize_Checkbox_Control`、`transport` は `refresh`。OFF 時は canvas を出さず、`prefers-reduced-motion` 時も初期化しない。
+- 煙の数値 8 項目は煙 ON のときだけ表示（`active_callback`）。`transport` は `postMessage` でプレビュー即時反映。
+- 「初期状態に戻す」（`Ember_Customize_Smoke_Reset_Control`）で 8 項目をデフォルトに戻す。
 - 組み込みプリセット: デフォルト / 炭火 / 夜 / ハイコントラスト。
 - デフォルトと同一のときはインライン CSS を出さない。変更時のみ `wp_add_inline_style( 'ember-app', … )`。
 - `--line` など半透明は CSS 側で `color-mix(in srgb, var(--color-paper) …)` として派生させる。
