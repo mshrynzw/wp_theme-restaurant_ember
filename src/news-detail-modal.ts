@@ -1,6 +1,8 @@
 /**
  * NEWS 詳細モーダル。カードの data から内容を埋める。
  */
+import { buildSearchFilterUrl, createSearchFilterPill } from './search-url';
+
 function setText(root: ParentNode, selector: string, value: string): void {
   const el = root.querySelector<HTMLElement>(selector);
   if (el) {
@@ -16,6 +18,8 @@ function splitCsv(value: string): string[] {
 }
 
 function fillNewsModal(backdrop: HTMLElement, source: HTMLElement): void {
+  const home = backdrop.dataset.searchHome ?? '/';
+
   setText(backdrop, '[data-news-modal-title]', source.dataset.newsTitle ?? '');
   setText(backdrop, '[data-news-modal-desc]', source.dataset.newsDesc ?? '');
   setText(backdrop, '[data-news-modal-created]', source.dataset.newsCreated ?? '');
@@ -26,12 +30,14 @@ function fillNewsModal(backdrop: HTMLElement, source: HTMLElement): void {
   if (catsRoot) {
     catsRoot.innerHTML = '';
     const names = splitCsv(source.dataset.newsCat ?? '');
+    const slugs = splitCsv(source.dataset.newsCatSlug ?? '');
     const classes = splitCsv(source.dataset.newsCatClass ?? '');
     names.forEach((name, index) => {
-      const span = document.createElement('span');
-      span.className = `cat-pill ${classes[index] || 'cat-news'}`;
-      span.textContent = name;
-      catsRoot.appendChild(span);
+      const slug = slugs[index] ?? '';
+      const href = slug !== '' ? buildSearchFilterUrl(home, { cat: slug }) : '';
+      catsRoot.appendChild(
+        createSearchFilterPill(`cat-pill ${classes[index] || 'cat-news'}`, name, href)
+      );
     });
   }
 
@@ -49,11 +55,12 @@ function fillNewsModal(backdrop: HTMLElement, source: HTMLElement): void {
   const tagsRoot = backdrop.querySelector<HTMLElement>('[data-news-modal-tags]');
   if (tagsRoot) {
     tagsRoot.innerHTML = '';
-    splitCsv(source.dataset.newsTags ?? '').forEach((tag) => {
-      const span = document.createElement('span');
-      span.className = 'hash-pill';
-      span.textContent = `#${tag}`;
-      tagsRoot.appendChild(span);
+    const names = splitCsv(source.dataset.newsTags ?? '');
+    const slugs = splitCsv(source.dataset.newsTagSlug ?? '');
+    names.forEach((tag, index) => {
+      const slug = slugs[index] ?? '';
+      const href = slug !== '' ? buildSearchFilterUrl(home, { tag: slug }) : '';
+      tagsRoot.appendChild(createSearchFilterPill('hash-pill', `#${tag}`, href));
     });
   }
 }

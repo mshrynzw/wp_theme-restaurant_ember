@@ -90,13 +90,16 @@ if ( ! is_string( $news_url ) || '' === $news_url ) {
 					}
 					$pills       = ember_get_news_category_pills( (int) $latest_post->ID );
 					$cat_names   = array_column( $pills, 'name' );
+					$cat_slugs   = array_column( $pills, 'slug' );
 					$cat_classes = array_column( $pills, 'class' );
 					$tags        = get_the_tags( $latest_post->ID );
 					$tag_names   = array();
+					$tag_slugs   = array();
 					if ( is_array( $tags ) ) {
 						foreach ( $tags as $tag ) {
 							if ( $tag instanceof WP_Term ) {
 								$tag_names[] = $tag->name;
+								$tag_slugs[] = $tag->slug;
 							}
 						}
 					}
@@ -120,10 +123,12 @@ if ( ! is_string( $news_url ) || '' === $news_url ) {
 								data-news-open
 								data-news-title="<?php echo esc_attr( $title ); ?>"
 								data-news-cat="<?php echo esc_attr( implode( ',', $cat_names ) ); ?>"
+								data-news-cat-slug="<?php echo esc_attr( implode( ',', $cat_slugs ) ); ?>"
 								data-news-cat-class="<?php echo esc_attr( implode( ',', $cat_classes ) ); ?>"
 								data-news-desc="<?php echo esc_attr( $excerpt ); ?>"
 								data-news-img="<?php echo esc_url( $thumb ); ?>"
 								data-news-tags="<?php echo esc_attr( implode( ',', $tag_names ) ); ?>"
+								data-news-tag-slug="<?php echo esc_attr( implode( ',', $tag_slugs ) ); ?>"
 								data-news-created="<?php echo esc_attr( $created ); ?>"
 								data-news-updated="<?php echo esc_attr( $updated ); ?>"
 								data-news-author="<?php echo esc_attr( $author ); ?>"

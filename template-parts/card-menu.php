@@ -25,10 +25,12 @@ if ( ! is_string( $thumb ) || '' === $thumb ) {
 $excerpt = has_excerpt( $post_obj ) ? get_the_excerpt( $post_obj ) : wp_trim_words( wp_strip_all_tags( $post_obj->post_content ), 40, '…' );
 $tags    = get_the_tags( $post_obj->ID );
 $tag_names = array();
+$tag_slugs = array();
 if ( is_array( $tags ) ) {
 	foreach ( $tags as $tag ) {
 		if ( $tag instanceof WP_Term ) {
 			$tag_names[] = $tag->name;
+			$tag_slugs[] = $tag->slug;
 		}
 	}
 }
@@ -45,6 +47,7 @@ $permalink = get_permalink( $post_obj );
 	data-menu-desc="<?php echo esc_attr( $excerpt ); ?>"
 	data-menu-img="<?php echo esc_url( $thumb ); ?>"
 	data-menu-tags="<?php echo esc_attr( implode( ',', $tag_names ) ); ?>"
+	data-menu-tag-slug="<?php echo esc_attr( implode( ',', $tag_slugs ) ); ?>"
 	data-menu-url="<?php echo esc_url( is_string( $permalink ) ? $permalink : '' ); ?>"
 >
 	<a href="<?php echo esc_url( is_string( $permalink ) ? $permalink : '#' ); ?>" class="block">

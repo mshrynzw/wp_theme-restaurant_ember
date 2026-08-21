@@ -38,7 +38,16 @@ if ( ! is_string( $news_url ) || '' === $news_url ) {
 				<h1 class="f-display text-3xl md:text-4xl text-paper mb-4"><?php the_title(); ?></h1>
 				<div class="flex flex-wrap items-center gap-2 mb-8">
 					<?php foreach ( $pills as $pill ) : ?>
-						<span class="cat-pill <?php echo esc_attr( $pill['class'] ); ?>"><?php echo esc_html( $pill['name'] ); ?></span>
+						<?php
+						$cat_href = '' !== $pill['slug']
+							? ember_get_search_filter_url( array( 'cat' => $pill['slug'] ) )
+							: '';
+						?>
+						<?php if ( '' !== $cat_href ) : ?>
+							<a class="cat-pill <?php echo esc_attr( $pill['class'] ); ?>" href="<?php echo esc_url( $cat_href ); ?>"><?php echo esc_html( $pill['name'] ); ?></a>
+						<?php else : ?>
+							<span class="cat-pill <?php echo esc_attr( $pill['class'] ); ?>"><?php echo esc_html( $pill['name'] ); ?></span>
+						<?php endif; ?>
 					<?php endforeach; ?>
 					<?php
 					if ( is_array( $tags ) ) :
@@ -46,9 +55,18 @@ if ( ! is_string( $news_url ) || '' === $news_url ) {
 							if ( ! $tag instanceof WP_Term ) {
 								continue;
 							}
-							?>
+							$tag_href = '' !== (string) $tag->slug
+								? ember_get_search_filter_url( array( 'tag' => $tag->slug ) )
+								: '';
+							if ( '' !== $tag_href ) :
+								?>
+							<a class="hash-pill" href="<?php echo esc_url( $tag_href ); ?>">#<?php echo esc_html( $tag->name ); ?></a>
+								<?php
+							else :
+								?>
 							<span class="hash-pill">#<?php echo esc_html( $tag->name ); ?></span>
-							<?php
+								<?php
+							endif;
 						endforeach;
 					endif;
 					?>

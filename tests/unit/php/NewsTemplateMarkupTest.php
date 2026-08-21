@@ -53,6 +53,7 @@ final class NewsTemplateMarkupTest extends TestCase {
 		self::assertNotFalse( $contents );
 		self::assertStringContainsString( 'get_the_tags()', $contents );
 		self::assertStringContainsString( 'foreach ( $tags as $tag )', $contents );
-		self::assertStringContainsString( '<span class="hash-pill">#<?php echo esc_html( $tag->name ); ?></span>', $contents );
+		self::assertStringContainsString( 'ember_get_search_filter_url', $contents );
+		self::assertStringContainsString( '#<?php echo esc_html( $tag->name ); ?></a>', $contents );
 	}
 }

@@ -8,16 +8,18 @@ describe('initNewsDetailModal', () => {
         data-news-open
         data-news-title="7月の休業日"
         data-news-cat="お知らせ,イベント,お品書き"
+        data-news-cat-slug="news,event,menu"
         data-news-cat-class="cat-news,cat-event,cat-menu"
         data-news-desc="休業のお知らせです。"
         data-news-img="/news.webp"
         data-news-tags="休業日,日程"
+        data-news-tag-slug="holiday,schedule"
         data-news-created="2026年08月10日 13:13"
         data-news-updated="2026年08月19日 11:13"
         data-news-author="高橋 隼人"
         data-news-url="/july-holiday/"
       ></article>
-      <div data-news-modal>
+      <div data-news-modal data-search-home="https://example.test/">
         <h3 data-news-modal-title></h3>
         <span data-news-modal-created></span>
         <span data-news-modal-updated></span>
@@ -48,7 +50,12 @@ describe('initNewsDetailModal', () => {
     expect(catPills[0]?.className).toContain('cat-news');
     expect(catPills[1]?.className).toContain('cat-event');
     expect(catPills[2]?.className).toContain('cat-menu');
-    expect(document.querySelectorAll('[data-news-modal-tags] .hash-pill')).toHaveLength(2);
+    expect(catPills.map((el) => el.tagName)).toEqual(['A', 'A', 'A']);
+    expect(catPills[1]?.getAttribute('href')).toBe('https://example.test/?s=&cat=event');
+    const tagPills = Array.from(document.querySelectorAll('[data-news-modal-tags] .hash-pill'));
+    expect(tagPills).toHaveLength(2);
+    expect(tagPills.map((el) => el.textContent)).toEqual(['#休業日', '#日程']);
+    expect(tagPills[0]?.getAttribute('href')).toBe('https://example.test/?s=&tag=holiday');
     expect(document.querySelector<HTMLAnchorElement>('[data-news-modal-link]')?.getAttribute('href')).toBe(
       '/july-holiday/'
     );
@@ -68,17 +75,19 @@ describe('initNewsDetailModal', () => {
         data-news-open
         data-news-title="7月の休業日"
         data-news-cat="お知らせ"
+        data-news-cat-slug="news"
         data-news-cat-class="cat-news"
         data-news-desc="休業のお知らせです。"
         data-news-img="/news.webp"
         data-news-tags="休業日"
+        data-news-tag-slug="holiday"
         data-news-created="2026年08月10日 13:13"
         data-news-updated="2026年08月19日 11:13"
         data-news-author="高橋 隼人"
         data-news-url="/july-holiday/"
       >7月の休業日</a>
       <a href="#news-list" class="btn-outline">お知らせ一覧</a>
-      <div data-news-modal>
+      <div data-news-modal data-search-home="https://example.test/">
         <h3 data-news-modal-title></h3>
         <span data-news-modal-created></span>
         <span data-news-modal-updated></span>

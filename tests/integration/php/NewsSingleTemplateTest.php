@@ -33,9 +33,23 @@ class NewsSingleTemplateTest extends WP_UnitTestCase {
 		$html = (string) ob_get_clean();
 
 		self::assertStringContainsString( 'class="cat-pill cat-menu"', $html );
-		self::assertStringContainsString( '>お品書き</span>', $html );
-		self::assertStringContainsString( '<span class="hash-pill">#ビール</span>', $html );
-		self::assertStringContainsString( '<span class="hash-pill">#定番</span>', $html );
+		self::assertStringContainsString( '>お品書き</a>', $html );
+		self::assertStringContainsString(
+			'href="' . esc_url( ember_get_search_filter_url( array( 'cat' => 'menu' ) ) ) . '"',
+			$html
+		);
+
+		$post_tags = wp_get_post_tags( $post_id );
+		self::assertNotEmpty( $post_tags );
+		foreach ( $post_tags as $tag ) {
+			if ( ! $tag instanceof WP_Term ) {
+				continue;
+			}
+			self::assertStringContainsString(
+				'<a class="hash-pill" href="' . esc_url( ember_get_search_filter_url( array( 'tag' => $tag->slug ) ) ) . '">#' . $tag->name . '</a>',
+				$html
+			);
+		}
 		self::assertStringNotContainsString( '#お品書き', $html );
 	}
 

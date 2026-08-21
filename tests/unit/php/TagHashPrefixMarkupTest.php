@@ -14,17 +14,20 @@ final class TagHashPrefixMarkupTest extends TestCase {
 		$contents = file_get_contents( dirname( __DIR__, 3 ) . '/single-menu_item.php' );
 
 		self::assertNotFalse( $contents );
-		self::assertStringContainsString( '<span class="cat-pill"><?php echo esc_html( $cat ); ?></span>', $contents );
-		self::assertStringContainsString( '<span class="tag-pill">#<?php echo esc_html( $tag->name ); ?></span>', $contents );
+		self::assertStringContainsString( 'ember_get_search_filter_url', $contents );
+		self::assertStringContainsString( 'class="cat-pill"', $contents );
+		self::assertDoesNotMatchRegularExpression( '/cat-pill[^>]*>#<\?php echo esc_html\( \$cat \)/', $contents );
+		self::assertStringContainsString( '#<?php echo esc_html( $tag->name ); ?></a>', $contents );
 	}
 
 	public function test_news_detail_prefixes_tags_but_not_category(): void {
 		$contents = file_get_contents( dirname( __DIR__, 3 ) . '/single.php' );
 
 		self::assertNotFalse( $contents );
+		self::assertStringContainsString( 'ember_get_search_filter_url', $contents );
 		self::assertStringContainsString( "esc_html( \$pill['name'] )", $contents );
 		self::assertDoesNotMatchRegularExpression( '/cat-pill[^>]*>#<\?php echo esc_html\( \$pill\[\'name\'\] \)/', $contents );
-		self::assertStringContainsString( '<span class="hash-pill">#<?php echo esc_html( $tag->name ); ?></span>', $contents );
+		self::assertStringContainsString( '#<?php echo esc_html( $tag->name ); ?></a>', $contents );
 	}
 
 	public function test_search_prefixes_tag_chips_except_all(): void {

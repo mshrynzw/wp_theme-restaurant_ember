@@ -1,6 +1,8 @@
 /**
  * MENU 詳細モーダル。カードの data から内容を埋める。
  */
+import { buildSearchFilterUrl, createSearchFilterPill } from './search-url';
+
 function setText(root: ParentNode, selector: string, value: string): void {
   const el = root.querySelector<HTMLElement>(selector);
   if (el) {
@@ -8,11 +10,30 @@ function setText(root: ParentNode, selector: string, value: string): void {
   }
 }
 
+function splitCsv(value: string): string[] {
+  return value
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean);
+}
+
 function fillMenuModal(backdrop: HTMLElement, source: HTMLElement): void {
+  const home = backdrop.dataset.searchHome ?? '/';
+
   setText(backdrop, '[data-menu-modal-name]', source.dataset.menuName ?? '');
   setText(backdrop, '[data-menu-modal-price]', source.dataset.menuPrice ?? '');
-  setText(backdrop, '[data-menu-modal-cat]', source.dataset.menuCat ?? '');
   setText(backdrop, '[data-menu-modal-desc]', source.dataset.menuDesc ?? '');
+
+  const catRoot = backdrop.querySelector<HTMLElement>('[data-menu-modal-cat]');
+  if (catRoot) {
+    catRoot.innerHTML = '';
+    const name = (source.dataset.menuCat ?? '').trim();
+    const slug = (source.dataset.menuCatSlug ?? '').trim();
+    if (name !== '') {
+      const href = slug !== '' ? buildSearchFilterUrl(home, { cat: slug }) : '';
+      catRoot.appendChild(createSearchFilterPill('cat-pill', name, href));
+    }
+  }
 
   const img = backdrop.querySelector<HTMLImageElement>('[data-menu-modal-img]');
   if (img) {
@@ -28,12 +49,12 @@ function fillMenuModal(backdrop: HTMLElement, source: HTMLElement): void {
   const tagsRoot = backdrop.querySelector<HTMLElement>('[data-menu-modal-tags]');
   if (tagsRoot) {
     tagsRoot.innerHTML = '';
-    const tags = (source.dataset.menuTags ?? '').split(',').map((t) => t.trim()).filter(Boolean);
-    tags.forEach((tag) => {
-      const span = document.createElement('span');
-      span.className = 'tag-pill';
-      span.textContent = `#${tag}`;
-      tagsRoot.appendChild(span);
+    const names = splitCsv(source.dataset.menuTags ?? '');
+    const slugs = splitCsv(source.dataset.menuTagSlug ?? '');
+    names.forEach((tag, index) => {
+      const slug = slugs[index] ?? '';
+      const href = slug !== '' ? buildSearchFilterUrl(home, { tag: slug }) : '';
+      tagsRoot.appendChild(createSearchFilterPill('tag-pill', `#${tag}`, href));
     });
   }
 }

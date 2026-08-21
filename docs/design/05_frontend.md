@@ -64,7 +64,8 @@ ready(() => {
 | `smoke-theme-config.ts` | `window.emberThemeColors` | カスタマイザーの煙 ON/OFF。Three.js 非依存 |
 | `smoke-background.ts` | `#smoke-bg` | Three.js 煙（void 背景の直上、`.grain` / `#embers` の下）。`?smoke-gui=1` で lil-gui |
 | `menu-tabs.ts` | `.cat-tab[data-cat]` | お品書きカテゴリ切替 |
-| `news-detail-modal.ts` | NEWS カード + モーダル枠 | JSON / data-* から内容表示 |
+| `search-url.ts` | - | 検索フィルタ URL（`s` + cat/tag）。モーダル pill の href に使う |
+| `news-detail-modal.ts` | NEWS カード + モーダル枠 | data-* から内容表示。カテゴリ／タグ pill は検索結果へリンク |
 | `menu-detail-modal.ts` | MENU カード + モーダル枠 | 同上 |
 | `search-filters.ts` | `#typeChips` 等 / 結果リスト | type/cat/tag/keyword UI。サーバクエリと連携 |
 | `news-filters.ts` | `[data-news-filters]` / `[data-news-grid]` | お知らせ一覧のカテゴリ・タグ・キーワード絞り込みとページネーション |

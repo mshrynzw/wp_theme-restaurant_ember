@@ -28,11 +28,13 @@ if ( ! is_string( $menu_url ) || '' === $menu_url ) {
 	<?php
 	while ( have_posts() ) :
 		the_post();
-		$price = (string) get_post_meta( get_the_ID(), 'ember_menu_item_price', true );
-		$terms = get_the_terms( get_the_ID(), 'menu_category' );
-		$cat   = ( is_array( $terms ) && ! empty( $terms ) && $terms[0] instanceof WP_Term ) ? $terms[0]->name : '';
-		$thumb = get_the_post_thumbnail_url( get_the_ID(), 'large' );
-		$tags  = get_the_tags();
+		$price    = (string) get_post_meta( get_the_ID(), 'ember_menu_item_price', true );
+		$terms    = get_the_terms( get_the_ID(), 'menu_category' );
+		$cat_term = ( is_array( $terms ) && ! empty( $terms ) && $terms[0] instanceof WP_Term ) ? $terms[0] : null;
+		$cat      = $cat_term instanceof WP_Term ? (string) $cat_term->name : '';
+		$cat_slug = $cat_term instanceof WP_Term ? (string) $cat_term->slug : '';
+		$thumb    = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+		$tags     = get_the_tags();
 		?>
 		<article <?php post_class( 'px-5 md:px-8 pt-8 pb-20 md:pb-28' ); ?>>
 			<div class="max-w-3xl mx-auto">
@@ -43,7 +45,16 @@ if ( ! is_string( $menu_url ) || '' === $menu_url ) {
 
 				<div class="flex flex-wrap items-center gap-2 mb-6">
 					<?php if ( '' !== $cat ) : ?>
-						<span class="cat-pill"><?php echo esc_html( $cat ); ?></span>
+						<?php
+						$cat_href = '' !== $cat_slug
+							? ember_get_search_filter_url( array( 'cat' => $cat_slug ) )
+							: '';
+						?>
+						<?php if ( '' !== $cat_href ) : ?>
+							<a class="cat-pill" href="<?php echo esc_url( $cat_href ); ?>"><?php echo esc_html( $cat ); ?></a>
+						<?php else : ?>
+							<span class="cat-pill"><?php echo esc_html( $cat ); ?></span>
+						<?php endif; ?>
 					<?php endif; ?>
 					<?php
 					if ( is_array( $tags ) ) :
@@ -51,9 +62,18 @@ if ( ! is_string( $menu_url ) || '' === $menu_url ) {
 							if ( ! $tag instanceof WP_Term ) {
 								continue;
 							}
-							?>
+							$tag_href = '' !== (string) $tag->slug
+								? ember_get_search_filter_url( array( 'tag' => $tag->slug ) )
+								: '';
+							if ( '' !== $tag_href ) :
+								?>
+							<a class="tag-pill" href="<?php echo esc_url( $tag_href ); ?>">#<?php echo esc_html( $tag->name ); ?></a>
+								<?php
+							else :
+								?>
 							<span class="tag-pill">#<?php echo esc_html( $tag->name ); ?></span>
-							<?php
+								<?php
+							endif;
 						endforeach;
 					endif;
 					?>

@@ -41,6 +41,7 @@ require 順: `helpers → colors → nav-menus → enqueue → customizer → me
 | `ember_get_reserve_links()` | 空でない予約リンク |
 | `ember_text_with_breaks( $raw )` | `nl2br( esc_html() )` |
 | `ember_get_search_query_args( $keyword, $type, $cat, $tag, $paged )` | 検索 `WP_Query` 引数。該当が空でも cat は `menu_category` と `category` を OR |
+| `ember_get_search_filter_url( $filters )` | 検索結果 URL。空の `s` 必須。`cat` / `tag` はスラッグ。type は付けない |
 | `ember_get_custom_logo_recommended_size()` | `{ width: 100, height: 32 }` |
 | `ember_get_custom_logo_label()` / `ember_get_custom_logo_description()` | カスタマイザー「ロゴ」文言 |
 | `ember_build_site_logo_html( $context, $args )` | ロゴ HTML（画像があればサイト名テキストを置換） |

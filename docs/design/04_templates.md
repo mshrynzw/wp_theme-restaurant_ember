@@ -97,6 +97,7 @@
 ### single.php / single-menu_item.php
 
 モーダルと同内容をページとして表示。パンくず + 戻るリンク。
+カテゴリ／タグ pill は `ember_get_search_filter_url()` で検索結果（選択状態）へリンクする。
 
 ### search.php（`4_search`）
 
@@ -109,6 +110,7 @@
 トップ ──ナビ──▶ about / menu / news / search
 menu カード ──▶ モーダル（同一ページ） / single-menu_item
 news カード ──▶ モーダル（同一ページ） / single
+詳細・モーダルのカテゴリ／タグ ──▶ search.php?s=&cat=... / tag=...
 ヘッダー検索 ──▶ search.php?s=...
 ご予約 ──▶ 予約モーダル（外部 URL / tel）
 ```

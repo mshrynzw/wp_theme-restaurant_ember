@@ -158,6 +158,37 @@ if (! function_exists('sanitize_key')) {
 	}
 }
 
+if (! function_exists('sanitize_title')) {
+	function sanitize_title($title): string {
+		$title = strtolower(trim((string) $title));
+		$title = preg_replace('/\s+/', '-', $title) ?? '';
+		$title = preg_replace('/[^a-z0-9_\-\p{L}]/u', '', $title) ?? '';
+		return $title;
+	}
+}
+
+if (! function_exists('add_query_arg')) {
+	/**
+	 * @param array<string, string> $query Query args.
+	 * @param string                $url   Base URL.
+	 */
+	function add_query_arg($query, $url): string {
+		$url = (string) $url;
+		if (! is_array($query)) {
+			return $url;
+		}
+		$pairs = array();
+		foreach ($query as $key => $value) {
+			$pairs[] = rawurlencode((string) $key) . '=' . rawurlencode((string) $value);
+		}
+		if (array() === $pairs) {
+			return $url;
+		}
+		$separator = str_contains($url, '?') ? '&' : '?';
+		return $url . $separator . implode('&', $pairs);
+	}
+}
+
 if (! function_exists('sanitize_text_field')) {
 	function sanitize_text_field($str): string {
 		$str = strip_tags((string) $str);

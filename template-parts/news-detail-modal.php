@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<div class="modal-backdrop" data-news-modal role="dialog" aria-modal="true" aria-labelledby="ember-news-modal-title">
+<div class="modal-backdrop" data-news-modal data-search-home="<?php echo esc_url( home_url( '/' ) ); ?>" role="dialog" aria-modal="true" aria-labelledby="ember-news-modal-title">
 	<div class="modal-box item-modal-box rounded-2xl p-6 md:p-9">
 		<button type="button" class="modal-close-abs" data-news-close aria-label="<?php esc_attr_e( '閉じる', 'restaurant-ember' ); ?>">
 			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>

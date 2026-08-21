@@ -9,17 +9,19 @@ describe('initMenuDetailModal', () => {
         data-menu-name="炭火焼き鳥"
         data-menu-price="980円"
         data-menu-cat="おつまみ"
+        data-menu-cat-slug="otsumami"
         data-menu-desc="説明文"
         data-menu-img="/menu.webp"
         data-menu-tags="人気,炭火"
+        data-menu-tag-slug="popular,sumibi"
         data-menu-url="/menu/yakitori/"
       >
         <a href="/menu/yakitori/" class="block">open</a>
       </article>
-      <div data-menu-modal>
+      <div data-menu-modal data-search-home="https://example.test/">
         <h3 data-menu-modal-name></h3>
         <p data-menu-modal-price></p>
-        <span data-menu-modal-cat></span>
+        <div data-menu-modal-cat></div>
         <p data-menu-modal-desc></p>
         <img data-menu-modal-img alt="" />
         <a data-menu-modal-link href="#"></a>
@@ -41,8 +43,12 @@ describe('initMenuDetailModal', () => {
     expect(document.querySelector('[data-menu-modal-desc]')?.textContent).toBe('説明文');
     expect(document.querySelector<HTMLImageElement>('[data-menu-modal-img]')?.src).toContain('/menu.webp');
     expect(document.querySelector<HTMLAnchorElement>('[data-menu-modal-link]')?.getAttribute('href')).toBe('/menu/yakitori/');
+    const catPill = document.querySelector('[data-menu-modal-cat] .cat-pill');
+    expect(catPill?.tagName).toBe('A');
+    expect(catPill?.getAttribute('href')).toBe('https://example.test/?s=&cat=otsumami');
     const tagPills = Array.from(document.querySelectorAll('[data-menu-modal-tags] .tag-pill'));
     expect(tagPills.map((el) => el.textContent)).toEqual(['#人気', '#炭火']);
+    expect(tagPills[0]?.getAttribute('href')).toBe('https://example.test/?s=&tag=popular');
   });
 
   it('fills modal from parent card when inner link is clicked', () => {

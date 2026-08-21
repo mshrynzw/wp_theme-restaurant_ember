@@ -680,6 +680,30 @@ function ember_get_search_query_args( $keyword, $type = '', $cat = '', $tag = ''
 }
 
 /**
+ * 検索結果ページのフィルタ付き URL。
+ *
+ * 空の `s` を必ず付けて search.php に載せる。該当（type）は付けず「すべて」。
+ *
+ * @param array{cat?: string, tag?: string} $filters カテゴリ / タグのスラッグ。
+ * @return string
+ */
+function ember_get_search_filter_url( $filters = array() ) {
+	$filters = is_array( $filters ) ? $filters : array();
+	$cat     = isset( $filters['cat'] ) ? sanitize_title( (string) $filters['cat'] ) : '';
+	$tag     = isset( $filters['tag'] ) ? sanitize_title( (string) $filters['tag'] ) : '';
+
+	$query = array( 's' => '' );
+	if ( '' !== $cat ) {
+		$query['cat'] = $cat;
+	}
+	if ( '' !== $tag ) {
+		$query['tag'] = $tag;
+	}
+
+	return add_query_arg( $query, home_url( '/' ) );
+}
+
+/**
  * お知らせカテゴリの pill クラス（UI 参照の cat-news / cat-menu / cat-blog / cat-event）。
  *
  * @param WP_Term|null $term          カテゴリ。

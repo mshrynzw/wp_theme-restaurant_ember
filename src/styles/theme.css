@@ -328,6 +328,7 @@
   }
 
   .tag-pill {
+    display: inline-block;
     font-size: 0.68rem;
     letter-spacing: 0.05em;
     color: var(--color-gold);
@@ -859,11 +860,25 @@
   }
 
   .hash-pill {
+    display: inline-block;
     font-size: 0.64rem;
     color: var(--color-paper-dim);
     border: 1px solid var(--line);
     border-radius: 999px;
     padding: 0.15rem 0.55rem;
+  }
+
+  a.cat-pill,
+  a.tag-pill,
+  a.hash-pill {
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+
+  a.cat-pill:hover,
+  a.tag-pill:hover,
+  a.hash-pill:hover {
+    opacity: 0.82;
   }
 
   .page-btn {

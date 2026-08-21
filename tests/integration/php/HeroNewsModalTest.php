@@ -52,7 +52,10 @@ class HeroNewsModalTest extends WP_UnitTestCase {
 		self::assertStringContainsString( 'data-news-desc="休業のお知らせです。"', $html );
 		self::assertMatchesRegularExpression( '/\bdata-news-cat="[^"]*お知らせ[^"]*"/u', $html );
 		self::assertMatchesRegularExpression( '/\bdata-news-cat="[^"]*イベント[^"]*"/u', $html );
+		self::assertMatchesRegularExpression( '/\bdata-news-cat-slug="[^"]*\bnews\b[^"]*"/', $html );
+		self::assertMatchesRegularExpression( '/\bdata-news-cat-slug="[^"]*\bevent\b[^"]*"/', $html );
 		self::assertMatchesRegularExpression( '/\bdata-news-tags="[^"]*休業日[^"]*"/u', $html );
+		self::assertMatchesRegularExpression( '/\bdata-news-tag-slug="/', $html );
 		self::assertStringContainsString( 'data-news-author="高橋 隼人"', $html );
 		self::assertDoesNotMatchRegularExpression( '/class="btn-outline[^"]*"[^>]*data-news-open/', $html );
 		self::assertStringContainsString( 'お知らせ一覧', $html );
