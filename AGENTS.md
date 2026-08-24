@@ -142,7 +142,7 @@ EMBER（居酒屋）デモサイト用の WordPress テーマ。
 - **サイト基本情報**（WordPress 標準を流用）… サイトのタイトル＝店名、キャッチフレーズ、サイトアイコン
 - **`ember_colors`** … 背景・文字・アクセント（8 ロール + プリセット）と煙背景 ON/OFF
 - **`ember_hero`** … ヒーロー（画像、Eyebrow、見出し、サブ、CTA ラベル）とトップの ABOUT 抜粋（`ember_about_lead` / `ember_about_body`）
-- **`ember_about`** … お店についてページ（見出し・ギャラリー・オーナー・歴史・CONCEPT）
+- **`ember_about`** … お店についてページ（見出し・ギャラリー・オーナー・歴史・CONCEPT・プロフィール）
 - **`ember_shop`** … 住所、電話、メール、営業時間、定休日、地図埋め込み URL
 - **`ember_sns`** … Facebook / X / Instagram / YouTube / TikTok URL
 - **`ember_reserve`** … 予約導線（ぐるなび / 食べログ / HOT PEPPER / 一休.com / LINE）

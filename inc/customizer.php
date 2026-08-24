@@ -287,6 +287,40 @@ function ember_customize_register( $wp_customize ) {
 		__( '暖簾・文字が消える速さ（秒）デフォルト：3.0', 'restaurant-ember' )
 	);
 
+	ember_customize_add(
+		$wp_customize,
+		'ember_about',
+		'ember_about_people_eyebrow',
+		array(
+			'default'  => ember_default( 'ember_about_people_eyebrow' ),
+			'label'    => __( 'プロフィール小見出し', 'restaurant-ember' ),
+			'type'     => 'text',
+			'sanitize' => 'sanitize_text_field',
+		)
+	);
+	ember_customize_add(
+		$wp_customize,
+		'ember_about',
+		'ember_about_people_heading',
+		array(
+			'default'  => ember_default( 'ember_about_people_heading' ),
+			'label'    => __( 'プロフィール見出し（改行可）', 'restaurant-ember' ),
+			'type'     => 'textarea',
+			'sanitize' => 'sanitize_textarea_field',
+		)
+	);
+	ember_customize_add(
+		$wp_customize,
+		'ember_about',
+		'ember_about_people_body',
+		array(
+			'default'  => ember_default( 'ember_about_people_body' ),
+			'label'    => __( 'プロフィールサブ本文（改行可）', 'restaurant-ember' ),
+			'type'     => 'textarea',
+			'sanitize' => 'sanitize_textarea_field',
+		)
+	);
+
 	/* 互換: 旧シングル画像（ギャラリー中央のフォールバック）。 */
 	$wp_customize->add_setting(
 		'ember_about_image',

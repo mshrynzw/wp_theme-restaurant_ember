@@ -109,6 +109,9 @@ WordPress 標準のサイトタイトル（店名）・キャッチフレーズ�
 | `ember_shop_noren_mark_about` | text | `sanitize_text_field` | `迎 え る 者` |
 | `ember_shop_noren_about_strip_duration` | number | `ember_sanitize_noren_duration_setting` | `4.5`（布、秒、0.5〜10） |
 | `ember_shop_noren_about_mark_duration` | number | `ember_sanitize_noren_duration_setting` | `3`（文字、秒、0.5〜10） |
+| `ember_about_people_eyebrow` | text | `sanitize_text_field` | `OUR PEOPLE` |
+| `ember_about_people_heading` | textarea | `sanitize_textarea_field` | `灯りを、囲む顔ぶれ。` |
+| `ember_about_people_body` | textarea | `sanitize_textarea_field` | STAFF 前のプロフィール本文 |
 
 ギャラリー配置（UI 参照どおり）: `0`=中央大 / `1`=左上 / `2`=左下 / `3`=右上 / `4`=右下。
 

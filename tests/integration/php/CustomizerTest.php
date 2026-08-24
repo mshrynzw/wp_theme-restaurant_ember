@@ -92,6 +92,33 @@ class CustomizerTest extends WP_UnitTestCase {
 		self::assertNotNull( $history );
 		self::assertSame( 'sanitize_textarea_field', $history->sanitize_callback );
 
+		$people_eyebrow = $wp_customize->get_setting( 'ember_about_people_eyebrow' );
+		self::assertNotNull( $people_eyebrow );
+		self::assertSame( ember_default( 'ember_about_people_eyebrow' ), $people_eyebrow->default );
+		self::assertSame( 'sanitize_text_field', $people_eyebrow->sanitize_callback );
+		$people_eyebrow_control = $wp_customize->get_control( 'ember_about_people_eyebrow' );
+		self::assertNotNull( $people_eyebrow_control );
+		self::assertSame( 'ember_about', $people_eyebrow_control->section );
+		self::assertSame( 'text', $people_eyebrow_control->type );
+
+		$people_heading = $wp_customize->get_setting( 'ember_about_people_heading' );
+		self::assertNotNull( $people_heading );
+		self::assertSame( ember_default( 'ember_about_people_heading' ), $people_heading->default );
+		self::assertSame( 'sanitize_textarea_field', $people_heading->sanitize_callback );
+		$people_heading_control = $wp_customize->get_control( 'ember_about_people_heading' );
+		self::assertNotNull( $people_heading_control );
+		self::assertSame( 'ember_about', $people_heading_control->section );
+		self::assertSame( 'textarea', $people_heading_control->type );
+
+		$people_body = $wp_customize->get_setting( 'ember_about_people_body' );
+		self::assertNotNull( $people_body );
+		self::assertSame( ember_default( 'ember_about_people_body' ), $people_body->default );
+		self::assertSame( 'sanitize_textarea_field', $people_body->sanitize_callback );
+		$people_body_control = $wp_customize->get_control( 'ember_about_people_body' );
+		self::assertNotNull( $people_body_control );
+		self::assertSame( 'ember_about', $people_body_control->section );
+		self::assertSame( 'textarea', $people_body_control->type );
+
 		$business = $wp_customize->get_setting( 'ember_about_detail_business_body' );
 		self::assertNotNull( $business );
 		self::assertSame( 'sanitize_textarea_field', $business->sanitize_callback );

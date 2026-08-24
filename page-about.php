@@ -20,6 +20,9 @@ $history_label   = (string) ember_get_theme_mod( 'ember_about_history_label' );
 $history_items   = ember_get_about_history_items();
 $concept_eyebrow = (string) ember_get_theme_mod( 'ember_about_concept_eyebrow' );
 $concept_heading = (string) ember_get_theme_mod( 'ember_about_concept_heading' );
+$people_eyebrow  = (string) ember_get_theme_mod( 'ember_about_people_eyebrow' );
+$people_heading  = (string) ember_get_theme_mod( 'ember_about_people_heading' );
+$people_body     = (string) ember_get_theme_mod( 'ember_about_people_body' );
 $detail_cards    = ember_get_about_detail_cards();
 
 $address     = (string) ember_get_theme_mod( 'ember_shop_address' );
@@ -246,13 +249,19 @@ $detail_icons = array(
 
 	<section class="px-5 md:px-8 py-20 md:py-28">
 		<div class="max-w-2xl mx-auto text-center reveal">
-			<p class="eyebrow mb-4 justify-center flex"><?php esc_html_e( 'OUR PEOPLE', 'restaurant-ember' ); ?></p>
-			<h2 class="f-display text-4xl md:text-5xl text-paper mb-6">
-				<?php esc_html_e( '灯りを、囲む顔ぶれ。', 'restaurant-ember' ); ?>
-			</h2>
-			<p class="text-paper-dim text-sm md:text-base leading-relaxed">
-				<?php esc_html_e( '火を熾す者、酒を選ぶ者、客を迎える者。それぞれの手が、今夜という一夜をつくっている。', 'restaurant-ember' ); ?>
-			</p>
+			<?php if ( '' !== $people_eyebrow ) : ?>
+				<p class="eyebrow mb-4 justify-center flex"><?php echo esc_html( $people_eyebrow ); ?></p>
+			<?php endif; ?>
+			<?php if ( '' !== $people_heading ) : ?>
+				<h2 class="f-display text-4xl md:text-5xl text-paper mb-6">
+					<?php echo ember_text_with_breaks( $people_heading ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</h2>
+			<?php endif; ?>
+			<?php if ( '' !== $people_body ) : ?>
+				<p class="text-paper-dim text-sm md:text-base leading-relaxed">
+					<?php echo ember_text_with_breaks( $people_body ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</p>
+			<?php endif; ?>
 		</div>
 	</section>
 

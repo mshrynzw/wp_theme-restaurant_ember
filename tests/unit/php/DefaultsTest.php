@@ -18,6 +18,9 @@ final class DefaultsTest extends TestCase {
 		self::assertSame('THE OTHER SIDE — 灯りの向こう側', ember_default('ember_about_lead'));
 		self::assertStringContainsString('格子越しに揺れる炎', ember_default('ember_about_body'));
 		self::assertSame('お店について', ember_default('ember_about_title'));
+		self::assertSame('OUR PEOPLE', ember_default('ember_about_people_eyebrow'));
+		self::assertSame('灯りを、囲む顔ぶれ。', ember_default('ember_about_people_heading'));
+		self::assertStringContainsString('火を熾す者', ember_default('ember_about_people_body'));
 		self::assertSame('鈴木一郎', ember_default('ember_about_owner_name'));
 		self::assertSame('業態', ember_default('ember_about_detail_business_title'));
 		self::assertStringContainsString('2013.06.01|オープン', ember_default('ember_about_history'));

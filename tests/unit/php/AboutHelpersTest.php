@@ -91,4 +91,18 @@ final class AboutHelpersTest extends TestCase {
 		self::assertSame('FRONT LEAD', ember_get_theme_mod('ember_about_lead'));
 		self::assertSame("para1\n\npara2", ember_get_theme_mod('ember_about_body'));
 	}
+
+	public function test_people_profile_copy_uses_defaults_and_theme_mod(): void {
+		self::assertSame('OUR PEOPLE', ember_get_theme_mod('ember_about_people_eyebrow'));
+		self::assertSame('灯りを、囲む顔ぶれ。', ember_get_theme_mod('ember_about_people_heading'));
+		self::assertStringContainsString('火を熾す者', ember_get_theme_mod('ember_about_people_body'));
+
+		set_theme_mod('ember_about_people_eyebrow', 'THE TEAM');
+		set_theme_mod('ember_about_people_heading', "囲む\n顔ぶれ");
+		set_theme_mod('ember_about_people_body', "一行目\n二行目");
+
+		self::assertSame('THE TEAM', ember_get_theme_mod('ember_about_people_eyebrow'));
+		self::assertSame("囲む\n顔ぶれ", ember_get_theme_mod('ember_about_people_heading'));
+		self::assertSame("一行目\n二行目", ember_get_theme_mod('ember_about_people_body'));
+	}
 }
