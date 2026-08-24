@@ -8,13 +8,23 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * フラット / リスト出力用 Walker（ヘッダーは <a> のみ、フッターは <li><a>）。
+ * 1段のサブメニューに対応した Walker。
+ *
+ * ヘッダー（flat）はトップを <a> または <div class="nav-item"> で出力し、
+ * フッター（list）は <li> の入れ子リストにする。
  */
 class Ember_Nav_Menu_Walker extends Walker_Nav_Menu {
 	/**
 	 * @var string 'flat' | 'list'
 	 */
 	public $ember_variant = 'flat';
+
+	/**
+	 * start_el で開けたラッパーの閉じタグ。end_el 時点の has_children は子の値に上書きされるためスタックで持つ。
+	 *
+	 * @var array<int, string>
+	 */
+	private $ember_close_tags = array();
 
 	/**
 	 * @param string $variant 'flat' または 'list'。
@@ -29,7 +39,8 @@ class Ember_Nav_Menu_Walker extends Walker_Nav_Menu {
 	 * @param stdClass $args   wp_nav_menu 引数。
 	 */
 	public function start_lvl( &$output, $depth = 0, $args = null ) {
-		unset( $output, $depth, $args );
+		unset( $depth, $args );
+		$output .= '<ul class="sub-menu">';
 	}
 
 	/**
@@ -38,7 +49,8 @@ class Ember_Nav_Menu_Walker extends Walker_Nav_Menu {
 	 * @param stdClass $args   wp_nav_menu 引数。
 	 */
 	public function end_lvl( &$output, $depth = 0, $args = null ) {
-		unset( $output, $depth, $args );
+		unset( $depth, $args );
+		$output .= '</ul>';
 	}
 
 	/**
@@ -49,16 +61,30 @@ class Ember_Nav_Menu_Walker extends Walker_Nav_Menu {
 	 * @param int      $id     項目 ID。
 	 */
 	public function start_el( &$output, $item, $depth = 0, $args = null, $id = 0 ) {
-		unset( $depth, $id );
+		unset( $id );
 
 		if ( ! $item instanceof WP_Post ) {
+			$this->ember_close_tags[] = '';
 			return;
 		}
 
 		$url   = ! empty( $item->url ) ? (string) $item->url : '';
 		$title = (string) $item->title;
 		if ( '' === $url || '' === $title ) {
+			$this->ember_close_tags[] = '';
 			return;
+		}
+
+		$depth        = (int) $depth;
+		$has_children = (bool) $this->has_children;
+		$wrapper_tag  = ember_nav_item_wrapper_tag( $this->ember_variant, $depth, $has_children );
+
+		if ( '' !== $wrapper_tag ) {
+			$wrapper_class = $has_children ? ' class="nav-item nav-item--has-children"' : '';
+			$output       .= '<' . $wrapper_tag . $wrapper_class . '>';
+			$this->ember_close_tags[] = '</' . $wrapper_tag . '>';
+		} else {
+			$this->ember_close_tags[] = '';
 		}
 
 		$is_current = ember_nav_item_is_current( (array) $item->classes );
@@ -72,8 +98,12 @@ class Ember_Nav_Menu_Walker extends Walker_Nav_Menu {
 		if ( $is_current ) {
 			$atts['aria-current'] = 'page';
 		}
+		if ( $has_children ) {
+			$atts['aria-haspopup'] = 'true';
+			$atts['aria-expanded'] = 'false';
+		}
 
-		$atts = apply_filters( 'nav_menu_link_attributes', $atts, $item, $args, 0 );
+		$atts = apply_filters( 'nav_menu_link_attributes', $atts, $item, $args, $depth );
 
 		$attributes = '';
 		foreach ( $atts as $attr => $value ) {
@@ -89,14 +119,8 @@ class Ember_Nav_Menu_Walker extends Walker_Nav_Menu {
 		}
 
 		$title = apply_filters( 'the_title', $title, $item->ID );
-		$link  = '<a' . $attributes . '>' . esc_html( $title ) . '</a>';
-
-		if ( 'list' === $this->ember_variant ) {
-			$output .= '<li>' . $link;
-			return;
-		}
-
-		$output .= $link;
+		$caret = $has_children ? '<span class="nav-caret" aria-hidden="true"></span>' : '';
+		$output .= '<a' . $attributes . '>' . esc_html( $title ) . $caret . '</a>';
 	}
 
 	/**
@@ -108,8 +132,9 @@ class Ember_Nav_Menu_Walker extends Walker_Nav_Menu {
 	public function end_el( &$output, $item, $depth = 0, $args = null ) {
 		unset( $item, $depth, $args );
 
-		if ( 'list' === $this->ember_variant ) {
-			$output .= '</li>';
+		$close = array_pop( $this->ember_close_tags );
+		if ( is_string( $close ) && '' !== $close ) {
+			$output .= $close;
 		}
 	}
 }
@@ -150,7 +175,7 @@ function ember_render_nav( $location, $variant = 'flat' ) {
 				'container'      => false,
 				'items_wrap'     => 'list' === $variant ? '<ul class="space-y-3 text-sm">%3$s</ul>' : '%3$s',
 				'fallback_cb'    => false,
-				'depth'          => 1,
+				'depth'          => 2,
 				'walker'         => new Ember_Nav_Menu_Walker( $variant ),
 			)
 		);
@@ -166,7 +191,7 @@ function ember_render_nav( $location, $variant = 'flat' ) {
 }
 
 /**
- * ヘッダー / モバイル向けナビ（フラットな <a class="nav-link">）。
+ * ヘッダー / モバイル向けナビ（<a class="nav-link">。子があればドロップダウン）。
  */
 function ember_render_primary_nav() {
 	ember_render_nav( 'primary', 'flat' );

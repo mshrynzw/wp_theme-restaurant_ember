@@ -57,7 +57,7 @@ ready(() => {
 
 | モジュール | 対象 DOM | 役割 |
 |---|---|---|
-| `header.ts` | `#siteHeader` / `#menuToggle` / `#mobileNav` | `scrolled`、モバイルナビ開閉、body スクロールロック |
+| `header.ts` | `#siteHeader` / `#menuToggle` / `#mobileNav` | `scrolled`、モバイルナビ開閉、body スクロールロック、サブメニューの `aria-expanded` |
 | `reserve-modal.ts` | `[data-open-reserve]` + 予約モーダル | 開閉・Esc・フォーカス復帰 |
 | `reveal.ts` | `.reveal` | IntersectionObserver で `.in` 付与 |
 | `embers.ts` | `#embers` | canvas パーティクル。色は `--color-ember`。タブ非表示時は停止を検討 |

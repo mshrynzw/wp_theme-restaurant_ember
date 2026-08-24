@@ -75,4 +75,22 @@ final class NavContextTest extends TestCase {
 			ember_nav_item_is_current(array('menu-item', 'menu-item-type-custom'))
 		);
 	}
+
+	public function test_nav_item_has_children_from_classes(): void {
+		self::assertTrue(
+			ember_nav_item_has_children(array('menu-item', 'menu-item-has-children'))
+		);
+		self::assertFalse(
+			ember_nav_item_has_children(array('menu-item', 'menu-item-type-custom'))
+		);
+	}
+
+	public function test_nav_item_wrapper_tag_for_flat_and_list(): void {
+		self::assertSame('div', ember_nav_item_wrapper_tag('flat', 0, true));
+		self::assertSame('', ember_nav_item_wrapper_tag('flat', 0, false));
+		self::assertSame('li', ember_nav_item_wrapper_tag('flat', 1, false));
+		self::assertSame('li', ember_nav_item_wrapper_tag('list', 0, true));
+		self::assertSame('li', ember_nav_item_wrapper_tag('list', 0, false));
+		self::assertSame('li', ember_nav_item_wrapper_tag('list', 1, false));
+	}
 }

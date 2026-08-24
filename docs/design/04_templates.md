@@ -23,7 +23,7 @@
 
 - `<head>`: `wp_head()` のみ（`<script>` / `<link>` 直書きなし）
 - ロゴ: 未設定時はサイト名（`Cinzel` / `.f-logo`）。`custom_logo` 設定時は画像（幅 100px × 高さ 32px 推奨、`.site-logo-image`）に差し替え。`ember_render_site_logo( array( 'variant' => 'header' ) )`
-- グローバルナビ: `ember_render_primary_nav()`（外観 > メニューの `primary`。未割り当て時は固定4項目）
+- グローバルナビ: `ember_render_primary_nav()`（外観 > メニューの `primary`。未割り当て時は固定4項目）。親子（サブメニュー）は **深さ 2 まで**（トップ + 1 段）。PC はホバー / フォーカスでドロップダウン、モバイルはインデントして常時表示。
 - ヘッダー検索フォーム: `role="search"`、`action` は `home_url( '/' )`、`name="s"`
 - ご予約ボタン: `data-open-reserve`
 - ハンバーガー: `#menuToggle` / `#mobileNav`
@@ -51,7 +51,7 @@
 
 | パーツ | 主な `$args` | 出力概要 |
 |---|---|---|
-| `header-nav.php` | - | `ember_render_primary_nav()` |
+| `header-nav.php` | - | `ember_render_primary_nav()`（深さ 2 までのサブメニュー含む） |
 | `hero.php` | - | トップヒーロー（デフォルトは同梱動画、カスタマイザーで画像に切替） |
 | `about-teaser.php` | - | トップの ABOUT 抜粋 |
 | `card-menu.php` | `post: WP_Post` | メニューカード + モーダル用 data |

@@ -258,4 +258,132 @@ class NavMenusTest extends WP_UnitTestCase {
 		$locations = get_nav_menu_locations();
 		self::assertSame( $existing_menu_id, (int) $locations['primary'] );
 	}
+
+	public function test_primary_nav_outputs_submenu_items(): void {
+		$this->assign_nested_nav_menu();
+
+		ob_start();
+		ember_render_primary_nav();
+		$html = (string) ob_get_clean();
+
+		self::assertStringContainsString( 'nav-item--has-children', $html );
+		self::assertStringContainsString( 'class="sub-menu"', $html );
+		self::assertStringContainsString( 'aria-haspopup="true"', $html );
+		self::assertStringContainsString( 'お品書き', $html );
+		self::assertStringContainsString( 'お店について', $html );
+		self::assertStringContainsString( 'はじめに', $html );
+	}
+
+	public function test_footer_nav_outputs_nested_list(): void {
+		$this->assign_nested_nav_menu();
+
+		ob_start();
+		ember_render_footer_nav();
+		$html = (string) ob_get_clean();
+
+		self::assertStringContainsString( 'nav-item--has-children', $html );
+		self::assertStringContainsString( '<ul class="sub-menu">', $html );
+		self::assertStringContainsString( 'お品書き', $html );
+		self::assertStringContainsString( 'お店について', $html );
+	}
+
+	public function test_nav_does_not_output_third_level_items(): void {
+		$this->reset_nav_menu_locations();
+
+		$menu_id   = ember_ensure_nav_menu( 'Deep Nested Menu' );
+		$parent_id = wp_update_nav_menu_item(
+			$menu_id,
+			0,
+			array(
+				'menu-item-title'  => '親項目',
+				'menu-item-url'    => home_url( '/parent/' ),
+				'menu-item-status' => 'publish',
+				'menu-item-type'   => 'custom',
+			)
+		);
+		$child_id = wp_update_nav_menu_item(
+			$menu_id,
+			0,
+			array(
+				'menu-item-title'     => '子項目',
+				'menu-item-url'       => home_url( '/child/' ),
+				'menu-item-status'    => 'publish',
+				'menu-item-type'      => 'custom',
+				'menu-item-parent-id' => $parent_id,
+			)
+		);
+		wp_update_nav_menu_item(
+			$menu_id,
+			0,
+			array(
+				'menu-item-title'     => '孫項目',
+				'menu-item-url'       => home_url( '/grandchild/' ),
+				'menu-item-status'    => 'publish',
+				'menu-item-type'      => 'custom',
+				'menu-item-parent-id' => $child_id,
+			)
+		);
+		set_theme_mod(
+			'nav_menu_locations',
+			array(
+				'primary' => $menu_id,
+				'footer'  => $menu_id,
+			)
+		);
+
+		ob_start();
+		ember_render_primary_nav();
+		$html = (string) ob_get_clean();
+
+		self::assertStringContainsString( '親項目', $html );
+		self::assertStringContainsString( '子項目', $html );
+		self::assertStringNotContainsString( '孫項目', $html );
+	}
+
+	private function assign_nested_nav_menu(): int {
+		$this->reset_nav_menu_locations();
+
+		$menu_id   = ember_ensure_nav_menu( 'Nested Nav Menu' );
+		$parent_id = wp_update_nav_menu_item(
+			$menu_id,
+			0,
+			array(
+				'menu-item-title'  => 'はじめに',
+				'menu-item-url'    => home_url( '/' ),
+				'menu-item-status' => 'publish',
+				'menu-item-type'   => 'custom',
+			)
+		);
+		wp_update_nav_menu_item(
+			$menu_id,
+			0,
+			array(
+				'menu-item-title'     => 'お品書き',
+				'menu-item-url'       => home_url( '/menu/' ),
+				'menu-item-status'    => 'publish',
+				'menu-item-type'      => 'custom',
+				'menu-item-parent-id' => $parent_id,
+			)
+		);
+		wp_update_nav_menu_item(
+			$menu_id,
+			0,
+			array(
+				'menu-item-title'     => 'お店について',
+				'menu-item-url'       => home_url( '/about/' ),
+				'menu-item-status'    => 'publish',
+				'menu-item-type'      => 'custom',
+				'menu-item-parent-id' => $parent_id,
+			)
+		);
+		set_theme_mod(
+			'nav_menu_locations',
+			array(
+				'primary' => $menu_id,
+				'footer'  => $menu_id,
+			)
+		);
+
+		return $menu_id;
+	}
 }

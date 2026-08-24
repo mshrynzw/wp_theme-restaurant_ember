@@ -31,6 +31,8 @@ require 順: `helpers → colors → nav-menus → enqueue → customizer → me
 | `ember_get_theme_mod( $key )` | mod + default |
 | `ember_get_header_nav_items()` | フォールバック用ナビ配列 |
 | `ember_nav_item_is_current( $classes )` | 現在ページ判定 |
+| `ember_nav_item_has_children( $classes )` | 子項目の有無 |
+| `ember_nav_item_wrapper_tag( $variant, $depth, $has_children )` | サブメニュー用ラッパー要素名 |
 | `ember_is_news_context()` | bool |
 | `ember_is_menu_context()` | bool |
 | `ember_is_about_context()` | bool |
@@ -51,8 +53,8 @@ require 順: `helpers → colors → nav-menus → enqueue → customizer → me
 
 | 関数 | フック | 役割 |
 |---|---|---|
-| `ember_render_primary_nav()` | - | ヘッダー / モバイル。`primary` があれば `wp_nav_menu()`、なければ固定4項目 |
-| `ember_render_footer_nav()` | - | フッターサイトマップ。`footer` → `primary` → 固定4項目 |
+| `ember_render_primary_nav()` | - | ヘッダー / モバイル。`primary` があれば `wp_nav_menu()`（`depth` 2）、なければ固定4項目 |
+| `ember_render_footer_nav()` | - | フッターサイトマップ。`footer` → `primary` → 固定4項目。サブメニューは入れ子の `<ul class="sub-menu">` |
 | `ember_resolve_nav_location( $preferred )` | - | 使う theme_location を決める |
 | `ember_ensure_nav_menu( $name )` | - | メニュー取得または作成 |
 | `ember_seed_default_nav_menu_items( $id )` | - | 空メニューに固定4項目を投入 |

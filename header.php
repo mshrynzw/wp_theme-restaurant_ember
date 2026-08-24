@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
 	<div class="site-header__inner max-w-7xl mx-auto px-5 md:px-8 flex items-center justify-between h-site-header">
 		<?php ember_render_site_logo( array( 'variant' => 'header' ) ); ?>
 
-		<nav class="hidden lg:flex items-center gap-10" aria-label="<?php esc_attr_e( 'メインメニュー', 'restaurant-ember' ); ?>">
+		<nav class="site-nav site-nav--desktop hidden lg:flex items-center gap-10" aria-label="<?php esc_attr_e( 'メインメニュー', 'restaurant-ember' ); ?>">
 			<?php get_template_part( 'template-parts/header-nav' ); ?>
 		</nav>
 
@@ -61,7 +61,7 @@ defined( 'ABSPATH' ) || exit;
 			<button
 				type="button"
 				id="menuToggle"
-				class="lg:hidden w-9 h-9 flex flex-col items-center justify-center gap-[5px]"
+				class="lg:hidden relative z-[2] w-9 h-9 flex flex-col items-center justify-center gap-[5px]"
 				aria-label="<?php esc_attr_e( 'メニュー', 'restaurant-ember' ); ?>"
 				aria-expanded="false"
 				aria-controls="mobileNav"

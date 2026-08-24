@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 	id="mobileNav"
 	class="lg:hidden max-h-0 overflow-hidden transition-[max-height] duration-500 ease-out bg-[rgba(18,14,12,0.97)] border-t border-[color:var(--line)]"
 >
-	<nav class="flex flex-col px-6 py-5 gap-4" aria-label="<?php esc_attr_e( 'モバイルメニュー', 'restaurant-ember' ); ?>">
+	<nav class="site-nav site-nav--mobile flex flex-col px-6 py-5 gap-4" aria-label="<?php esc_attr_e( 'モバイルメニュー', 'restaurant-ember' ); ?>">
 		<?php get_template_part( 'template-parts/header-nav' ); ?>
 		<form
 			class="header-search header-search--mobile"

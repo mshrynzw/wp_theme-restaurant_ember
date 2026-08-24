@@ -79,6 +79,39 @@ function ember_nav_item_is_current( array $classes ) {
 }
 
 /**
+ * メニュー項目に子があるかどうか（単体テスト対象の純粋ロジック）。
+ *
+ * @param array<int, string> $classes メニュー項目の CSS クラス。
+ * @return bool
+ */
+function ember_nav_item_has_children( array $classes ) {
+	return in_array( 'menu-item-has-children', $classes, true );
+}
+
+/**
+ * ナビ項目を包む要素名を返す。不要なら空文字。
+ *
+ * @param string $variant      'flat'（ヘッダー）または 'list'（フッター）。
+ * @param int    $depth        深さ（0 がトップ）。
+ * @param bool   $has_children 子項目があるか。
+ * @return string 'div' | 'li' | ''
+ */
+function ember_nav_item_wrapper_tag( $variant, $depth, $has_children ) {
+	$variant = ( 'list' === $variant ) ? 'list' : 'flat';
+	$depth   = (int) $depth;
+
+	if ( 'list' === $variant || $depth > 0 ) {
+		return 'li';
+	}
+
+	if ( $has_children ) {
+		return 'div';
+	}
+
+	return '';
+}
+
+/**
  * NEWS（投稿）系の表示中かを判定。
  *
  * @return bool
