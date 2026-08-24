@@ -11,6 +11,8 @@ class CustomizerTest extends WP_UnitTestCase {
 		remove_theme_mod( 'ember_sns_instagram_url' );
 		remove_theme_mod( 'ember_shop_noren_mark_after_menu' );
 		remove_theme_mod( 'ember_shop_noren_mark_about' );
+		remove_theme_mod( 'ember_hero_media_type' );
+		remove_theme_mod( 'ember_hero_video' );
 		parent::tear_down();
 	}
 
@@ -33,6 +35,28 @@ class CustomizerTest extends WP_UnitTestCase {
 		$hero_image = $wp_customize->get_setting( 'ember_hero_image' );
 		self::assertNotNull( $hero_image );
 		self::assertSame( 'absint', $hero_image->sanitize_callback );
+
+		$hero_media = $wp_customize->get_setting( 'ember_hero_media_type' );
+		self::assertNotNull( $hero_media );
+		self::assertSame( 'video', $hero_media->default );
+		self::assertSame( 'ember_sanitize_hero_media_type', $hero_media->sanitize_callback );
+		$hero_media_control = $wp_customize->get_control( 'ember_hero_media_type' );
+		self::assertNotNull( $hero_media_control );
+		self::assertSame( 'ember_hero', $hero_media_control->section );
+		self::assertSame( 'radio', $hero_media_control->type );
+		self::assertArrayHasKey( 'video', $hero_media_control->choices );
+		self::assertArrayHasKey( 'image', $hero_media_control->choices );
+		$hero_image_control = $wp_customize->get_control( 'ember_hero_image' );
+		self::assertNotNull( $hero_image_control );
+		self::assertSame( 'ember_customize_is_hero_image_media', $hero_image_control->active_callback );
+
+		$hero_video = $wp_customize->get_setting( 'ember_hero_video' );
+		self::assertNotNull( $hero_video );
+		self::assertSame( 'absint', $hero_video->sanitize_callback );
+		$hero_video_control = $wp_customize->get_control( 'ember_hero_video' );
+		self::assertNotNull( $hero_video_control );
+		self::assertSame( 'ember_customize_is_hero_video_media', $hero_video_control->active_callback );
+		self::assertSame( 'video', $hero_video_control->mime_type );
 
 		$instagram = $wp_customize->get_setting( 'ember_sns_instagram_url' );
 		self::assertNotNull( $instagram );

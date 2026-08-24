@@ -12,6 +12,7 @@ use PHPUnit\Framework\TestCase;
 final class DefaultsTest extends TestCase {
 	public function test_returns_known_customizer_default(): void {
 		self::assertSame('IZAKAYA EMBER — SINCE 2016', ember_default('ember_hero_eyebrow'));
+		self::assertSame('video', ember_default('ember_hero_media_type'));
 		self::assertSame('03-XXXX-XXXX', ember_default('ember_shop_phone'));
 		self::assertSame('', ember_default('ember_sns_instagram_url'));
 		self::assertSame('お品書き', ember_default('ember_menu_archive_title'));

@@ -67,6 +67,10 @@ require 順: `helpers → colors → nav-menus → enqueue → customizer → me
 | `ember_customize_site_identity_logo( $wp_customize )` | 標準ロゴコントロールのラベル・説明 |
 | `ember_customize_add( ... )` | setting+control 一括登録ヘルパー |
 | `ember_get_hero_image_attrs()` | hero 画像 |
+| `ember_get_hero_video_attrs()` | hero 動画 URL（アップロード優先、未設定は同梱） |
+| `ember_get_hero_media_type()` / `ember_sanitize_hero_media_type()` | hero 背景種類 |
+| `ember_customize_is_hero_image_media()` | 画像コントロールの表示可否 |
+| `ember_customize_is_hero_video_media()` | 動画コントロールの表示可否 |
 
 詳細キーは `03_customizer.md`。
 

@@ -317,6 +317,29 @@ function ember_get_theme_mod( $key ) {
 }
 
 /**
+ * ヒーロー背景の種類を video / image に正規化する。
+ *
+ * @param mixed $value 入力値。
+ * @return string
+ */
+function ember_sanitize_hero_media_type( $value ) {
+	$value = is_string( $value ) ? $value : '';
+	if ( 'image' === $value ) {
+		return 'image';
+	}
+	return 'video';
+}
+
+/**
+ * ヒーロー背景の種類。
+ *
+ * @return string
+ */
+function ember_get_hero_media_type() {
+	return ember_sanitize_hero_media_type( ember_get_theme_mod( 'ember_hero_media_type' ) );
+}
+
+/**
  * 暖簾アニメーション秒数を 0.5〜10 に収める。
  *
  * @param mixed $value    入力値。
@@ -802,6 +825,7 @@ function ember_default( $key ) {
 			'ember_hero_title'              => "灯りの先は、\n異空間。",
 			'ember_hero_subtitle'           => "暖簾をくぐった先は、日常から切り離された酒場。\n炎の温もりが、夜をゆっくりとほぐしていく。",
 			'ember_hero_cta_label'          => 'ご予約',
+			'ember_hero_media_type'         => 'video',
 			// お店について.
 			'ember_about_eyebrow'           => 'ABOUT',
 			'ember_about_title'             => 'お店について',

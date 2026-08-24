@@ -80,7 +80,9 @@ WordPress 標準のサイトタイトル（店名）・キャッチフレーズ�
 | `ember_hero_title` | textarea | `sanitize_textarea_field` | `灯りの先は、\n異空間。` |
 | `ember_hero_subtitle` | textarea | `sanitize_textarea_field` | 暖簾をくぐった先は… |
 | `ember_hero_cta_label` | text | `sanitize_text_field` | `ご予約` |
-| `ember_hero_image` | media | `absint` | `0`（未設定 → `images/hero-default.webp`） |
+| `ember_hero_media_type` | radio | `ember_sanitize_hero_media_type` | `video`（`video` / `image`） |
+| `ember_hero_video` | media（動画） | `absint` | `0`（未設定 → `videos/hero-default.mp4` / `.webm`。`video` 選択時のみ表示） |
+| `ember_hero_image` | media | `absint` | `0`（未設定 → `images/hero-default.webp`。`image` 選択時のみ表示。動画時はポスターにも使う） |
 | `ember_shop_noren_mark` | text | `sanitize_text_field` | `炭 火 酒 場`（先頭の暖簾） |
 | `ember_shop_noren_strip_duration` | number | `ember_sanitize_noren_duration_setting` | `4.5`（先頭・布、秒、0.5〜10） |
 | `ember_shop_noren_mark_duration` | number | `ember_sanitize_noren_duration_setting` | `3`（先頭・文字、秒、0.5〜10） |
@@ -170,6 +172,9 @@ UI 参照の予約モーダルは複数導線（電話ボタンは出さず、�
 | `ember_default( $key )` | 全デフォルトの唯一の定義元 |
 | `ember_get_theme_mod( $key )` | `get_theme_mod` + `ember_default` |
 | `ember_get_hero_image_attrs()` | hero 画像 url/alt |
+| `ember_get_hero_video_attrs()` | hero 動画 webm/mp4（アップロード優先、未設定は `videos/hero-default.*`） |
+| `ember_get_hero_media_type()` | hero 背景種類（`video` / `image`） |
+| `ember_sanitize_hero_media_type()` | `video` / `image` 以外は `video` |
 | `ember_get_about_image_attrs()` | about ギャラリー中央画像 url/alt |
 | `ember_get_about_gallery_attrs()` | about ギャラリー 5 枚 |
 | `ember_parse_about_history( $raw )` | `日付\|できごと` テキスト → 配列 |

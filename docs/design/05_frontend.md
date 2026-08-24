@@ -118,6 +118,6 @@ CDN Tailwind（`cdn.tailwindcss.com`）は本番で使わない。
 ## 5.6 アクセシビリティ / パフォーマンス
 
 - `aria-label` / `aria-modal` / `role="search"` を UI 参照どおり維持
-- 画像は `loading="lazy"`（hero のみ eager + `fetchpriority="high"`）
+- 画像は `loading="lazy"`（hero の静止画のみ eager + `fetchpriority="high"`。動画時は `autoplay muted loop playsinline`、`prefers-reduced-motion` では静止画フォールバック）
 - Three.js 煙は `smoke-background` を dynamic import し、OFF / `prefers-reduced-motion` では読み込まない
 - GSAP は使わない

@@ -7,14 +7,16 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$eyebrow   = (string) ember_get_theme_mod( 'ember_hero_eyebrow' );
-$subtitle  = (string) ember_get_theme_mod( 'ember_hero_subtitle' );
-$cta_label = (string) ember_get_theme_mod( 'ember_hero_cta_label' );
-$hero_img  = ember_get_hero_image_attrs();
-$address   = (string) ember_get_theme_mod( 'ember_shop_address' );
-$hours     = (string) ember_get_theme_mod( 'ember_shop_hours' );
-$holiday   = (string) ember_get_theme_mod( 'ember_shop_holiday' );
-$sns_links = ember_get_sns_links();
+$eyebrow    = (string) ember_get_theme_mod( 'ember_hero_eyebrow' );
+$subtitle   = (string) ember_get_theme_mod( 'ember_hero_subtitle' );
+$cta_label  = (string) ember_get_theme_mod( 'ember_hero_cta_label' );
+$hero_media = ember_get_hero_media_type();
+$hero_img   = ember_get_hero_image_attrs();
+$hero_video = ember_get_hero_video_attrs();
+$address    = (string) ember_get_theme_mod( 'ember_shop_address' );
+$hours      = (string) ember_get_theme_mod( 'ember_shop_hours' );
+$holiday    = (string) ember_get_theme_mod( 'ember_shop_holiday' );
+$sns_links  = ember_get_sns_links();
 
 $latest = get_posts(
 	array(
@@ -32,14 +34,42 @@ if ( ! is_string( $news_url ) || '' === $news_url ) {
 ?>
 <section id="top" class="relative overflow-hidden pt-[130px] pb-20 md:pt-[160px] md:pb-28 px-5 md:px-8">
 	<div class="hero-bg" aria-hidden="true">
-		<img
-			src="<?php echo esc_url( $hero_img['url'] ); ?>"
-			alt=""
-			width="1920"
-			height="1080"
-			decoding="async"
-			fetchpriority="high"
-		/>
+		<?php if ( 'video' === $hero_media ) : ?>
+			<video
+				autoplay
+				muted
+				loop
+				playsinline
+				preload="metadata"
+				poster="<?php echo esc_url( $hero_img['url'] ); ?>"
+				width="1920"
+				height="1080"
+			>
+				<?php if ( '' !== $hero_video['webm'] ) : ?>
+					<source src="<?php echo esc_url( $hero_video['webm'] ); ?>" type="video/webm" />
+				<?php endif; ?>
+				<?php if ( '' !== $hero_video['mp4'] ) : ?>
+					<source src="<?php echo esc_url( $hero_video['mp4'] ); ?>" type="video/mp4" />
+				<?php endif; ?>
+			</video>
+			<img
+				class="hero-bg-fallback"
+				src="<?php echo esc_url( $hero_img['url'] ); ?>"
+				alt=""
+				width="1920"
+				height="1080"
+				decoding="async"
+			/>
+		<?php else : ?>
+			<img
+				src="<?php echo esc_url( $hero_img['url'] ); ?>"
+				alt=""
+				width="1920"
+				height="1080"
+				decoding="async"
+				fetchpriority="high"
+			/>
+		<?php endif; ?>
 	</div>
 	<div class="hero-bg-overlay" aria-hidden="true"></div>
 

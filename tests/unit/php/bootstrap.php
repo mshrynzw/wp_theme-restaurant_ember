@@ -45,6 +45,7 @@ if (! class_exists('WP_Term')) {
 
 $GLOBALS['ember_test_user_meta']    = array();
 $GLOBALS['ember_test_theme_mods']   = array();
+$GLOBALS['ember_test_videos']       = array();
 $GLOBALS['ember_test_categories']   = array();
 $GLOBALS['ember_test_flags']      = array(
 	'is_front_page' => false,
@@ -76,6 +77,17 @@ function ember_test_reset_user_meta(): void {
 
 function ember_test_reset_theme_mods(): void {
 	$GLOBALS['ember_test_theme_mods'] = array();
+}
+
+function ember_test_set_video_attachment(int $id, string $url, string $mime = 'video/mp4'): void {
+	$GLOBALS['ember_test_videos'][$id] = array(
+		'url'  => $url,
+		'mime' => $mime,
+	);
+}
+
+function ember_test_reset_videos(): void {
+	$GLOBALS['ember_test_videos'] = array();
 }
 
 function ember_test_set_categories(int $post_id, array $terms): void {
@@ -289,6 +301,33 @@ if (! function_exists('wp_get_attachment_image_url')) {
 			return false;
 		}
 		return 'https://example.test/uploads/' . (int) $attachment_id . '-' . (string) $size . '.jpg';
+	}
+}
+
+if (! function_exists('wp_attachment_is')) {
+	function wp_attachment_is($type, $attachment = null): bool {
+		$id = is_object($attachment) && isset($attachment->ID) ? (int) $attachment->ID : (int) $attachment;
+		if ('video' === $type) {
+			return isset($GLOBALS['ember_test_videos'][$id]);
+		}
+		return false;
+	}
+}
+
+if (! function_exists('wp_get_attachment_url')) {
+	function wp_get_attachment_url($attachment_id) {
+		$id = (int) $attachment_id;
+		if (! isset($GLOBALS['ember_test_videos'][$id]['url'])) {
+			return false;
+		}
+		return $GLOBALS['ember_test_videos'][$id]['url'];
+	}
+}
+
+if (! function_exists('get_post_mime_type')) {
+	function get_post_mime_type($post_id = 0) {
+		$id = (int) $post_id;
+		return $GLOBALS['ember_test_videos'][$id]['mime'] ?? false;
 	}
 }
 

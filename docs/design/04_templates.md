@@ -52,7 +52,7 @@
 | パーツ | 主な `$args` | 出力概要 |
 |---|---|---|
 | `header-nav.php` | - | `ember_render_primary_nav()` |
-| `hero.php` | - | トップヒーロー |
+| `hero.php` | - | トップヒーロー（デフォルトは同梱動画、カスタマイザーで画像に切替） |
 | `about-teaser.php` | - | トップの ABOUT 抜粋 |
 | `card-menu.php` | `post: WP_Post` | メニューカード + モーダル用 data |
 | `card-news.php` | `post: WP_Post` | NEWS カード + 詳細 JSON |

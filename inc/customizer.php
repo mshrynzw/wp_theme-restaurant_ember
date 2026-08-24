@@ -56,6 +56,47 @@ function ember_customize_register( $wp_customize ) {
 	}
 
 	$wp_customize->add_setting(
+		'ember_hero_media_type',
+		array(
+			'default'           => ember_default( 'ember_hero_media_type' ),
+			'sanitize_callback' => 'ember_sanitize_hero_media_type',
+		)
+	);
+	$wp_customize->add_control(
+		'ember_hero_media_type',
+		array(
+			'label'   => __( 'ヒーロー背景', 'restaurant-ember' ),
+			'section' => 'ember_hero',
+			'type'    => 'radio',
+			'choices' => array(
+				'video' => __( '動画', 'restaurant-ember' ),
+				'image' => __( '画像', 'restaurant-ember' ),
+			),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'ember_hero_video',
+		array(
+			'default'           => 0,
+			'sanitize_callback' => 'absint',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Media_Control(
+			$wp_customize,
+			'ember_hero_video',
+			array(
+				'label'           => __( 'ヒーロー動画（1920px × 1080px、MP4 / WebM、10MB 以下推奨）', 'restaurant-ember' ),
+				'description'     => __( '未設定時はテーマ同梱の hero-default.mp4 / .webm を使います。', 'restaurant-ember' ),
+				'section'         => 'ember_hero',
+				'mime_type'       => 'video',
+				'active_callback' => 'ember_customize_is_hero_video_media',
+			)
+		)
+	);
+
+	$wp_customize->add_setting(
 		'ember_hero_image',
 		array(
 			'default'           => 0,
@@ -67,9 +108,11 @@ function ember_customize_register( $wp_customize ) {
 			$wp_customize,
 			'ember_hero_image',
 			array(
-				'label'     => __( 'ヒーロー画像（サイズ 2560px x 1600px 推奨）', 'restaurant-ember' ),
-				'section'   => 'ember_hero',
-				'mime_type' => 'image',
+				'label'           => __( 'ヒーロー画像（サイズ 2560px x 1600px 推奨）', 'restaurant-ember' ),
+				'description'     => __( '未設定時はテーマ同梱の hero-default.webp を使います。', 'restaurant-ember' ),
+				'section'         => 'ember_hero',
+				'mime_type'       => 'image',
+				'active_callback' => 'ember_customize_is_hero_image_media',
 			)
 		)
 	);
@@ -678,6 +721,75 @@ function ember_get_hero_image_attrs() {
 		$default_url,
 		$default_alt
 	);
+}
+
+/**
+ * ヒーロー動画 URL。アップロードがあればそれを使い、未設定時はテーマ同梱の webm / mp4。
+ *
+ * @return array{webm: string, mp4: string}
+ */
+function ember_get_hero_video_attrs() {
+	$default_webm = esc_url( get_theme_file_uri( '/videos/hero-default.webm' ) );
+	$default_mp4  = esc_url( get_theme_file_uri( '/videos/hero-default.mp4' ) );
+
+	$attachment_id = absint( get_theme_mod( 'ember_hero_video', 0 ) );
+	if ( $attachment_id && wp_attachment_is( 'video', $attachment_id ) ) {
+		$url = wp_get_attachment_url( $attachment_id );
+		if ( is_string( $url ) && '' !== $url ) {
+			$mime = strtolower( (string) get_post_mime_type( $attachment_id ) );
+			if ( 'video/webm' === $mime || str_ends_with( strtolower( $url ), '.webm' ) ) {
+				return array(
+					'webm' => esc_url( $url ),
+					'mp4'  => '',
+				);
+			}
+			return array(
+				'webm' => '',
+				'mp4'  => esc_url( $url ),
+			);
+		}
+	}
+
+	return array(
+		'webm' => $default_webm,
+		'mp4'  => $default_mp4,
+	);
+}
+
+/**
+ * カスタマイザー用: ヒーロー背景種類（未保存のプレビュー値も参照）。
+ *
+ * @param WP_Customize_Control|null $control コントロール。
+ * @return string
+ */
+function ember_customize_get_hero_media_type( $control = null ) {
+	if ( is_object( $control ) && isset( $control->manager ) && is_object( $control->manager ) ) {
+		$setting = $control->manager->get_setting( 'ember_hero_media_type' );
+		if ( $setting ) {
+			return ember_sanitize_hero_media_type( $setting->value() );
+		}
+	}
+	return ember_get_hero_media_type();
+}
+
+/**
+ * カスタマイザー用: ヒーロー画像コントロールの表示可否。
+ *
+ * @param WP_Customize_Control|null $control コントロール。
+ * @return bool
+ */
+function ember_customize_is_hero_image_media( $control = null ) {
+	return 'image' === ember_customize_get_hero_media_type( $control );
+}
+
+/**
+ * カスタマイザー用: ヒーロー動画コントロールの表示可否。
+ *
+ * @param WP_Customize_Control|null $control コントロール。
+ * @return bool
+ */
+function ember_customize_is_hero_video_media( $control = null ) {
+	return 'video' === ember_customize_get_hero_media_type( $control );
 }
 
 /**
