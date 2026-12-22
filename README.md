@@ -79,4 +79,4 @@ pnpm run build
 
 ## ライセンス
 
-GPL v2 or later
+GNU General Public License v3.0（全文は `LICENSE`）
