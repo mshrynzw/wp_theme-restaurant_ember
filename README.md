@@ -3,6 +3,8 @@
 居酒屋 **EMBER** のデモサイト用 WordPress テーマです。
 `docs/ui_reference/` の静的デザインを WordPress 化したもので、フロントエンドビルドには Vite + TypeScript + Tailwind CSS v4 を使用します。
 
+<img width="1200" height="824" alt="image" src="https://github.com/user-attachments/assets/6c2ec929-aeb8-40b7-bf33-6ae261f60a11" />
+
 設計書は `docs/design/`、エージェント向け指示は `AGENTS.md` を参照してください。
 
 ## 前提環境
